@@ -14,3 +14,20 @@ export function getColorForString(str) {
   const index = Math.abs(hash % colors.length);
   return colors[index];
 }
+
+// Função para formatar datas no formato "DD/MM/YYYY"
+export function formatDate(dateString) {
+  if (!dateString) return "";
+  const [year, month, day] = dateString.split("-");
+  if (!day || !month || !year) return "";
+  return `${day}/${month}/${year}`;
+}
+
+// Função para formatar data e hora no formato "DD/MM/YYYY às HH:MM"
+export function formatDateTime(dateTimeString) {
+  if (!dateTimeString) return "";
+  const [datePart, timePart] = dateTimeString.split("T");
+  if (!datePart || !timePart) return dateTimeString;
+  const [year, month, day] = datePart.split("-");
+  return `${day}/${month}/${year} às ${timePart}`;
+}
