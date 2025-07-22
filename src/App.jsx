@@ -1,35 +1,174 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState, useCallback, useRef } from "react";
+import {
+  ReactFlowProvider,
+  useNodesState,
+  useEdgesState,
+  useReactFlow,
+  addEdge,
+} from "@xyflow/react";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Sidebar from "./components/Sidebar";
+import FlowCanvas from "./components/FlowCanvas";
+import EditPanel from "./components/EditPanel";
+
+import {
+  StartNode,
+  EndNode,
+  EsperaNode,
+  DecisionNode,
+  ProcessoNode,
+  VerifyDocNode,
+  DateInterviewNode,
+  EntrevistaTecnicaNode,
+  ExameAdmissionalNode,
+  CartaOfertaNode,
+  AssinaturaContratoNode,
+  EmailNode,
+  TreinamentoAgendaNode,
+  AcompanhamentoExpNode,
+} from "./components/nodes/CustomNodes.jsx";
+
+import { nodeConfig } from "./nodeConfig";
+
+import "@xyflow/react/dist/style.css";
+import "./index.css";
+import "./theme.css"; // Garanta que o theme.css está sendo importado
+
+const nodeTypes = {
+  start: StartNode,
+  end: EndNode,
+  espera: EsperaNode,
+  decision: DecisionNode,
+  process: ProcessoNode,
+  verifyDoc: VerifyDocNode,
+  dateInterview: DateInterviewNode,
+  techinicalInterview: EntrevistaTecnicaNode,
+  exameAdmissional: ExameAdmissionalNode,
+  cartaOferta: CartaOfertaNode,
+  assinaturaContrato: AssinaturaContratoNode,
+  email: EmailNode,
+  treinamentoAgenda: TreinamentoAgendaNode,
+  acompanhamentoExp: AcompanhamentoExpNode,
+};
+
+function AppWrapper() {
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const { screenToFlowPosition } = useReactFlow();
+  const nodeIdCounter = useRef(0);
+  const [selectedNode, setSelectedNode] = useState(null);
+  const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
+  const [theme, setTheme] = useState("light");
+
+  React.useEffect(() => {
+    document.body.className = "";
+    document.body.classList.add(theme + "-mode");
+  }, [theme]);
+  const addNode = useCallback(
+    (type) => {
+      const id = `node-${nodeIdCounter.current++}`;
+      const config = nodeConfig[type];
+      const initialData = config ? config.data() : { label: `Nó ${type}` };
+      const newNode = {
+        id,
+        type,
+        position: screenToFlowPosition({
+          x: Math.random() * 400 + 200,
+          y: Math.random() * 200 + 100,
+        }),
+        data: initialData,
+      };
+      setNodes((nds) => nds.concat(newNode));
+    },
+    [screenToFlowPosition, setNodes]
+  );
+  const onConnect = useCallback(
+    (params) =>
+      setEdges((eds) =>
+        addEdge({ ...params, type: "smoothstep", animated: true }, eds)
+      ),
+    [setEdges]
+  );
+  const onElementsRemove = useCallback(
+    (elementsToRemove) => {
+      const nodeIdsToRemove = new Set(
+        elementsToRemove.filter((el) => el.type).map((el) => el.id)
+      );
+      const edgeIdsToRemove = new Set(
+        elementsToRemove.filter((el) => !el.type).map((el) => el.id)
+      );
+      setNodes((nds) => nds.filter((n) => !nodeIdsToRemove.has(n.id)));
+      setEdges((eds) => eds.filter((e) => !edgeIdsToRemove.has(e.id)));
+    },
+    [setNodes, setEdges]
+  );
+  const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
+  const handleSave = useCallback(
+    (nodeId, data) => {
+      setNodes((nds) => nds.map((n) => (n.id === nodeId ? { ...n, data } : n)));
+      setSelectedNode(null);
+    },
+    [setNodes]
+  );
+  const handleClose = useCallback(() => setSelectedNode(null), []);
+  const handleThemeToggle = () => {
+    setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
+  };
+  const handleClear = () => {
+    if (window.confirm("Tem certeza que deseja limpar todo o fluxograma?")) {
+      setNodes([]);
+      setEdges([]);
+    }
+  };
+  const handleSaveFlowchart = () => {
+    // Lógica para salvar viria aqui. Por enquanto, um alerta.
+    alert(
+      `Salvando "${flowchartName}"... (lógica de backend a ser implementada)`
+    );
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
+      {/* ALTERAÇÃO 1: Renderiza a Sidebar e passa a função para adicionar nós */}
+      <Sidebar
+        addNode={addNode}
+        onClear={handleClear}
+        onSave={handleSaveFlowchart}
+        onThemeToggle={handleThemeToggle}
+        theme={theme}
+        flowchartName={flowchartName}
+        onFlowchartNameChange={(e) => setFlowchartName(e.target.value)}
+      />
+
+      <main style={{ flexGrow: 1, height: "100%" }}>
+        <FlowCanvas
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          nodeTypes={nodeTypes}
+          onNodeClick={handleNodeClick}
+          onConnect={onConnect}
+          onElementsRemove={onElementsRemove}
+        />
+      </main>
+
+      {/* ALTERAÇÃO 2: Renderiza o painel de edição e passa TODAS as props necessárias */}
+      {selectedNode && (
+        <EditPanel
+          node={selectedNode}
+          onSave={handleSave}
+          onClose={handleClose}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <ReactFlowProvider>
+      <AppWrapper />
+    </ReactFlowProvider>
+  );
+}
