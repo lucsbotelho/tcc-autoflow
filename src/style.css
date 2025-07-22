@@ -99,3 +99,19 @@ body {
   background-color: var(--primary-btn-bg);
   opacity: 0.15;
 }
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  /* Garante que ele seja exibido */
+  display: block;
+  /* Muda a cor do ícone para a cor de texto do seu tema */
+  filter: invert(0.5); /* Um truque para dar uma cor que contrasta */
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
