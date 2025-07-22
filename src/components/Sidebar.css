@@ -101,3 +101,34 @@
   border-color: var(--border-color);
   border-radius: 12px;
 }
+
+.sidebar:not(:hover) .sidebar-text {
+  opacity: 0;
+  width: 0;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.sidebar:not(:hover) .flowchart-name-input {
+  opacity: 0;
+  width: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.sidebar:not(:hover) .node-btn {
+  justify-content: center;
+}
+
+.sidebar:not(:hover) .action-buttons button,
+.sidebar:not(:hover) .run-btn {
+  justify-content: center;
+}
+
+.sidebar:not(:hover) .header-actions {
+  flex-grow: 1;
+  justify-content: center;
+}
