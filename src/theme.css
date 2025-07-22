@@ -10,6 +10,22 @@
   --secondary-btn-text: #6b5b47; /* Cor do texto e ícones dos botões */
   --border-color: #e8dcc6;
   --sidebar-width: 380px;
+
+  /* --- CORES DAS BORDAS (TEMA CLARO) --- */
+  --node-start-border: #10b981; /* Verde */
+  --node-end-border: #ef4444; /* Vermelho */
+  --node-process-border: #d4a574; /* Bege Primário */
+  --node-espera-border: #d4a574; /* Cinza Neutro */
+  --node-decision-border: #d4a574; /* Cinza Claro */
+  --node-email-border: #60a5fa; /* Azul */
+  --node-verifyDoc-border: #f59e0b; /* Ambar */
+  --node-dateInterview-border: #f59e0b; /* Verde Esmeralda */
+  --node-techInterview-border: #f59e0b; /* Roxo */
+  --node-exameAdmissional-border: #f59e0b; /* Indigo */
+  --node-cartaOferta-border: #f59e0b; /* Rosa */
+  --node-assinaturaContrato-border: #14b8a6; /* Verde-azulado */
+  --node-treinamento-border: #14b8a6; /* Laranja */
+  --node-acompanhamento-border: #14b8a6; /* Azul Céu */
 }
 
 .dark-mode {
@@ -32,6 +48,22 @@
   --node-email-border: #2e7d32; /* Verde mais escuro para o tema escuro */
   --node-verifyDoc-border: #ff8c00;
   --node-verifyDoc-bg: #332900;
+
+  /* --- CORES DAS BORDAS (TEMA ESCURO) --- */
+  --node-start-border: #34d399;
+  --node-end-border: #f87171;
+  --node-process-border: #818cf8;
+  --node-espera-border: #818cf8;
+  --node-decision-border: #818cf8;
+  --node-email-border: #93c5fd;
+  --node-verifyDoc-border: #fbbf24;
+  --node-dateInterview-border: #fbbf24;
+  --node-techInterview-border: #fbbf24;
+  --node-exameAdmissional-border: #fbbf24;
+  --node-cartaOferta-border: #fbbf24;
+  --node-assinaturaContrato-border: #2dd4bf;
+  --node-treinamento-border: #2dd4bf;
+  --node-acompanhamento-border: #2dd4bf;
 }
 
 ::-webkit-scrollbar {
