@@ -1,4 +1,3 @@
-// Mapeamento de tipos de nós para seus grupos na sidebar
 export const nodeGroups = {
   Geral: ["start", "process", "espera", "decision", "end"],
   "RH & Admissão": [
@@ -14,45 +13,71 @@ export const nodeGroups = {
     "treinamentoAgenda",
     "acompanhamentoExp",
   ],
-  Finanças: ["calcIR"],
 };
 
-// Configuração detalhada para cada tipo de nó
 export const nodeConfig = {
-  // --- GERAL ---
-  start: { label: "Início", type: "start" },
-  process: { label: "Processo", type: "process" },
-  espera: { label: "Esperar", type: "espera" },
-  decision: { label: "Decisão", type: "decision" },
-  end: { label: "Fim", type: "end" },
+  //NÓS GERAIS
+  start: { label: "Início", data: () => ({ label: "Início" }) },
+  end: { label: "Fim", data: () => ({ label: "Fim" }) },
+  process: { label: "Processo", data: () => ({ label: "Processo" }) },
+  espera: { label: "Esperar", data: () => ({ label: "Esperar" }) },
+  decision: { label: "Decisão", data: () => ({ label: "Decisão?" }) },
 
-  // --- RH & ADMISSÃO ---
-  verifyDoc: { label: "Verificar Documentos", type: "verifyDoc" },
-  dateInterview: { label: "Agendar Entrevista", type: "dateInterview" },
+  // RH & ADMISSÃO
+  verifyDoc: {
+    label: "Verificar Documentos",
+    data: () => ({
+      label: "Verificar Documentos",
+      checklist: {
+        rg_cpf: false,
+        endereco: false,
+        escolaridade: false,
+        ctps: false,
+      },
+    }),
+  },
+  dateInterview: {
+    label: "Agendar Entrevista",
+    data: () => ({ label: "Agendar Entrevista", date: "" }),
+  },
   techinicalInterview: {
     label: "Entrevista Técnica",
-    type: "techinicalInterview",
+    data: () => ({ label: "Entrevista Técnica", date: "", comments: "" }),
   },
-  exameAdmissional: { label: "Exame Admissional", type: "exameAdmissional" },
-  cartaOferta: { label: "Carta Oferta", type: "cartaOferta" },
+  exameAdmissional: {
+    label: "Exame Admissional",
+    data: () => ({
+      label: "Exame Admissional",
+      clinica: "",
+      status: "Agendado",
+    }),
+  },
+  cartaOferta: {
+    label: "Carta Oferta",
+    data: () => ({
+      label: "Carta Oferta",
+      cargo: "",
+      status: "Aguardando Envio",
+    }),
+  },
 
-  // --- COMUNICAÇÃO ---
-  email: { label: "Enviar E-mail", type: "email" },
-
-  // --- ONBOARDING & PÓS-ADMISSÃO ---
+  // ONBOARDING & PÓS-ADMISSÃO
   assinaturaContrato: {
     label: "Assinatura Contrato",
-    type: "assinaturaContrato",
+    data: () => ({ label: "Assinatura Contrato", tipo: "CLT" }),
   },
   treinamentoAgenda: {
     label: "Agendar Treinamento",
-    type: "treinamentoAgenda",
+    data: () => ({ label: "Agendar Treinamento" }),
   },
   acompanhamentoExp: {
     label: "Acompanhamento de Experiência",
-    type: "acompanhamentoExp",
+    data: () => ({ label: "Acompanhamento de Experiência" }),
   },
 
-  // --- FINANÇAS ---
-  calcIR: { label: "Cálculo IR", type: "calcIR" },
+  // COMUNICAÇÃO
+  email: {
+    label: "Enviar E-mail",
+    data: () => ({ label: "Enviar E-mail", to: "", subject: "", body: "" }),
+  },
 };
