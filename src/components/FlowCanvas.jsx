@@ -1,6 +1,35 @@
 import React from "react";
 import { ReactFlow, Background, Controls, MiniMap } from "@xyflow/react";
 
+const nodeColor = (node) => {
+  switch (node.type) {
+    case "start":
+      return "var(--node-start-border)";
+    case "end":
+      return "var(--node-end-border)";
+    case "process":
+    case "espera":
+    case "decision":
+      return "var(--node-process-border)";
+    case "verifyDoc":
+    case "dateInterview":
+    case "techinicalInterview":
+    case "exameAdmissional":
+    case "cartaOferta":
+      return "var(--node-techInterview-border)";
+    case "assinaturaContrato":
+    case "treinamentoAgenda":
+    case "acompanhamentoExp":
+      return "var(--node-assinaturaContrato-border)";
+    case "email":
+      return "var(--node-email-border)";
+    case "calcIR":
+      return "var(--node-calcIR-border)";
+    default:
+      return "#eee";
+  }
+};
+
 function FlowCanvas({
   nodes,
   edges,
@@ -26,7 +55,7 @@ function FlowCanvas({
       defaultViewport={{ x: 100, y: 50, zoom: 1 }}
     >
       <Background variant="dots" gap={15} size={2} />
-      <MiniMap nodeStrokeWidth={5} zoomable pannable />
+      <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
       <Controls />
     </ReactFlow>
   );
