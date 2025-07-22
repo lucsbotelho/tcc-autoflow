@@ -59,19 +59,24 @@
   display: flex;
   align-items: flex-start;
   font-size: 0.9em;
+  width: 100%;
 }
 
 .prop-label {
   color: var(--secondary-btn-text);
-  width: 60px;
+  width: 65px;
   flex-shrink: 0;
+  text-align: left;
+  margin-right: 2px;
 }
 
 .prop-value {
+  color: var(--card-foreground);
   font-weight: 500;
+  text-align: left;
   flex-grow: 1;
+  word-break: break-word;
 }
-
 .stacks-container {
   display: flex;
   flex-wrap: wrap;

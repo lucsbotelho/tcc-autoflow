@@ -35,7 +35,7 @@ export const nodeConfig = {
   espera: {
     label: "Esperar",
     icon: "fa-solid fa-clock",
-    data: () => ({ label: "Esperar" }),
+    data: () => ({ label: "Esperar", espera: "" }),
   },
   decision: {
     label: "Decisão",
@@ -54,6 +54,8 @@ export const nodeConfig = {
         endereco: false,
         escolaridade: false,
         ctps: false,
+        comprovante_residencia: false,
+        certidao_nascimento: false,
       },
     }),
   },
@@ -72,6 +74,8 @@ export const nodeConfig = {
     icon: "fas fa-stethoscope",
     data: () => ({
       label: "Exame Admissional",
+      dataExame: "",
+      endereco: "",
       clinica: "",
       status: "Agendado",
     }),

@@ -52,7 +52,7 @@ function FlowCanvas({
       deleteKeyCode="Delete"
       connectionLineType="smoothstep"
       nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
-      defaultViewport={{ x: 100, y: 50, zoom: 1 }}
+      defaultViewport={{ x: 100, y: 100, zoom: 1 }}
     >
       <Background variant="dots" gap={15} size={2} />
       <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
