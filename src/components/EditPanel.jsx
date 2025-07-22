@@ -1,0 +1,431 @@
+import React, { useState, useEffect } from "react";
+import "./EditPanel.css";
+
+// --- INÍCIO DOS FORMULÁRIOS ESPECÍFICOS ---
+// NÓS PADRÃO
+function ProcessoForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Rótulo:</label>
+      <input
+        type="text"
+        className="edit-input"
+        value={data.label || ""}
+        onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+      />
+    </div>
+  );
+}
+
+function StartEndForm({ data }) {
+  return (
+    <div className="edit-section">
+      <label>Rótulo:</label>
+      <input type="text" className="edit-input" value={data.label} disabled />
+    </div>
+  );
+}
+
+// NÓS DE RH E ADMISSÃO
+
+function EntrevistaTecnicaForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Rótulo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.label || ""}
+          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data da Entrevista:</label>
+        <input
+          type="date"
+          className="edit-input"
+          value={data.date || ""}
+          onChange={(e) => onDataChange({ ...data, date: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Comentários / Stacks (separar por vírgula):</label>
+        <textarea
+          className="edit-input"
+          rows="3"
+          value={data.comments || ""}
+          onChange={(e) => onDataChange({ ...data, comments: e.target.value })}
+        />
+      </div>
+    </>
+  );
+}
+
+function VerifyDocForm({ data, onDataChange }) {
+  const checklist = data.checklist || {};
+  const handleCheckChange = (key, value) => {
+    onDataChange({ ...data, checklist: { ...checklist, [key]: value } });
+  };
+  return (
+    <div className="edit-section">
+      <label>Checklist de Documentos:</label>
+      <div className="checklist-container">
+        {Object.keys(checklist).map((key) => (
+          <div key={key} className="checklist-item">
+            <input
+              type="checkbox"
+              id={`check-${key}`}
+              checked={!!checklist[key]}
+              onChange={(e) => handleCheckChange(key, e.target.checked)}
+            />
+            <label htmlFor={`check-${key}`}>
+              {key.replace("_", " ").toUpperCase()}
+            </label>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CartaOfertaForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Rótulo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.label || ""}
+          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Cargo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          placeholder="Ex: Desenvolvedor"
+          value={data.cargo || ""}
+          onChange={(e) => onDataChange({ ...data, cargo: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Salário (R$):</label>
+        <input
+          type="number"
+          className="edit-input"
+          placeholder="Ex: 5000"
+          value={data.salario || 0}
+          onChange={(e) =>
+            onDataChange({ ...data, salario: parseFloat(e.target.value) })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data de Início:</label>
+        <input
+          type="date"
+          className="edit-input"
+          value={data.dataInicio || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, dataInicio: e.target.value })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Benefícios (separar por vírgula):</label>
+        <textarea
+          className="edit-input"
+          rows="3"
+          value={data.beneficios || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, beneficios: e.target.value })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Status:</label>
+        <select
+          className="edit-input"
+          value={data.status || "Aguardando"}
+          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
+        >
+          <option value="Aguardando Envio">Aguardando Envio</option>
+          <option value="Enviada">Enviada</option>
+          <option value="Aceita">Aceita</option>
+          <option value="Recusada">Recusada</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+function DateInterviewForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Data da Entrevista:</label>
+      <input
+        type="date"
+        className="edit-input"
+        value={data.date || ""}
+        onChange={(e) => onDataChange({ ...data, date: e.target.value })}
+      />
+    </div>
+  );
+}
+
+function ExameAdmissionalForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Clínica:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.clinica || ""}
+          onChange={(e) => onDataChange({ ...data, clinica: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Status:</label>
+        <select
+          className="edit-input"
+          value={data.status || "Agendado"}
+          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
+        >
+          <option value="Agendado">Agendado</option>
+          <option value="Realizado">Realizado</option>
+          <option value="Aprovado">Aprovado</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+// NÓS DE ONBOARDING E PÓS-ADMISSÃO
+function AssinaturaContratoForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Tipo de Contrato:</label>
+      <select
+        className="edit-input"
+        value={data.tipo || "CLT"}
+        onChange={(e) => onDataChange({ ...data, tipo: e.target.value })}
+      >
+        <option value="CLT">CLT</option>
+        <option value="Estágio">Estágio</option>
+        <option value="PJ">PJ</option>
+      </select>
+    </div>
+  );
+}
+
+function TreinamentoAgendaForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Nome do Treinamento:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.nome || ""}
+          onChange={(e) => onDataChange({ ...data, nome: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Instrutor/Departamento:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.instrutor || ""}
+          onChange={(e) => onDataChange({ ...data, instrutor: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data e Hora:</label>
+        <input
+          type="datetime-local"
+          className="edit-input"
+          value={data.data || ""}
+          onChange={(e) => onDataChange({ ...data, data: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Status:</label>
+        <select
+          className="edit-input"
+          value={data.status || "Agendado"}
+          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
+        >
+          <option value="Agendado">Agendado</option>
+          <option value="Concluído">Concluído</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+function AcompanhamentoExpForm({ data, onDataChange }) {
+  const checklist = {
+    check30: data.check30,
+    check60: data.check60,
+    checkFinal: data.checkFinal,
+  };
+  const handleCheckChange = (key, value) => {
+    onDataChange({ ...data, [key]: value });
+  };
+  return (
+    <>
+      <div className="edit-section">
+        <label>Data de Início:</label>
+        <input
+          type="date"
+          className="edit-input"
+          value={data.dataInicio || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, dataInicio: e.target.value })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Checkpoints:</label>
+        <div className="checklist-container">
+          {Object.keys(checklist).map((key) => (
+            <div key={key} className="checklist-item">
+              <input
+                type="checkbox"
+                id={`check-${key}`}
+                checked={!!data[key]}
+                onChange={(e) => handleCheckChange(key, e.target.checked)}
+              />
+              <label htmlFor={`check-${key}`}>{`Feedback ${key.replace(
+                "check",
+                ""
+              )} dias`}</label>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="edit-section">
+        <label>Resultado Final:</label>
+        <select
+          className="edit-input"
+          value={data.resultado || "Em Andamento"}
+          onChange={(e) => onDataChange({ ...data, resultado: e.target.value })}
+        >
+          <option value="Em Andamento">Em Andamento</option>
+          <option value="Aprovado">Aprovado</option>
+          <option value="Não Aprovado">Não Aprovado</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+//COMUNICAÇÃO
+function EmailForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Para:</label>
+        <input
+          type="email"
+          className="edit-input"
+          placeholder="destinatario@email.com"
+          value={data.to || ""}
+          onChange={(e) => onDataChange({ ...data, to: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Assunto:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.subject || ""}
+          onChange={(e) => onDataChange({ ...data, subject: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Corpo do Email:</label>
+        <textarea
+          className="edit-input"
+          rows="4"
+          value={data.body || ""}
+          onChange={(e) => onDataChange({ ...data, body: e.target.value })}
+        />
+      </div>
+    </>
+  );
+}
+// --- FIM DOS FORMULÁRIOS ---
+
+export default function EditPanel({ node, onSave, onClose }) {
+  const [formData, setFormData] = useState(node.data);
+  useEffect(() => {
+    setFormData(node.data);
+  }, [node]);
+  const handleSave = () => {
+    onSave(node.id, formData);
+  };
+
+  const renderForm = () => {
+    switch (node.type) {
+      case "process":
+      case "espera":
+      case "decision":
+        return <ProcessoForm data={formData} onDataChange={setFormData} />;
+      case "techinicalInterview":
+        return (
+          <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
+        );
+      case "start":
+      case "end":
+        return <StartEndForm data={formData} onDataChange={setFormData} />;
+      case "verifyDoc":
+        return <VerifyDocForm data={formData} onDataChange={setFormData} />;
+      case "cartaOferta":
+        return <CartaOfertaForm data={formData} onDataChange={setFormData} />;
+      case "email":
+        return <EmailForm data={formData} onDataChange={setFormData} />;
+      case "exameAdmissional":
+        return (
+          <ExameAdmissionalForm data={formData} onDataChange={setFormData} />
+        );
+      case "assinaturaContrato":
+        return (
+          <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
+        );
+      case "dateInterview":
+        return <DateInterviewForm data={formData} onDataChange={setFormData} />;
+      default:
+        return <ProcessoForm data={formData} onDataChange={setFormData} />;
+      case "treinamentoAgenda":
+        return (
+          <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
+        );
+      case "acompanhamentoExp":
+        return (
+          <AcompanhamentoExpForm data={formData} onDataChange={setFormData} />
+        );
+    }
+  };
+
+  return (
+    <div className={`edit-panel ${node ? "show" : ""}`}>
+      <div className="edit-header">
+        <h3>Editar Nó</h3>
+        <button className="close-btn" onClick={onClose}>
+          &times;
+        </button>
+      </div>
+      <div className="edit-content">
+        {renderForm()}
+        <button className="edit-save-btn" onClick={handleSave}>
+          Salvar Alterações
+        </button>
+      </div>
+    </div>
+  );
+}

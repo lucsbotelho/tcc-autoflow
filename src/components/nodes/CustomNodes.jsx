@@ -1,0 +1,332 @@
+import React from "react";
+import { Handle, Position } from "@xyflow/react";
+import { getColorForString, formatDate } from "../../utils";
+import "./CustomNode.css";
+
+// --- NÓS GERAIS ---
+
+export function StartNode({ data }) {
+  return (
+    <div className="node-body start">
+      <Handle type="source" position={Position.Bottom} />
+      <span>
+        <i className="fas fa-play-circle"></i>
+        {data.label}
+      </span>
+    </div>
+  );
+}
+
+export function EndNode({ data }) {
+  return (
+    <div className="node-body end">
+      <Handle type="target" position={Position.Top} />
+      <span>
+        <i className="fas fa-stop-circle"></i>
+        {data.label}
+      </span>
+    </div>
+  );
+}
+
+export function EsperaNode({ data }) {
+  return (
+    <div className="node-body espera">
+      <Handle type="target" position={Position.Top} />
+      <Handle type="source" position={Position.Bottom} />
+      <span>
+        <i className="fas fa-solid fa-clock"></i>
+        {data.label}
+      </span>
+    </div>
+  );
+}
+
+export function DecisionNode({ data }) {
+  return (
+    <div className="node-body decision">
+      <Handle type="target" position={Position.Top} />
+      <Handle type="source" position={Position.Bottom} />
+      <Handle type="source" position={Position.Right} />
+      <span>
+        <i className="fas fa-diamond"></i>
+        {data.label}
+      </span>
+    </div>
+  );
+}
+
+export function ProcessoNode({ data }) {
+  return (
+    <div className="node-body process">
+      <Handle type="target" position={Position.Top} />
+      <div>
+        <i className="fas fa-square"></i>
+        {data.label}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+// --- NÓS DE RH E ADMISSÃO ---
+
+export function VerifyDocNode({ data }) {
+  const { label = "Verificar Documentos", checklist = {} } = data;
+  const total = Object.keys(checklist).length;
+  const concluidos = Object.values(checklist).filter(Boolean).length;
+  return (
+    <div className="node-body verifyDoc">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-file-alt"></i>
+        {label}
+      </div>
+      <small>
+        Progresso: {concluidos}/{total}
+      </small>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function DateInterviewNode({ data }) {
+  const { label = "Agendar Entrevista", date = "" } = data;
+  return (
+    <div className="node-body dateInterview">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-calendar-alt"></i> {label}
+      </div>
+      {date && <small>Data: {formatDate(date)}</small>}
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function EntrevistaTecnicaNode({ data }) {
+  const { label = "Entrevista Técnica", date = "", comments = "" } = data;
+  const stacks = comments
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return (
+    <div className="node-body techinicalInterview">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-user-tie"></i>
+        {label}
+      </div>
+      <div className="node-props">
+        {date && (
+          <div className="prop-row">
+            <span className="prop-label">Data:</span>
+            <span className="prop-value">{formatDate(date)}</span>
+          </div>
+        )}
+        {stacks.length > 0 && (
+          <div className="prop-row">
+            <span className="prop-label">Stacks:</span>
+            <div className="prop-value stacks-container">
+              {stacks.map((stack, index) => {
+                const colors = getColorForString(stack);
+                return (
+                  <span
+                    key={index}
+                    className="stack-tag"
+                    style={{ backgroundColor: colors.bg, color: colors.text }}
+                  >
+                    {stack}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function ExameAdmissionalNode({ data }) {
+  const {
+    label = "Exame Admissional",
+    status = "Agendado",
+    clinica = "",
+  } = data;
+  return (
+    <div className="node-body exameAdmissional">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-stethoscope"></i>
+        {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Status:</span>
+          <span className="prop-value">{status}</span>
+        </div>
+        {clinica && (
+          <div className="prop-row">
+            <span className="prop-label">Clínica:</span>
+            <span className="prop-value">{clinica}</span>
+          </div>
+        )}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function CartaOfertaNode({ data }) {
+  const {
+    label = "Carta Oferta",
+    cargo = "",
+    status = "Aguardando",
+    salario = 0,
+    beneficios = "",
+  } = data;
+  const beneficiosList = beneficios
+    .split(",")
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="node-body cartaOferta">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-file-signature"></i>
+        {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Status:</span>
+          <span className="prop-value">{status}</span>
+        </div>
+        {cargo && (
+          <div className="prop-row">
+            <span className="prop-label">Cargo:</span>
+            <span className="prop-value">{cargo}</span>
+          </div>
+        )}
+        {salario > 0 && (
+          <div className="prop-row">
+            <span className="prop-label">Salário:</span>
+            <span className="prop-value">R$ {salario.toFixed(2)}</span>
+          </div>
+        )}
+        {beneficiosList.length > 0 && (
+          <div className="prop-row">
+            <span className="prop-label">Benefícios:</span>
+            <div className="prop-value stacks-container">
+              {beneficiosList.map((beneficio, index) => {
+                const colors = getColorForString(beneficio);
+                return (
+                  <span
+                    key={index}
+                    className="stack-tag"
+                    style={{ backgroundColor: colors.bg, color: colors.text }}
+                  >
+                    {beneficio}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+// --- NÓS DE ONBOARDING E PÓS-ADMISSÃO ---
+export function AssinaturaContratoNode({ data }) {
+  const { label = "Assinatura Contrato", tipo = "CLT" } = data;
+  return (
+    <div className="node-body assinaturaContrato">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-file-contract"></i>
+        {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Tipo:</span>
+          <span className="prop-value">{tipo}</span>
+        </div>
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function TreinamentoAgendaNode({ data }) {
+  const {
+    label = "Agendar Treinamento",
+    nome = "",
+    status = "Agendado",
+  } = data;
+  return (
+    <div className="node-body treinamentoAgenda">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-chalkboard-teacher"></i> {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Status:</span>
+          <span className="prop-value">{status}</span>
+        </div>
+        {nome && (
+          <div className="prop-row">
+            <span className="prop-label">Curso:</span>
+            <span className="prop-value">{nome}</span>
+          </div>
+        )}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function AcompanhamentoExpNode({ data }) {
+  const { label = "Acompanhamento", resultado = "Em Andamento" } = data;
+  return (
+    <div className="node-body acompanhamentoExp">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-user-check"></i> {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Resultado:</span>
+          <span className="prop-value">{resultado}</span>
+        </div>
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+// --- NÓS DE COMUNICAÇÃO ---
+export function EmailNode({ data }) {
+  const { label = "Enviar E-mail", to = "" } = data;
+  return (
+    <div className="node-body email">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-envelope"></i>
+        {label}
+      </div>
+      {to && <small>Para: {to}</small>}
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
