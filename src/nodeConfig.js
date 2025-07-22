@@ -17,15 +17,36 @@ export const nodeGroups = {
 
 export const nodeConfig = {
   //NÓS GERAIS
-  start: { label: "Início", data: () => ({ label: "Início" }) },
-  end: { label: "Fim", data: () => ({ label: "Fim" }) },
-  process: { label: "Processo", data: () => ({ label: "Processo" }) },
-  espera: { label: "Esperar", data: () => ({ label: "Esperar" }) },
-  decision: { label: "Decisão", data: () => ({ label: "Decisão?" }) },
+  start: {
+    label: "Início",
+    icon: "fas fa-play-circle",
+    data: () => ({ label: "Início" }),
+  },
+  end: {
+    label: "Fim",
+    icon: "fas fa-stop-circle",
+    data: () => ({ label: "Fim" }),
+  },
+  process: {
+    label: "Processo",
+    icon: "fas fa-square",
+    data: () => ({ label: "Processo" }),
+  },
+  espera: {
+    label: "Esperar",
+    icon: "fa-solid fa-clock",
+    data: () => ({ label: "Esperar" }),
+  },
+  decision: {
+    label: "Decisão",
+    icon: "fas fa-diamond",
+    data: () => ({ label: "Decisão?" }),
+  },
 
   // RH & ADMISSÃO
   verifyDoc: {
     label: "Verificar Documentos",
+    icon: "fas fa-file-alt",
     data: () => ({
       label: "Verificar Documentos",
       checklist: {
@@ -38,14 +59,17 @@ export const nodeConfig = {
   },
   dateInterview: {
     label: "Agendar Entrevista",
+    icon: "fas fa-calendar-alt",
     data: () => ({ label: "Agendar Entrevista", date: "" }),
   },
   techinicalInterview: {
     label: "Entrevista Técnica",
+    icon: "fas fa-user-tie",
     data: () => ({ label: "Entrevista Técnica", date: "", comments: "" }),
   },
   exameAdmissional: {
     label: "Exame Admissional",
+    icon: "fas fa-stethoscope",
     data: () => ({
       label: "Exame Admissional",
       clinica: "",
@@ -54,6 +78,7 @@ export const nodeConfig = {
   },
   cartaOferta: {
     label: "Carta Oferta",
+    icon: "fas fa-file-signature",
     data: () => ({
       label: "Carta Oferta",
       cargo: "",
@@ -67,20 +92,24 @@ export const nodeConfig = {
   // ONBOARDING & PÓS-ADMISSÃO
   assinaturaContrato: {
     label: "Assinatura Contrato",
+    icon: "fas fa-file-contract",
     data: () => ({ label: "Assinatura Contrato", tipo: "CLT" }),
   },
   treinamentoAgenda: {
     label: "Agendar Treinamento",
+    icon: "fas fa-chalkboard-teacher",
     data: () => ({ label: "Agendar Treinamento" }),
   },
   acompanhamentoExp: {
     label: "Acompanhamento de Experiência",
+    icon: "fas fa-users",
     data: () => ({ label: "Acompanhamento de Experiência" }),
   },
 
   // COMUNICAÇÃO
   email: {
     label: "Enviar E-mail",
+    icon: "fas fa-envelope",
     data: () => ({ label: "Enviar E-mail", to: "", subject: "", body: "" }),
   },
 };

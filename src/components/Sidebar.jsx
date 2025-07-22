@@ -24,6 +24,7 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
                 className="node-btn"
                 onClick={() => addNode(type)}
               >
+                {config.icon && <i className={config.icon}></i>}
                 <span className="sidebar-text">{config.label}</span>
               </button>
             );
