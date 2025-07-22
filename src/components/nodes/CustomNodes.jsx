@@ -154,7 +154,18 @@ export function ExameAdmissionalNode({ data }) {
 }
 
 export function CartaOfertaNode({ data }) {
-  const { label = "Carta Oferta", cargo = "", status = "Aguardando" } = data;
+  const {
+    label = "Carta Oferta",
+    cargo = "",
+    status = "Aguardando",
+    salario = 0,
+    beneficios = "",
+  } = data;
+  const beneficiosList = beneficios
+    .split(",")
+    .map((b) => b.trim())
+    .filter(Boolean);
+
   return (
     <div className="node-body cartaOferta">
       <Handle type="target" position={Position.Top} />
@@ -168,6 +179,31 @@ export function CartaOfertaNode({ data }) {
           <div className="prop-row">
             <span className="prop-label">Cargo:</span>
             <span className="prop-value">{cargo}</span>
+          </div>
+        )}
+        {salario > 0 && (
+          <div className="prop-row">
+            <span className="prop-label">Salário:</span>
+            <span className="prop-value">R$ {salario.toFixed(2)}</span>
+          </div>
+        )}
+        {beneficiosList.length > 0 && (
+          <div className="prop-row">
+            <span className="prop-label">Benefícios:</span>
+            <div className="prop-value stacks-container">
+              {beneficiosList.map((beneficio, index) => {
+                const colors = getColorForString(beneficio);
+                return (
+                  <span
+                    key={index}
+                    className="stack-tag"
+                    style={{ backgroundColor: colors.bg, color: colors.text }}
+                  >
+                    {beneficio}
+                  </span>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

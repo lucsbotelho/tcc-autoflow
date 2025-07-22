@@ -57,6 +57,9 @@ export const nodeConfig = {
     data: () => ({
       label: "Carta Oferta",
       cargo: "",
+      salario: 0,
+      dataInicio: "",
+      beneficios: "",
       status: "Aguardando Envio",
     }),
   },

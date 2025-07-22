@@ -91,12 +91,56 @@ function CartaOfertaForm({ data, onDataChange }) {
   return (
     <>
       <div className="edit-section">
+        <label>Rótulo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.label || ""}
+          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
         <label>Cargo:</label>
         <input
           type="text"
           className="edit-input"
+          placeholder="Ex: Desenvolvedor"
           value={data.cargo || ""}
           onChange={(e) => onDataChange({ ...data, cargo: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Salário (R$):</label>
+        <input
+          type="number"
+          className="edit-input"
+          placeholder="Ex: 5000"
+          value={data.salario || 0}
+          onChange={(e) =>
+            onDataChange({ ...data, salario: parseFloat(e.target.value) })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data de Início:</label>
+        <input
+          type="date"
+          className="edit-input"
+          value={data.dataInicio || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, dataInicio: e.target.value })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Benefícios (separar por vírgula):</label>
+        <textarea
+          className="edit-input"
+          rows="3"
+          value={data.beneficios || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, beneficios: e.target.value })
+          }
         />
       </div>
       <div className="edit-section">
