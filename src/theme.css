@@ -1,24 +1,15 @@
 :root {
-  /* Tema Claro: Branco Pastel e Bege */
+  /* Tema Claro: Branco Pastel e Bege (do seu projeto original) */
   --background: #fefcf8;
   --foreground: #3c3c3c;
   --card-bg: #ffffff;
   --card-foreground: #3c3c3c;
   --primary-btn-bg: #d4a574;
   --primary-btn-text: #ffffff;
-  --secondary-btn-bg: #f5f1eb;
-  --secondary-btn-text: #6b5b47;
+  --secondary-btn-bg: #f5f1eb; /* Cor principal dos botões da sidebar */
+  --secondary-btn-text: #6b5b47; /* Cor do texto e ícones dos botões */
   --border-color: #e8dcc6;
-  --destructive-bg: #dc2626;
-  --destructive-text: #ffffff;
-  --node-process-border: #d4a574;
-  --node-decision-border: #e8dcc6;
-  --node-start-border: #10b981;
-  --node-end-border: #ef4444;
-  --sidebar-width: 380px; /* Largura fixa da barra lateral, o valor original é 380px*/
-  --node-email-border: #4caf50; /* Verde para o tema claro */
-  --node-verifyDoc-border: #ffa500;
-  --node-verifyDoc-bg: #fff8e1;
+  --sidebar-width: 380px;
 }
 
 .dark-mode {
