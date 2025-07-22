@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactFlow, Background, Controls } from "@xyflow/react";
+import { ReactFlow, Background, Controls, MiniMap } from "@xyflow/react";
 
 function FlowCanvas({
   nodes,
@@ -26,6 +26,7 @@ function FlowCanvas({
       defaultViewport={{ x: 100, y: 50, zoom: 1 }}
     >
       <Background variant="dots" gap={15} size={2} />
+      <MiniMap nodeStrokeWidth={5} zoomable pannable />
       <Controls />
     </ReactFlow>
   );

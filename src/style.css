@@ -87,3 +87,15 @@ body {
     right: 15px;
   }
 }
+
+.react-flow__minimap {
+  background-color: var(--secondary-btn-bg);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.178);
+}
+
+.react-flow__minimap .react-flow__minimap-mask {
+  background-color: var(--primary-btn-bg);
+  opacity: 0.15;
+}
