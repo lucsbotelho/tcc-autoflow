@@ -8,6 +8,8 @@ function FlowCanvas({
   onEdgesChange,
   nodeTypes,
   onNodeClick,
+  onConnect,
+  onElementsRemove,
 }) {
   return (
     <ReactFlow
@@ -16,6 +18,10 @@ function FlowCanvas({
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onNodeClick={onNodeClick} // Para reconhecer qual nó foi clicado
+      onConnect={onConnect}
+      onElementsRemove={onElementsRemove}
+      deleteKeyCode="Delete"
+      connectionLineType="smoothstep"
       nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
       fitView
     >

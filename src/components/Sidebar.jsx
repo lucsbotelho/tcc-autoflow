@@ -22,7 +22,7 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
               <button
                 key={type}
                 className="node-btn"
-                onClick={() => addNode(config.type, config.label)}
+                onClick={() => addNode(type)}
               >
                 <span className="sidebar-text">{config.label}</span>
               </button>

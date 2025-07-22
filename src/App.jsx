@@ -4,49 +4,61 @@ import {
   useNodesState,
   useEdgesState,
   useReactFlow,
+  addEdge,
 } from "@xyflow/react";
+
 import Sidebar from "./components/Sidebar";
 import FlowCanvas from "./components/FlowCanvas";
-import EditPanel from "./components/EditPanel"; // 1. Importamos o painel
+import EditPanel from "./components/EditPanel";
 
-import ProcessoNode from "./components/nodes/ProcessoNode";
-import EntrevistaTecnicaNode from "./components/nodes/EntrevistaTecnicaNode";
 import {
   StartNode,
   EndNode,
   EsperaNode,
   DecisionNode,
-} from "./components/nodes/GeneralNodes.jsx"; // A nova importação
+  ProcessoNode,
+  VerifyDocNode,
+  DateInterviewNode,
+  EntrevistaTecnicaNode,
+  ExameAdmissionalNode,
+  CartaOfertaNode,
+  AssinaturaContratoNode,
+  EmailNode,
+} from "./components/nodes/CustomNodes.jsx";
+
+import { nodeConfig } from "./nodeConfig";
 
 import "@xyflow/react/dist/style.css";
 import "./index.css";
+import "./theme.css"; // Garanta que o theme.css está sendo importado
 
 const nodeTypes = {
-  process: ProcessoNode,
-  techinicalInterview: EntrevistaTecnicaNode,
   start: StartNode,
   end: EndNode,
   espera: EsperaNode,
   decision: DecisionNode,
+  process: ProcessoNode,
+  verifyDoc: VerifyDocNode,
+  dateInterview: DateInterviewNode,
+  techinicalInterview: EntrevistaTecnicaNode,
+  exameAdmissional: ExameAdmissionalNode,
+  cartaOferta: CartaOfertaNode,
+  assinaturaContrato: AssinaturaContratoNode,
+  email: EmailNode,
 };
 
 function AppWrapper() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, _setEdges, onEdgesChange] = useEdgesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
   const nodeIdCounter = useRef(0);
-
-  // 2. Estado para guardar o nó selecionado
   const [selectedNode, setSelectedNode] = useState(null);
 
   const addNode = useCallback(
-    (type, label) => {
+    (type) => {
       const id = `node-${nodeIdCounter.current++}`;
-      const initialData =
-        type === "techinicalInterview"
-          ? { label, comments: "React,Node.js", date: "2025-07-25" }
-          : { label: label || `Nó ${type}` };
-
+      const config = nodeConfig[type];
+      const initialData = config ? config.data() : { label: `Nó ${type}` };
       const newNode = {
         id,
         type,
@@ -61,30 +73,45 @@ function AppWrapper() {
     [screenToFlowPosition, setNodes]
   );
 
-  // 3. Handler para quando um nó é clicado
-  const handleNodeClick = useCallback((event, node) => {
-    setSelectedNode(node);
-  }, []);
+  const onConnect = useCallback(
+    (params) =>
+      setEdges((eds) =>
+        addEdge({ ...params, type: "smoothstep", animated: true }, eds)
+      ),
+    [setEdges]
+  );
 
-  // 4. Handler para salvar os dados do painel
+  const onElementsRemove = useCallback(
+    (elementsToRemove) => {
+      const nodeIdsToRemove = new Set(
+        elementsToRemove.filter((el) => el.type).map((el) => el.id)
+      );
+      const edgeIdsToRemove = new Set(
+        elementsToRemove.filter((el) => !el.type).map((el) => el.id)
+      );
+      setNodes((nds) => nds.filter((n) => !nodeIdsToRemove.has(n.id)));
+      setEdges((eds) => eds.filter((e) => !edgeIdsToRemove.has(e.id)));
+    },
+    [setNodes, setEdges]
+  );
+
+  const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
+
   const handleSave = useCallback(
     (nodeId, data) => {
-      setNodes((nds) =>
-        nds.map((node) => (node.id === nodeId ? { ...node, data: data } : node))
-      );
-      setSelectedNode(null); // Fecha o painel após salvar
+      setNodes((nds) => nds.map((n) => (n.id === nodeId ? { ...n, data } : n)));
+      setSelectedNode(null);
     },
     [setNodes]
   );
 
-  // 5. Handler para fechar o painel
-  const handleClose = useCallback(() => {
-    setSelectedNode(null);
-  }, []);
+  const handleClose = useCallback(() => setSelectedNode(null), []);
 
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
+      {/* ALTERAÇÃO 1: Renderiza a Sidebar e passa a função para adicionar nós */}
       <Sidebar addNode={addNode} />
+
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas
           nodes={nodes}
@@ -92,10 +119,13 @@ function AppWrapper() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
-          onNodeClick={handleNodeClick} // 6. Passa o handler para o canvas
+          onNodeClick={handleNodeClick}
+          onConnect={onConnect}
+          onElementsRemove={onElementsRemove}
         />
       </main>
-      {/* 7. Renderiza o painel condicionalmente */}
+
+      {/* ALTERAÇÃO 2: Renderiza o painel de edição e passa TODAS as props necessárias */}
       {selectedNode && (
         <EditPanel
           node={selectedNode}
