@@ -30,14 +30,19 @@ export function EndNode({ data }) {
 }
 
 export function EsperaNode({ data }) {
+  const { espera = "" } = data;
   return (
     <div className="node-body espera">
       <Handle type="target" position={Position.Top} />
-      <Handle type="source" position={Position.Bottom} />
-      <span>
+      <div>
         <i className="fas fa-solid fa-clock"></i>
         {data.label}
-      </span>
+      </div>
+      <div className="prop-row">
+        <span className="prop-label">Razão:</span>
+        <span className="prop-value">{espera}</span>
+      </div>
+      <Handle type="source" position={Position.Bottom} />
     </div>
   );
 }
