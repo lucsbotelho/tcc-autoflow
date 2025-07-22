@@ -23,9 +23,9 @@ function FlowCanvas({
       deleteKeyCode="Delete"
       connectionLineType="smoothstep"
       nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
-      fitView
+      defaultViewport={{ x: 100, y: 50, zoom: 1 }}
     >
-      <Background variant="dots" gap={12} size={1} />
+      <Background variant="dots" gap={15} size={2} />
       <Controls />
     </ReactFlow>
   );
