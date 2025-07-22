@@ -9,7 +9,10 @@ export function StartNode({ data }) {
   return (
     <div className="node-body start">
       <Handle type="source" position={Position.Bottom} />
-      <span>{data.label}</span>
+      <span>
+        <i className="fas fa-play-circle"></i>
+        {data.label}
+      </span>
     </div>
   );
 }
@@ -18,7 +21,10 @@ export function EndNode({ data }) {
   return (
     <div className="node-body end">
       <Handle type="target" position={Position.Top} />
-      <span>{data.label}</span>
+      <span>
+        <i className="fas fa-stop-circle"></i>
+        {data.label}
+      </span>
     </div>
   );
 }
@@ -28,7 +34,10 @@ export function EsperaNode({ data }) {
     <div className="node-body espera">
       <Handle type="target" position={Position.Top} />
       <Handle type="source" position={Position.Bottom} />
-      <span>{data.label}</span>
+      <span>
+        <i className="fas fa-solid fa-clock"></i>
+        {data.label}
+      </span>
     </div>
   );
 }
@@ -39,7 +48,10 @@ export function DecisionNode({ data }) {
       <Handle type="target" position={Position.Top} />
       <Handle type="source" position={Position.Bottom} />
       <Handle type="source" position={Position.Right} />
-      <span>{data.label}</span>
+      <span>
+        <i className="fas fa-diamond"></i>
+        {data.label}
+      </span>
     </div>
   );
 }
@@ -48,7 +60,10 @@ export function ProcessoNode({ data }) {
   return (
     <div className="node-body process">
       <Handle type="target" position={Position.Top} />
-      <div>{data.label}</div>
+      <div>
+        <i className="fas fa-square"></i>
+        {data.label}
+      </div>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
@@ -63,7 +78,10 @@ export function VerifyDocNode({ data }) {
   return (
     <div className="node-body verifyDoc">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        <i className="fas fa-file-alt"></i>
+        {label}
+      </div>
       <small>
         Progresso: {concluidos}/{total}
       </small>
@@ -77,7 +95,10 @@ export function DateInterviewNode({ data }) {
   return (
     <div className="node-body dateInterview">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-calendar-alt"></i> {label}
+      </div>
       {date && <small>Data: {formatDate(date)}</small>}
       <Handle type="source" position={Position.Bottom} />
     </div>
@@ -93,7 +114,11 @@ export function EntrevistaTecnicaNode({ data }) {
   return (
     <div className="node-body techinicalInterview">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-user-tie"></i>
+        {label}
+      </div>
       <div className="node-props">
         {date && (
           <div className="prop-row">
@@ -135,7 +160,10 @@ export function ExameAdmissionalNode({ data }) {
   return (
     <div className="node-body exameAdmissional">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        <i className="fas fa-stethoscope"></i>
+        {label}
+      </div>
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Status:</span>
@@ -169,7 +197,11 @@ export function CartaOfertaNode({ data }) {
   return (
     <div className="node-body cartaOferta">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-file-signature"></i>
+        {label}
+      </div>
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Status:</span>
@@ -212,12 +244,17 @@ export function CartaOfertaNode({ data }) {
   );
 }
 
+// --- NÓS DE ONBOARDING E PÓS-ADMISSÃO ---
 export function AssinaturaContratoNode({ data }) {
   const { label = "Assinatura Contrato", tipo = "CLT" } = data;
   return (
     <div className="node-body assinaturaContrato">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-file-contract"></i>
+        {label}
+      </div>
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Tipo:</span>
@@ -283,7 +320,11 @@ export function EmailNode({ data }) {
   return (
     <div className="node-body email">
       <Handle type="target" position={Position.Top} />
-      <div className="node-title">{label}</div>
+      <div className="node-title">
+        {" "}
+        <i className="fas fa-envelope"></i>
+        {label}
+      </div>
       {to && <small>Para: {to}</small>}
       <Handle type="source" position={Position.Bottom} />
     </div>
