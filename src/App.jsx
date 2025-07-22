@@ -11,6 +11,12 @@ import EditPanel from "./components/EditPanel"; // 1. Importamos o painel
 
 import ProcessoNode from "./components/nodes/ProcessoNode";
 import EntrevistaTecnicaNode from "./components/nodes/EntrevistaTecnicaNode";
+import {
+  StartNode,
+  EndNode,
+  EsperaNode,
+  DecisionNode,
+} from "./components/nodes/GeneralNodes.jsx"; // A nova importação
 
 import "@xyflow/react/dist/style.css";
 import "./index.css";
@@ -18,6 +24,10 @@ import "./index.css";
 const nodeTypes = {
   process: ProcessoNode,
   techinicalInterview: EntrevistaTecnicaNode,
+  start: StartNode,
+  end: EndNode,
+  espera: EsperaNode,
+  decision: DecisionNode,
 };
 
 function AppWrapper() {
