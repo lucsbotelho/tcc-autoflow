@@ -95,7 +95,9 @@
 }
 
 .node-btn:hover {
-  background-color: var(--primary-btn-bg);
-  color: var(--primary-btn-text);
-  border-color: var(--primary-btn-bg);
+  background-color: var(--secondary-btn-bg);
+  filter: brightness(0.95);
+  color: var(--foreground);
+  border-color: var(--border-color);
+  border-radius: 12px;
 }

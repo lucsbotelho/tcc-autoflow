@@ -111,18 +111,15 @@ function AppWrapper() {
     [setNodes]
   );
   const handleClose = useCallback(() => setSelectedNode(null), []);
-
   const handleThemeToggle = () => {
     setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
   };
-
   const handleClear = () => {
     if (window.confirm("Tem certeza que deseja limpar todo o fluxograma?")) {
       setNodes([]);
       setEdges([]);
     }
   };
-
   const handleSaveFlowchart = () => {
     // Lógica para salvar viria aqui. Por enquanto, um alerta.
     alert(
