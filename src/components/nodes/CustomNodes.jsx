@@ -229,6 +229,54 @@ export function AssinaturaContratoNode({ data }) {
   );
 }
 
+export function TreinamentoAgendaNode({ data }) {
+  const {
+    label = "Agendar Treinamento",
+    nome = "",
+    status = "Agendado",
+  } = data;
+  return (
+    <div className="node-body treinamentoAgenda">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-chalkboard-teacher"></i> {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Status:</span>
+          <span className="prop-value">{status}</span>
+        </div>
+        {nome && (
+          <div className="prop-row">
+            <span className="prop-label">Curso:</span>
+            <span className="prop-value">{nome}</span>
+          </div>
+        )}
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+export function AcompanhamentoExpNode({ data }) {
+  const { label = "Acompanhamento", resultado = "Em Andamento" } = data;
+  return (
+    <div className="node-body acompanhamentoExp">
+      <Handle type="target" position={Position.Top} />
+      <div className="node-title">
+        <i className="fas fa-user-check"></i> {label}
+      </div>
+      <div className="node-props">
+        <div className="prop-row">
+          <span className="prop-label">Resultado:</span>
+          <span className="prop-value">{resultado}</span>
+        </div>
+      </div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
 // --- NÓS DE COMUNICAÇÃO ---
 export function EmailNode({ data }) {
   const { label = "Enviar E-mail", to = "" } = data;

@@ -67,3 +67,9 @@
   font-size: 0.85em;
   font-weight: 500;
 }
+
+.node-body.treinamentoAgenda,
+.node-body.acompanhamentoExp {
+  border-color: #14b8a6; /* Um verde-azulado para diferenciar */
+  text-align: left;
+}

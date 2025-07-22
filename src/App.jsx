@@ -24,6 +24,8 @@ import {
   CartaOfertaNode,
   AssinaturaContratoNode,
   EmailNode,
+  TreinamentoAgendaNode,
+  AcompanhamentoExpNode,
 } from "./components/nodes/CustomNodes.jsx";
 
 import { nodeConfig } from "./nodeConfig";
@@ -45,6 +47,8 @@ const nodeTypes = {
   cartaOferta: CartaOfertaNode,
   assinaturaContrato: AssinaturaContratoNode,
   email: EmailNode,
+  treinamentoAgenda: TreinamentoAgendaNode,
+  acompanhamentoExp: AcompanhamentoExpNode,
 };
 
 function AppWrapper() {

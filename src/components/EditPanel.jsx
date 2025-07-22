@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./EditPanel.css";
 
 // --- INÍCIO DOS FORMULÁRIOS ESPECÍFICOS ---
-
+// NÓS PADRÃO
 function ProcessoForm({ data, onDataChange }) {
   return (
     <div className="edit-section">
@@ -16,6 +16,17 @@ function ProcessoForm({ data, onDataChange }) {
     </div>
   );
 }
+
+function StartEndForm({ data }) {
+  return (
+    <div className="edit-section">
+      <label>Rótulo:</label>
+      <input type="text" className="edit-input" value={data.label} disabled />
+    </div>
+  );
+}
+
+// NÓS DE RH E ADMISSÃO
 
 function EntrevistaTecnicaForm({ data, onDataChange }) {
   return (
@@ -48,15 +59,6 @@ function EntrevistaTecnicaForm({ data, onDataChange }) {
         />
       </div>
     </>
-  );
-}
-
-function StartEndForm({ data }) {
-  return (
-    <div className="edit-section">
-      <label>Rótulo:</label>
-      <input type="text" className="edit-input" value={data.label} disabled />
-    </div>
   );
 }
 
@@ -160,6 +162,169 @@ function CartaOfertaForm({ data, onDataChange }) {
   );
 }
 
+function DateInterviewForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Data da Entrevista:</label>
+      <input
+        type="date"
+        className="edit-input"
+        value={data.date || ""}
+        onChange={(e) => onDataChange({ ...data, date: e.target.value })}
+      />
+    </div>
+  );
+}
+
+function ExameAdmissionalForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Clínica:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.clinica || ""}
+          onChange={(e) => onDataChange({ ...data, clinica: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Status:</label>
+        <select
+          className="edit-input"
+          value={data.status || "Agendado"}
+          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
+        >
+          <option value="Agendado">Agendado</option>
+          <option value="Realizado">Realizado</option>
+          <option value="Aprovado">Aprovado</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+// NÓS DE ONBOARDING E PÓS-ADMISSÃO
+function AssinaturaContratoForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Tipo de Contrato:</label>
+      <select
+        className="edit-input"
+        value={data.tipo || "CLT"}
+        onChange={(e) => onDataChange({ ...data, tipo: e.target.value })}
+      >
+        <option value="CLT">CLT</option>
+        <option value="Estágio">Estágio</option>
+        <option value="PJ">PJ</option>
+      </select>
+    </div>
+  );
+}
+
+function TreinamentoAgendaForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Nome do Treinamento:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.nome || ""}
+          onChange={(e) => onDataChange({ ...data, nome: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Instrutor/Departamento:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.instrutor || ""}
+          onChange={(e) => onDataChange({ ...data, instrutor: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data e Hora:</label>
+        <input
+          type="datetime-local"
+          className="edit-input"
+          value={data.data || ""}
+          onChange={(e) => onDataChange({ ...data, data: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Status:</label>
+        <select
+          className="edit-input"
+          value={data.status || "Agendado"}
+          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
+        >
+          <option value="Agendado">Agendado</option>
+          <option value="Concluído">Concluído</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+function AcompanhamentoExpForm({ data, onDataChange }) {
+  const checklist = {
+    check30: data.check30,
+    check60: data.check60,
+    checkFinal: data.checkFinal,
+  };
+  const handleCheckChange = (key, value) => {
+    onDataChange({ ...data, [key]: value });
+  };
+  return (
+    <>
+      <div className="edit-section">
+        <label>Data de Início:</label>
+        <input
+          type="date"
+          className="edit-input"
+          value={data.dataInicio || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, dataInicio: e.target.value })
+          }
+        />
+      </div>
+      <div className="edit-section">
+        <label>Checkpoints:</label>
+        <div className="checklist-container">
+          {Object.keys(checklist).map((key) => (
+            <div key={key} className="checklist-item">
+              <input
+                type="checkbox"
+                id={`check-${key}`}
+                checked={!!data[key]}
+                onChange={(e) => handleCheckChange(key, e.target.checked)}
+              />
+              <label htmlFor={`check-${key}`}>{`Feedback ${key.replace(
+                "check",
+                ""
+              )} dias`}</label>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="edit-section">
+        <label>Resultado Final:</label>
+        <select
+          className="edit-input"
+          value={data.resultado || "Em Andamento"}
+          onChange={(e) => onDataChange({ ...data, resultado: e.target.value })}
+        >
+          <option value="Em Andamento">Em Andamento</option>
+          <option value="Aprovado">Aprovado</option>
+          <option value="Não Aprovado">Não Aprovado</option>
+        </select>
+      </div>
+    </>
+  );
+}
+
+//COMUNICAÇÃO
 function EmailForm({ data, onDataChange }) {
   return (
     <>
@@ -192,65 +357,6 @@ function EmailForm({ data, onDataChange }) {
         />
       </div>
     </>
-  );
-}
-
-function ExameAdmissionalForm({ data, onDataChange }) {
-  return (
-    <>
-      <div className="edit-section">
-        <label>Clínica:</label>
-        <input
-          type="text"
-          className="edit-input"
-          value={data.clinica || ""}
-          onChange={(e) => onDataChange({ ...data, clinica: e.target.value })}
-        />
-      </div>
-      <div className="edit-section">
-        <label>Status:</label>
-        <select
-          className="edit-input"
-          value={data.status || "Agendado"}
-          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
-        >
-          <option value="Agendado">Agendado</option>
-          <option value="Realizado">Realizado</option>
-          <option value="Aprovado">Aprovado</option>
-        </select>
-      </div>
-    </>
-  );
-}
-
-function AssinaturaContratoForm({ data, onDataChange }) {
-  return (
-    <div className="edit-section">
-      <label>Tipo de Contrato:</label>
-      <select
-        className="edit-input"
-        value={data.tipo || "CLT"}
-        onChange={(e) => onDataChange({ ...data, tipo: e.target.value })}
-      >
-        <option value="CLT">CLT</option>
-        <option value="Estágio">Estágio</option>
-        <option value="PJ">PJ</option>
-      </select>
-    </div>
-  );
-}
-
-function DateInterviewForm({ data, onDataChange }) {
-  return (
-    <div className="edit-section">
-      <label>Data da Entrevista:</label>
-      <input
-        type="date"
-        className="edit-input"
-        value={data.date || ""}
-        onChange={(e) => onDataChange({ ...data, date: e.target.value })}
-      />
-    </div>
   );
 }
 // --- FIM DOS FORMULÁRIOS ---
@@ -295,6 +401,14 @@ export default function EditPanel({ node, onSave, onClose }) {
         return <DateInterviewForm data={formData} onDataChange={setFormData} />;
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
+      case "treinamentoAgenda":
+        return (
+          <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
+        );
+      case "acompanhamentoExp":
+        return (
+          <AcompanhamentoExpForm data={formData} onDataChange={setFormData} />
+        );
     }
   };
 

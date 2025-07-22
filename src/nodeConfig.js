@@ -98,12 +98,25 @@ export const nodeConfig = {
   treinamentoAgenda: {
     label: "Agendar Treinamento",
     icon: "fas fa-chalkboard-teacher",
-    data: () => ({ label: "Agendar Treinamento" }),
+    data: () => ({
+      label: "Agendar Treinamento",
+      nome: "",
+      instrutor: "",
+      data: "",
+      status: "Agendado",
+    }),
   },
   acompanhamentoExp: {
     label: "Acompanhamento de Experiência",
-    icon: "fas fa-users",
-    data: () => ({ label: "Acompanhamento de Experiência" }),
+    icon: "fas fa-user-check",
+    data: () => ({
+      label: "Acompanhamento de Experiência",
+      dataInicio: "",
+      check30: false,
+      check60: false,
+      checkFinal: false,
+      resultado: "Em Andamento",
+    }),
   },
 
   // COMUNICAÇÃO
