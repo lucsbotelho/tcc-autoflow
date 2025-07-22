@@ -1,0 +1,68 @@
+.node-body {
+  background-color: var(--card-bg);
+  padding: 12px 20px;
+  border-radius: 8px;
+  min-width: 180px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--card-foreground);
+  border: 2px solid grey;
+}
+
+.node-body.process {
+  border-color: var(--node-process-border);
+}
+
+.node-body.techinicalInterview {
+  text-align: left;
+  min-width: 240px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-props {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.prop-row {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.9em;
+}
+
+.prop-label {
+  color: var(--secondary-btn-text);
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.prop-value {
+  font-weight: 500;
+  flex-grow: 1;
+}
+
+.stacks-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stack-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
