@@ -57,7 +57,13 @@ function AppWrapper() {
   const { screenToFlowPosition } = useReactFlow();
   const nodeIdCounter = useRef(0);
   const [selectedNode, setSelectedNode] = useState(null);
+  const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
+  const [theme, setTheme] = useState("light");
 
+  React.useEffect(() => {
+    document.body.className = "";
+    document.body.classList.add(theme + "-mode");
+  }, [theme]);
   const addNode = useCallback(
     (type) => {
       const id = `node-${nodeIdCounter.current++}`;
@@ -76,7 +82,6 @@ function AppWrapper() {
     },
     [screenToFlowPosition, setNodes]
   );
-
   const onConnect = useCallback(
     (params) =>
       setEdges((eds) =>
@@ -84,7 +89,6 @@ function AppWrapper() {
       ),
     [setEdges]
   );
-
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
@@ -98,9 +102,7 @@ function AppWrapper() {
     },
     [setNodes, setEdges]
   );
-
   const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
-
   const handleSave = useCallback(
     (nodeId, data) => {
       setNodes((nds) => nds.map((n) => (n.id === nodeId ? { ...n, data } : n)));
@@ -108,13 +110,38 @@ function AppWrapper() {
     },
     [setNodes]
   );
-
   const handleClose = useCallback(() => setSelectedNode(null), []);
+
+  const handleThemeToggle = () => {
+    setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
+  };
+
+  const handleClear = () => {
+    if (window.confirm("Tem certeza que deseja limpar todo o fluxograma?")) {
+      setNodes([]);
+      setEdges([]);
+    }
+  };
+
+  const handleSaveFlowchart = () => {
+    // Lógica para salvar viria aqui. Por enquanto, um alerta.
+    alert(
+      `Salvando "${flowchartName}"... (lógica de backend a ser implementada)`
+    );
+  };
 
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
       {/* ALTERAÇÃO 1: Renderiza a Sidebar e passa a função para adicionar nós */}
-      <Sidebar addNode={addNode} />
+      <Sidebar
+        addNode={addNode}
+        onClear={handleClear}
+        onSave={handleSaveFlowchart}
+        onThemeToggle={handleThemeToggle}
+        theme={theme}
+        flowchartName={flowchartName}
+        onFlowchartNameChange={(e) => setFlowchartName(e.target.value)}
+      />
 
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
 import { nodeConfig, nodeGroups } from "../nodeConfig";
+import SidebarHeader from "./SidebarHeader"; // Importa o cabeçalho
+import SidebarActions from "./SidebarActions"; // Importa as ações
 
 // Componente para um grupo de botões (ex: Geral, RH)
 function NodeGroup({ groupName, nodeTypes, addNode }) {
@@ -35,17 +37,43 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
   );
 }
 
-export default function Sidebar({ addNode }) {
+export default function Sidebar(props) {
+  const [openGroupName, setOpenGroupName] = useState("Geral");
+
+  const handleToggle = (groupName) => {
+    setOpenGroupName(openGroupName === groupName ? null : groupName);
+  };
+
   return (
     <aside className="sidebar">
-      {Object.entries(nodeGroups).map(([groupName, nodeTypes]) => (
-        <NodeGroup
-          key={groupName}
-          groupName={groupName}
-          nodeTypes={nodeTypes}
-          addNode={addNode}
-        />
-      ))}
+      {/* Componente do Cabeçalho */}
+      <SidebarHeader
+        name={props.flowchartName}
+        onNameChange={props.onFlowchartNameChange}
+        onSave={props.onSave}
+        onThemeToggle={props.onThemeToggle}
+        theme={props.theme}
+      />
+
+      <div className="node-groups-container">
+        {Object.entries(nodeGroups).map(([groupName, nodeTypes]) => (
+          <NodeGroup
+            key={groupName}
+            groupName={groupName}
+            nodeTypes={nodeTypes}
+            addNode={props.addNode}
+            isOpen={openGroupName === groupName}
+            onToggle={() => handleToggle(groupName)}
+          />
+        ))}
+      </div>
+
+      {/* Componente das Ações */}
+      <SidebarActions
+        onClear={props.onClear}
+        onRun={() => alert("Executar - Lógica a ser implementada!")}
+        onDashboard={() => alert("Voltar - Lógica a ser implementada!")}
+      />
     </aside>
   );
 }
