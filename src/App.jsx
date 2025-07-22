@@ -1,4 +1,4 @@
-import React, { _useState, useCallback, useRef } from "react";
+import React, { useCallback, useRef } from "react";
 import {
   ReactFlowProvider,
   useNodesState,
@@ -8,15 +8,21 @@ import {
 import Sidebar from "./components/Sidebar";
 import FlowCanvas from "./components/FlowCanvas";
 
+import ProcessoNode from "./components/nodes/ProcessoNode";
+import EntrevistaTecnicaNode from "./components/nodes/EntrevistaTecnicaNode";
+
 import "@xyflow/react/dist/style.css";
 import "./index.css";
-import "./theme.css";
-import "./style.css";
 
-// O AppWrapper é necessário porque o hook useReactFlow só funciona
-// dentro de um componente filho do ReactFlowProvider.
+//criamos o objeto que mapeia o NOME do tipo ao COMPONENTE
+const nodeTypes = {
+  process: ProcessoNode,
+  techinicalInterview: EntrevistaTecnicaNode,
+  // podemos adicionar mais tipos de nós aqui
+};
+
 function AppWrapper() {
-  const [nodes, setNodes, onNodesChange] = useNodesState([]); // Começamos com a tela vazia
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, _setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
   const nodeIdCounter = useRef(0);
@@ -24,11 +30,18 @@ function AppWrapper() {
   const addNode = useCallback(
     (type, label) => {
       const id = `node-${nodeIdCounter.current++}`;
+
+      // dados de teste para o nó
+      const initialData =
+        type === "techinicalInterview"
+          ? { label, comments: "React,Node.js", date: "2025-07-25" }
+          : { label: label || `Nó ${type}` };
+
       const newNode = {
         id,
-        type, // O tipo virá do nodeConfig (ex: 'process', 'email')
-        position: screenToFlowPosition({ x: 400, y: 150 }), // Posição inicial fixa por enquanto
-        data: { label: label || `Nó ${type}` },
+        type,
+        position: screenToFlowPosition({ x: 400, y: 150 }),
+        data: initialData,
       };
       setNodes((nds) => nds.concat(newNode));
     },
@@ -44,13 +57,13 @@ function AppWrapper() {
           edges={edges}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
+          nodeTypes={nodeTypes}
         />
       </main>
     </div>
   );
 }
 
-// O componente App principal apenas fornece o contexto.
 export default function App() {
   return (
     <ReactFlowProvider>
