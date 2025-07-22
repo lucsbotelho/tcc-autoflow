@@ -1,0 +1,44 @@
+:root {
+  /* Tema Claro: Branco Pastel e Bege */
+  --background: #fefcf8;
+  --foreground: #3c3c3c;
+  --card-bg: #ffffff;
+  --card-foreground: #3c3c3c;
+  --primary-btn-bg: #d4a574;
+  --primary-btn-text: #ffffff;
+  --secondary-btn-bg: #f5f1eb;
+  --secondary-btn-text: #6b5b47;
+  --border-color: #e8dcc6;
+  --destructive-bg: #dc2626;
+  --destructive-text: #ffffff;
+  --node-process-border: #d4a574;
+  --node-decision-border: #e8dcc6;
+  --node-start-border: #10b981;
+  --node-end-border: #ef4444;
+  --sidebar-width: 380px; /* Largura fixa da barra lateral, o valor original é 380px*/
+  --node-email-border: #4caf50; /* Verde para o tema claro */
+  --node-verifyDoc-border: #ffa500;
+  --node-verifyDoc-bg: #fff8e1;
+}
+
+.dark-mode {
+  /* Tema Escuro: Azul Escuro e Roxo Escuro */
+  --background: #0f0f23;
+  --foreground: #e2e8f0;
+  --card-bg: #1a1a3a;
+  --card-foreground: #e2e8f0;
+  --primary-btn-bg: #6366f1;
+  --primary-btn-text: #ffffff;
+  --secondary-btn-bg: #2d2d5f;
+  --secondary-btn-text: #cbd5e1;
+  --border-color: #3730a3;
+  --destructive-bg: #ef4444;
+  --destructive-text: #ffffff;
+  --node-process-border: #6366f1;
+  --node-decision-border: #4338ca;
+  --node-start-border: #10b981;
+  --node-end-border: #ef4444;
+  --node-email-border: #2e7d32; /* Verde mais escuro para o tema escuro */
+  --node-verifyDoc-border: #ff8c00;
+  --node-verifyDoc-bg: #332900;
+}

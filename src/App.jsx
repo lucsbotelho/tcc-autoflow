@@ -10,6 +10,8 @@ import FlowCanvas from "./components/FlowCanvas";
 
 import "@xyflow/react/dist/style.css";
 import "./index.css";
+import "./theme.css";
+import "./style.css";
 
 // O AppWrapper é necessário porque o hook useReactFlow só funciona
 // dentro de um componente filho do ReactFlowProvider.
