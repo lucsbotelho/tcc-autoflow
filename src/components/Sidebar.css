@@ -132,3 +132,20 @@
   flex-grow: 1;
   justify-content: center;
 }
+
+.node-group-title .fa-chevron-down {
+  transition: transform 0.3s ease-in-out;
+  font-size: 0.8em;
+}
+
+.node-group.open .node-group-title .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.node-btn i {
+  transition: transform 0.2s ease-in-out;
+}
+
+.node-btn:hover i {
+  transform: scale(1.1);
+}

@@ -13,7 +13,7 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
       <h4 className="node-group-title" onClick={() => setIsOpen(!isOpen)}>
         <span className="sidebar-text">{groupName}</span>
         {/* Ícone de seta (pode ser substituído por uma imagem/ícone real) */}
-        <span>{isOpen ? "▼" : "►"}</span>
+        <i className="fas fa-chevron-down"></i>
       </h4>
       <div className="node-group-content">
         <div className="node-buttons-wrapper">
