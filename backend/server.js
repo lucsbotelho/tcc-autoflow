@@ -10,12 +10,14 @@ import Flowchart from "./models/Flowchart.js";
 
 //Routes
 import userRoutes from "./routes/users.js";
+import flowchartRoutes from "./routes/flowcharts.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 app.use("/api/users", userRoutes);
+app.use("/api/flowcharts", flowchartRoutes);
 
 app.get("/", (req, res) => {
   res.send("Servidor backend funcionando!");
