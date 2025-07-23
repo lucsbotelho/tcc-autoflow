@@ -82,6 +82,12 @@ function AppWrapper() {
     },
     [screenToFlowPosition, setNodes]
   );
+
+  const onConnect = useCallback(
+    (params) => setEdges((eds) => addEdge(params, eds)),
+    [setEdges]
+  );
+  /* CASO QUEIRA USAR A LINHA DE CONEXÃO ANIMADA
   const onConnect = useCallback(
     (params) =>
       setEdges((eds) =>
@@ -89,6 +95,7 @@ function AppWrapper() {
       ),
     [setEdges]
   );
+  */
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
