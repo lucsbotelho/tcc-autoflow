@@ -17,6 +17,32 @@ function ProcessoForm({ data, onDataChange }) {
   );
 }
 
+function EspearForm({ data, onDataChange }) {
+  return (
+    <>
+      <div className="edit-section">
+        <label>Rótulo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.label || ""}
+          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Motivo da espera</label>
+        <textarea
+          className="edit-input"
+          placeholder="Descreva o motivo da espera..."
+          rows="4"
+          value={data.espera || ""}
+          onChange={(e) => onDataChange({ ...data, espera: e.target.value })}
+        />
+      </div>
+    </>
+  );
+}
+
 function StartEndForm({ data }) {
   return (
     <div className="edit-section">
@@ -43,16 +69,17 @@ function EntrevistaTecnicaForm({ data, onDataChange }) {
       <div className="edit-section">
         <label>Data da Entrevista:</label>
         <input
-          type="date"
+          type="datetime-local"
           className="edit-input"
           value={data.date || ""}
           onChange={(e) => onDataChange({ ...data, date: e.target.value })}
         />
       </div>
       <div className="edit-section">
-        <label>Comentários / Stacks (separar por vírgula):</label>
+        <label>Comentários / Competências (separar por vírgula):</label>
         <textarea
           className="edit-input"
+          placeholder="Ex: Boa comunicação, Conhecimento técnico"
           rows="3"
           value={data.comments || ""}
           onChange={(e) => onDataChange({ ...data, comments: e.target.value })}
@@ -126,7 +153,7 @@ function CartaOfertaForm({ data, onDataChange }) {
       <div className="edit-section">
         <label>Data de Início:</label>
         <input
-          type="date"
+          type="datetime-local"
           className="edit-input"
           value={data.dataInicio || ""}
           onChange={(e) =>
@@ -138,6 +165,7 @@ function CartaOfertaForm({ data, onDataChange }) {
         <label>Benefícios (separar por vírgula):</label>
         <textarea
           className="edit-input"
+          placeholder="Ex: Vale Transporte, Vale Refeição"
           rows="3"
           value={data.beneficios || ""}
           onChange={(e) =>
@@ -164,15 +192,26 @@ function CartaOfertaForm({ data, onDataChange }) {
 
 function DateInterviewForm({ data, onDataChange }) {
   return (
-    <div className="edit-section">
-      <label>Data da Entrevista:</label>
-      <input
-        type="date"
-        className="edit-input"
-        value={data.date || ""}
-        onChange={(e) => onDataChange({ ...data, date: e.target.value })}
-      />
-    </div>
+    <>
+      <div className="edit-section">
+        <label>Rótulo:</label>
+        <input
+          type="text"
+          className="edit-input"
+          value={data.label || ""}
+          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data da Entrevista:</label>
+        <input
+          type="datetime-local"
+          className="edit-input"
+          value={data.date || ""}
+          onChange={(e) => onDataChange({ ...data, date: e.target.value })}
+        />
+      </div>
+    </>
   );
 }
 
@@ -184,8 +223,28 @@ function ExameAdmissionalForm({ data, onDataChange }) {
         <input
           type="text"
           className="edit-input"
+          placeholder="Ex: Clínica XYZ"
           value={data.clinica || ""}
           onChange={(e) => onDataChange({ ...data, clinica: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Endereço:</label>
+        <input
+          type="text"
+          className="edit-input"
+          placeholder="Ex: Rua das FLores, 123"
+          value={data.endereco || ""}
+          onChange={(e) => onDataChange({ ...data, endereco: e.target.value })}
+        />
+      </div>
+      <div className="edit-section">
+        <label>Data e Hora do Exame:</label>
+        <input
+          type="datetime-local"
+          className="edit-input"
+          value={data.dataExame || ""}
+          onChange={(e) => onDataChange({ ...data, dataExame: e.target.value })}
         />
       </div>
       <div className="edit-section">
@@ -281,7 +340,7 @@ function AcompanhamentoExpForm({ data, onDataChange }) {
       <div className="edit-section">
         <label>Data de Início:</label>
         <input
-          type="date"
+          type="datetime-local"
           className="edit-input"
           value={data.dataInicio || ""}
           onChange={(e) =>
@@ -343,6 +402,7 @@ function EmailForm({ data, onDataChange }) {
         <input
           type="text"
           className="edit-input"
+          placeholder="Assunto do Email"
           value={data.subject || ""}
           onChange={(e) => onDataChange({ ...data, subject: e.target.value })}
         />
@@ -351,6 +411,7 @@ function EmailForm({ data, onDataChange }) {
         <label>Corpo do Email:</label>
         <textarea
           className="edit-input"
+          placeholder="Escreva o conteúdo do email aqui..."
           rows="4"
           value={data.body || ""}
           onChange={(e) => onDataChange({ ...data, body: e.target.value })}
@@ -373,7 +434,9 @@ export default function EditPanel({ node, onSave, onClose }) {
   const renderForm = () => {
     switch (node.type) {
       case "process":
+        return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "espera":
+        return <EspearForm data={formData} onDataChange={setFormData} />;
       case "decision":
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "techinicalInterview":

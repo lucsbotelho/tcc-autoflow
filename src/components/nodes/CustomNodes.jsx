@@ -1,6 +1,6 @@
 import React from "react";
 import { Handle, Position } from "@xyflow/react";
-import { getColorForString, formatDate } from "../../utils";
+import { getColorForString, formatDateTime } from "../../utils";
 import "./CustomNode.css";
 
 // --- NÓS GERAIS ---
@@ -30,14 +30,19 @@ export function EndNode({ data }) {
 }
 
 export function EsperaNode({ data }) {
+  const { espera = "" } = data;
   return (
     <div className="node-body espera">
       <Handle type="target" position={Position.Top} />
-      <Handle type="source" position={Position.Bottom} />
-      <span>
+      <div>
         <i className="fas fa-solid fa-clock"></i>
         {data.label}
-      </span>
+      </div>
+      <div className="prop-row">
+        <span className="prop-label">Razão:</span>
+        <span className="prop-value">{espera}</span>
+      </div>
+      <Handle type="source" position={Position.Bottom} />
     </div>
   );
 }
@@ -96,10 +101,9 @@ export function DateInterviewNode({ data }) {
     <div className="node-body dateInterview">
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        {" "}
         <i className="fas fa-calendar-alt"></i> {label}
       </div>
-      {date && <small>Data: {formatDate(date)}</small>}
+      {date && <small>Data: {formatDateTime(date)}</small>}
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
@@ -123,7 +127,7 @@ export function EntrevistaTecnicaNode({ data }) {
         {date && (
           <div className="prop-row">
             <span className="prop-label">Data:</span>
-            <span className="prop-value">{formatDate(date)}</span>
+            <span className="prop-value">{formatDateTime(date)}</span>
           </div>
         )}
         {stacks.length > 0 && (
@@ -156,6 +160,8 @@ export function ExameAdmissionalNode({ data }) {
     label = "Exame Admissional",
     status = "Agendado",
     clinica = "",
+    endereco = "",
+    dataExame = "",
   } = data;
   return (
     <div className="node-body exameAdmissional">
@@ -173,6 +179,18 @@ export function ExameAdmissionalNode({ data }) {
           <div className="prop-row">
             <span className="prop-label">Clínica:</span>
             <span className="prop-value">{clinica}</span>
+          </div>
+        )}
+        {endereco && (
+          <div className="prop-row">
+            <span className="prop-label">Endereço:</span>
+            <span className="prop-value">{endereco}</span>
+          </div>
+        )}
+        {dataExame && (
+          <div className="prop-row">
+            <span className="prop-label">Data:</span>
+            <span className="prop-value">{formatDateTime(dataExame)}</span>
           </div>
         )}
       </div>
@@ -198,7 +216,6 @@ export function CartaOfertaNode({ data }) {
     <div className="node-body cartaOferta">
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        {" "}
         <i className="fas fa-file-signature"></i>
         {label}
       </div>
@@ -270,6 +287,8 @@ export function TreinamentoAgendaNode({ data }) {
   const {
     label = "Agendar Treinamento",
     nome = "",
+    instrutor = "",
+    dataTreinamento = "",
     status = "Agendado",
   } = data;
   return (
@@ -287,6 +306,20 @@ export function TreinamentoAgendaNode({ data }) {
           <div className="prop-row">
             <span className="prop-label">Curso:</span>
             <span className="prop-value">{nome}</span>
+          </div>
+        )}
+        {instrutor && (
+          <div className="prop-row">
+            <span className="prop-label">Instrutor: </span>
+            <span className="prop-value">{instrutor}</span>
+          </div>
+        )}
+        {dataTreinamento && (
+          <div className="prop-row">
+            <span className="prop-label">Data:</span>
+            <span className="prop-value">
+              {formatDateTime(dataTreinamento)}
+            </span>
           </div>
         )}
       </div>
@@ -316,16 +349,26 @@ export function AcompanhamentoExpNode({ data }) {
 
 // --- NÓS DE COMUNICAÇÃO ---
 export function EmailNode({ data }) {
-  const { label = "Enviar E-mail", to = "" } = data;
+  const { label = "Enviar E-mail", to = "", subject = "" } = data;
   return (
     <div className="node-body email">
       <Handle type="target" position={Position.Top} />
+
       <div className="node-title">
-        {" "}
         <i className="fas fa-envelope"></i>
         {label}
       </div>
-      {to && <small>Para: {to}</small>}
+      <div className="prop-row">
+        <span className="prop-label">Para:</span>
+        <span className="prop-value">{to}</span>
+      </div>
+      {subject && (
+        <div className="prop-row">
+          <span className="prop-label">Assunto:</span>
+          <span className="prop-value">{subject}</span>
+        </div>
+      )}
+
       <Handle type="source" position={Position.Bottom} />
     </div>
   );

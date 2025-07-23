@@ -1,0 +1,59 @@
+.floating-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10; /* Garante que fique sobre a grade do canvas */
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 8px 12px;
+
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.flowchart-name-input {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  width: 250px; /* Largura definida */
+  transition: all 0.2s;
+}
+
+.flowchart-name-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-btn-bg);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.header-actions button {
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--secondary-btn-bg);
+  color: var(--secondary-btn-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.header-actions button:hover {
+  background-color: var(--primary-btn-bg);
+  color: var(--primary-btn-text);
+}
