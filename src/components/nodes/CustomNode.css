@@ -1,0 +1,156 @@
+.node-body {
+  background-color: var(--card-bg);
+  padding: 12px 20px;
+  border-radius: 12px;
+  min-width: 180px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--card-foreground);
+  border: 2px solid grey;
+  cursor: grab;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.node-body:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.react-flow__node.selected .node-body {
+  box-shadow: 0 0 0 2px var(--primary-btn-bg), 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.react-flow__node.dragging .node-body {
+  cursor: grabbing;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.node-body.process {
+  border-color: var(--node-process-border);
+}
+
+.node-body.techinicalInterview {
+  border-color: #8b5cf6; /* Cor para entrevista técnica */
+  text-align: left;
+  min-width: 240px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-props {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.prop-row {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.9em;
+  width: 100%;
+}
+
+.prop-label {
+  color: var(--secondary-btn-text);
+  width: 65px;
+  flex-shrink: 0;
+  text-align: left;
+  margin-right: 2px;
+}
+
+.prop-value {
+  color: var(--card-foreground);
+  font-weight: 500;
+  text-align: left;
+  flex-grow: 1;
+  word-break: break-word;
+}
+.stacks-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stack-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.node-body.treinamentoAgenda,
+.node-body.acompanhamentoExp {
+  border-color: #14b8a6; /* Um verde-azulado para diferenciar */
+  text-align: left;
+}
+
+.node-body.start,
+.node-body.end {
+  border-radius: 9999px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.node-body.decision {
+  width: 150px;
+  height: 100px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-90deg);
+}
+
+.node-body.decision span {
+  display: block;
+  transform: rotate(90deg);
+}
+
+/* CORES DAS BORDAS DOS NÓS*/
+/* --- NÓS ESPECIAIS (INÍCIO E FIM) --- */
+.node-body.start {
+  border-color: var(--node-start-border);
+}
+.node-body.end {
+  border-color: var(--node-end-border);
+}
+
+/* --- GRUPO GERAL --- */
+.node-body.process,
+.node-body.espera,
+.node-body.decision {
+  border-color: var(--node-process-border); /* Cor primária do tema */
+}
+
+/* --- GRUPO RH & ADMISSÃO --- */
+.node-body.verifyDoc,
+.node-body.dateInterview,
+.node-body.techinicalInterview,
+.node-body.exameAdmissional,
+.node-body.cartaOferta {
+  border-color: var(--node-techInterview-border); /* Roxo */
+}
+
+/* --- GRUPO ONBOARDING & PÓS-ADMISSÃO --- */
+.node-body.assinaturaContrato,
+.node-body.treinamentoAgenda,
+.node-body.acompanhamentoExp {
+  border-color: var(--node-assinaturaContrato-border); /* Verde-azulado */
+}
+
+/* --- GRUPO COMUNICAÇÃO E FINANÇAS --- */
+.node-body.email {
+  border-color: var(--node-email-border);
+} /* Azul */

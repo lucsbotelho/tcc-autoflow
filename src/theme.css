@@ -1,0 +1,90 @@
+:root {
+  /* Tema Claro: Branco Pastel e Bege (do seu projeto original) */
+  --background: #fefcf8;
+  --foreground: #3c3c3c;
+  --card-bg: #ffffff;
+  --card-foreground: #3c3c3c;
+  --primary-btn-bg: #d4a574;
+  --primary-btn-text: #ffffff;
+  --secondary-btn-bg: #f5f1eb; /* Cor principal dos botões da sidebar */
+  --secondary-btn-text: #6b5b47; /* Cor do texto e ícones dos botões */
+  --border-color: #e8dcc6;
+  --sidebar-width: 380px;
+
+  /* --- CORES DAS BORDAS (TEMA CLARO) --- */
+  --node-start-border: #10b981; /* Verde */
+  --node-end-border: #ef4444; /* Vermelho */
+  --node-process-border: #d4a574; /* Bege Primário */
+  --node-espera-border: #d4a574; /* Cinza Neutro */
+  --node-decision-border: #d4a574; /* Cinza Claro */
+  --node-email-border: #60a5fa; /* Azul */
+  --node-verifyDoc-border: #f59e0b; /* Ambar */
+  --node-dateInterview-border: #f59e0b; /* Verde Esmeralda */
+  --node-techInterview-border: #f59e0b; /* Roxo */
+  --node-exameAdmissional-border: #f59e0b; /* Indigo */
+  --node-cartaOferta-border: #f59e0b; /* Rosa */
+  --node-assinaturaContrato-border: #14b8a6; /* Verde-azulado */
+  --node-treinamento-border: #14b8a6; /* Laranja */
+  --node-acompanhamento-border: #14b8a6; /* Azul Céu */
+}
+
+.dark-mode {
+  /* Tema Escuro: Azul Escuro e Roxo Escuro */
+  --background: #0f0f23;
+  --foreground: #e2e8f0;
+  --card-bg: #1a1a3a;
+  --card-foreground: #e2e8f0;
+  --primary-btn-bg: #6366f1;
+  --primary-btn-text: #ffffff;
+  --secondary-btn-bg: #2d2d5f;
+  --secondary-btn-text: #cbd5e1;
+  --border-color: #3730a3;
+  --destructive-bg: #ef4444;
+  --destructive-text: #ffffff;
+  --node-process-border: #6366f1;
+  --node-decision-border: #4338ca;
+  --node-start-border: #10b981;
+  --node-end-border: #ef4444;
+  --node-email-border: #2e7d32; /* Verde mais escuro para o tema escuro */
+  --node-verifyDoc-border: #ff8c00;
+  --node-verifyDoc-bg: #332900;
+
+  /* --- CORES DAS BORDAS (TEMA ESCURO) --- */
+  --node-start-border: #34d399;
+  --node-end-border: #f87171;
+  --node-process-border: #818cf8;
+  --node-espera-border: #818cf8;
+  --node-decision-border: #818cf8;
+  --node-email-border: #93c5fd;
+  --node-verifyDoc-border: #fbbf24;
+  --node-dateInterview-border: #fbbf24;
+  --node-techInterview-border: #fbbf24;
+  --node-exameAdmissional-border: #fbbf24;
+  --node-cartaOferta-border: #fbbf24;
+  --node-assinaturaContrato-border: #2dd4bf;
+  --node-treinamento-border: #2dd4bf;
+  --node-acompanhamento-border: #2dd4bf;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-btn-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a19281;
+  border: 2px solid var(--secondary-btn-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b5b47;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a19281 var(--secondary-btn-bg);
+}
