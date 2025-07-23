@@ -83,17 +83,11 @@ function AppWrapper() {
     [screenToFlowPosition, setNodes]
   );
   const onConnect = useCallback(
-    (params) => setEdges((eds) => addEdge(params, eds)),
-    [setEdges]
-    /* para um conector pontilhado, faça:
-    const onConnect = useCallback(
     (params) =>
       setEdges((eds) =>
         addEdge({ ...params, type: "smoothstep", animated: true }, eds)
       ),
     [setEdges]
-  );
-    */
   );
   const onElementsRemove = useCallback(
     (elementsToRemove) => {

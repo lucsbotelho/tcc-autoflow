@@ -25,23 +25,7 @@ function FlowCanvas({
       nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
       fitView
     >
-<<<<<<< Updated upstream
       <Background variant="dots" gap={12} size={1} />
-=======
-      {/* 3. Renderize o novo cabeçalho flutuante como filho do ReactFlow */}
-      <FloatingHeader
-        name={flowchartName}
-        onNameChange={onFlowchartNameChange}
-        onSave={onSave}
-        onThemeToggle={onThemeToggle}
-        theme={theme}
-        nodeCount={nodes.length}
-        edgeCount={edges.length}
-      />
-
-      <Background variant="dots" gap={20} size={1.2} />
-      <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
->>>>>>> Stashed changes
       <Controls />
     </ReactFlow>
   );
