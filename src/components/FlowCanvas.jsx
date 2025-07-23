@@ -70,8 +70,8 @@ function FlowCanvas({
         nodeCount={nodes.length}
         edgeCount={edges.length}
       />
-
-      <Background variant="dots" gap={15} size={2} />
+          
+      <Background variant="dots" gap={12} size={1} />
       <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
       <Controls />
     </ReactFlow>
