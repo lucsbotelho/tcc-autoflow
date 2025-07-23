@@ -6,6 +6,7 @@ import sequelize from "./config/database.js";
 
 //Models
 import User from "./models/User.js";
+import Flowchart from "./models/Flowchart.js";
 
 const app = express();
 app.use(cors());
