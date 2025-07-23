@@ -14,8 +14,6 @@ const User = sequelize.define("User", {
   },
   password: { type: DataTypes.STRING, allowNull: false },
   position: { type: DataTypes.STRING, allowNull: true },
-  createdAt: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
-  updatedAt: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
 });
 
 export default User;
