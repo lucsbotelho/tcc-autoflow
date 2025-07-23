@@ -96,7 +96,8 @@ function AppWrapper() {
       ),
     [setEdges]
   );
-  */
+*/
+
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
