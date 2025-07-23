@@ -1,6 +1,7 @@
 import React from "react";
 import { Handle, Position } from "@xyflow/react";
 import { getColorForString, formatDateTime } from "../../utils";
+
 import "./CustomNode.css";
 
 // --- NÓS GERAIS ---
