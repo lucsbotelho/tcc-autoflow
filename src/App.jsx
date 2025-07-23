@@ -82,6 +82,13 @@ function AppWrapper() {
     },
     [screenToFlowPosition, setNodes]
   );
+
+  const onConnect = useCallback(
+    (params) => setEdges((eds) => addEdge(params, eds)),
+    [setEdges]
+  );
+
+  /* conexão com animação e tipo smoothstep
   const onConnect = useCallback(
     (params) =>
       setEdges((eds) =>
@@ -89,6 +96,7 @@ function AppWrapper() {
       ),
     [setEdges]
   );
+  */
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
