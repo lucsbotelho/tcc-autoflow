@@ -67,6 +67,8 @@ function FlowCanvas({
         onSave={onSave}
         onThemeToggle={onThemeToggle}
         theme={theme}
+        nodeCount={nodes.length}
+        edgeCount={edges.length}
       />
 
       <Background variant="dots" gap={15} size={2} />

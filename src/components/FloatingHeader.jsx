@@ -7,9 +7,18 @@ export default function FloatingHeader({
   onSave,
   onThemeToggle,
   theme,
+  nodeCount,
+  edgeCount,
 }) {
   return (
     <div className="floating-header">
+      {/* Contador de Nós e Arestas*/}
+      <div className="stats-display">
+        <span>Nós: {nodeCount}</span>
+        <span> | </span>
+        <span>Arestas: {edgeCount}</span>
+      </div>
+      {/* Campo de Nome do Fluxograma */}
       <input
         type="text"
         className="flowchart-name-input"
@@ -17,6 +26,7 @@ export default function FloatingHeader({
         onChange={onNameChange}
         placeholder="Nome do Fluxograma"
       />
+      {/* Ações do Cabeçalho */}
       <div className="header-actions">
         <button onClick={onSave} title="Salvar">
           <i className="fas fa-save"></i>

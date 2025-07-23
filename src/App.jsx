@@ -136,6 +136,8 @@ function AppWrapper() {
         <FlowCanvas
           nodes={nodes}
           edges={edges}
+          nodeCount={nodes.length}
+          edgeCount={edges.length}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
