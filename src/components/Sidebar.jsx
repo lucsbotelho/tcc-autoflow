@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
 import { nodeConfig, nodeGroups } from "../nodeConfig";
-import SidebarHeader from "./SidebarHeader"; // Importa o cabeçalho
 import SidebarActions from "./SidebarActions"; // Importa as ações
 
 // Componente para um grupo de botões (ex: Geral, RH)
@@ -46,15 +45,6 @@ export default function Sidebar(props) {
 
   return (
     <aside className="sidebar">
-      {/* Componente do Cabeçalho */}
-      <SidebarHeader
-        name={props.flowchartName}
-        onNameChange={props.onFlowchartNameChange}
-        onSave={props.onSave}
-        onThemeToggle={props.onThemeToggle}
-        theme={props.theme}
-      />
-
       <div className="node-groups-container">
         {Object.entries(nodeGroups).map(([groupName, nodeTypes]) => (
           <NodeGroup

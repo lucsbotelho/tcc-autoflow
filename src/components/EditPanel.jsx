@@ -18,7 +18,6 @@ function ProcessoForm({ data, onDataChange }) {
 }
 
 function EspearForm({ data, onDataChange }) {
-  const espera = data.espera || "";
   return (
     <>
       <div className="edit-section">
@@ -435,6 +434,7 @@ export default function EditPanel({ node, onSave, onClose }) {
   const renderForm = () => {
     switch (node.type) {
       case "process":
+        return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "espera":
         return <EspearForm data={formData} onDataChange={setFormData} />;
       case "decision":

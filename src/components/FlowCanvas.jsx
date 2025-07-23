@@ -1,5 +1,6 @@
 import React from "react";
 import { ReactFlow, Background, Controls, MiniMap } from "@xyflow/react";
+import FloatingHeader from "./FloatingHeader";
 
 const nodeColor = (node) => {
   switch (node.type) {
@@ -35,10 +36,15 @@ function FlowCanvas({
   edges,
   onNodesChange,
   onEdgesChange,
-  nodeTypes,
   onNodeClick,
+  nodeTypes,
   onConnect,
   onElementsRemove,
+  flowchartName,
+  onFlowchartNameChange,
+  onSave,
+  onThemeToggle,
+  theme,
 }) {
   return (
     <ReactFlow
@@ -54,6 +60,17 @@ function FlowCanvas({
       nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
       defaultViewport={{ x: 100, y: 100, zoom: 1 }}
     >
+      {/* 3. Renderize o novo cabeçalho flutuante como filho do ReactFlow */}
+      <FloatingHeader
+        name={flowchartName}
+        onNameChange={onFlowchartNameChange}
+        onSave={onSave}
+        onThemeToggle={onThemeToggle}
+        theme={theme}
+        nodeCount={nodes.length}
+        edgeCount={edges.length}
+      />
+
       <Background variant="dots" gap={15} size={2} />
       <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
       <Controls />

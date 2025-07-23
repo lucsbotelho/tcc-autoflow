@@ -130,26 +130,25 @@ function AppWrapper() {
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
       {/* ALTERAÇÃO 1: Renderiza a Sidebar e passa a função para adicionar nós */}
-      <Sidebar
-        addNode={addNode}
-        onClear={handleClear}
-        onSave={handleSaveFlowchart}
-        onThemeToggle={handleThemeToggle}
-        theme={theme}
-        flowchartName={flowchartName}
-        onFlowchartNameChange={(e) => setFlowchartName(e.target.value)}
-      />
+      <Sidebar addNode={addNode} onClear={handleClear} />
 
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas
           nodes={nodes}
           edges={edges}
+          nodeCount={nodes.length}
+          edgeCount={edges.length}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
           onNodeClick={handleNodeClick}
           onConnect={onConnect}
           onElementsRemove={onElementsRemove}
+          flowchartName={flowchartName}
+          onFlowchartNameChange={(e) => setFlowchartName(e.target.value)}
+          onSave={handleSaveFlowchart}
+          onThemeToggle={handleThemeToggle}
+          theme={theme}
         />
       </main>
 
