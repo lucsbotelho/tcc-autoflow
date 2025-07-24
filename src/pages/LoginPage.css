@@ -78,3 +78,20 @@
   font-size: 14px;
   min-height: 20px;
 }
+
+.switch-auth-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+.switch-auth-link a {
+  color: var(--primary-btn-bg);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.switch-auth-link a:hover {
+  text-decoration: underline;
+}

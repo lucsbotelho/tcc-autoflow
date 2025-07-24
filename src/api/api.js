@@ -23,8 +23,8 @@ apiClient.interceptors.request.use(
 export const api = {
   login: (email, password, position) =>
     apiClient.post("/users/login", { email, password, position }),
-  register: (email, password, position) =>
-    apiClient.post("/users/register", { email, password, position }),
+  register: (name, email, password, position) =>
+    apiClient.post("/users/register", { name, email, password, position }),
 
   getAllFlowcharts: () => apiClient.get("/flowcharts"),
   getFlowchartById: (id) => apiClient.get(`/flowcharts/${id}`),
