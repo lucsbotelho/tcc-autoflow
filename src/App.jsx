@@ -1,8 +1,10 @@
 import React, { useState, useCallback, useRef } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+
 import LoginPage from "./pages/LoginForm.jsx";
 import RegisterPage from "./pages/RegisterPage";
+import DashboardPage from "./pages/DashboardPage.jsx";
 
 import {
   ReactFlowProvider,
@@ -54,7 +56,7 @@ const nodeTypes = {
   acompanhamentoExp: AcompanhamentoExpNode,
 };
 
-function DashboardPage() {
+function EditorPage() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
@@ -168,6 +170,7 @@ export default function App() {
 
   return (
     <Routes>
+      {/* Rotas públicas */}
       <Route
         path="/login"
         element={!token ? <LoginPage /> : <Navigate to="/" />}
@@ -176,18 +179,26 @@ export default function App() {
         path="/register"
         element={!token ? <RegisterPage /> : <Navigate to="/" />}
       />
-      <Route
-        path="/*"
-        element={
-          token ? (
-            <ReactFlowProvider>
-              <DashboardPage />
-            </ReactFlowProvider>
-          ) : (
-            <Navigate to="/login" />
-          )
-        }
-      />
+
+      {/* Rotas Protegidas */}
+      {token ? (
+        <>
+          <Route path="/" element={<DashboardPage />} />
+          <Route
+            path="/editor"
+            element={
+              <ReactFlowProvider>
+                {/*criado a pagina para o edior*/}
+                <EditorPage />
+              </ReactFlowProvider>
+            }
+          />
+          {/* Futuramente: <Route path="/editor/:id" element={<EditorPage />} /> */}
+        </>
+      ) : (
+        // Se não houver token, qualquer tentativa de acesso redireciona para o login
+        <Route path="*" element={<Navigate to="/login" />} />
+      )}
     </Routes>
   );
 }
