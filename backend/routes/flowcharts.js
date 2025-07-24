@@ -103,4 +103,31 @@ router.put("/:id", auth, async (req, res) => {
   }
 });
 
+// @route   DELETE /api/flowcharts/:id
+// @desc    Deletar um fluxograma
+// @access  Privado
+router.delete("/:id", auth, async (req, res) => {
+  try {
+    // Busca o fluxograma para garantir que ele existe e pertence ao usuário
+    const flowchart = await Flowchart.findOne({
+      where: {
+        id: req.params.id,
+        userId: req.user.id, // A camada de segurança mais importante!
+      },
+    });
+
+    if (!flowchart) {
+      return res.status(404).json({ msg: "Fluxograma não encontrado" });
+    }
+
+    // Se encontrou, destrói o registro no banco de dados
+    await flowchart.destroy();
+
+    res.json({ msg: "Fluxograma removido com sucesso" });
+  } catch (error) {
+    console.error("Erro ao deletar o fluxograma:", error);
+    res.status(500).send("Erro no servidor");
+  }
+});
+
 export default router;

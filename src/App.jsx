@@ -177,8 +177,6 @@ function EditorPage() {
         setNodes(flowchartData.nodes || []);
         setEdges(flowchartData.edges || []);
 
-        // --- AQUI ESTÁ A CORREÇÃO MÁGICA ---
-        // Depois de carregar os nós, vamos encontrar o maior ID numérico usado
         if (flowchartData.nodes && flowchartData.nodes.length > 0) {
           let maxId = 0;
           flowchartData.nodes.forEach((node) => {
@@ -188,11 +186,9 @@ function EditorPage() {
               maxId = idNum;
             }
           });
-          // Ajustamos nosso contador para ser o próximo número da sequência
           nodeIdCounter.current = maxId + 1;
           console.log(`Contador de ID ajustado para: ${nodeIdCounter.current}`);
         }
-        // --- FIM DA CORREÇÃO ---
       } catch (error) {
         console.error("Falha ao carregar o fluxograma:", error);
         alert("Não foi possível carregar o fluxograma.");

@@ -29,9 +29,23 @@ function DashboardPage() {
 
   const handleNewFlowchart = () => navigate("/editor");
   const handleEditFlowchart = (id) => navigate(`/editor/${id}`); // Prepara para o futuro
-  const handleDeleteFlowchart = (id) =>
-    alert(`Lógica para deletar o fluxograma ${id} virá aqui!`);
+  const handleDeleteFlowchart = async (id) => {
+    if (
+      window.confirm(
+        "Tem certeza que deseja excluir este fluxograma? A ação não pode ser desfeita."
+      )
+    ) {
+      try {
+        await api.deleteFlowchart(id);
+        setFlowcharts(flowcharts.filter((flow) => flow.id !== id));
 
+        alert("Fluxograma excluído com sucesso!");
+      } catch (error) {
+        console.error("Erro ao excluir o fluxograma:", error);
+        alert("Houve um erro ao excluir o fluxograma.");
+      }
+    }
+  };
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
