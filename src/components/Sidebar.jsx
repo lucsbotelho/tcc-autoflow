@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
 import { nodeConfig, nodeGroups } from "../nodeConfig";
-import SidebarActions from "./SidebarActions"; // Importa as ações
+import SidebarActions from "./SidebarActions";
+import { useAuth } from "../context/AuthContext"; // 1. IMPORTAMOS O HOOK DE AUTENTICAÇÃO
 
-// Componente para um grupo de botões (ex: Geral, RH)
+// Componente NodeGroup continua o mesmo...
 function NodeGroup({ groupName, nodeTypes, addNode }) {
   const [isOpen, setIsOpen] = useState(true);
 
@@ -11,7 +12,6 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
     <div className={`node-group ${isOpen ? "open" : ""}`}>
       <h4 className="node-group-title" onClick={() => setIsOpen(!isOpen)}>
         <span className="sidebar-text">{groupName}</span>
-        {/* Ícone de seta (pode ser substituído por uma imagem/ícone real) */}
         <i className="fas fa-chevron-down"></i>
       </h4>
       <div className="node-group-content">
@@ -38,6 +38,7 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
 
 export default function Sidebar(props) {
   const [openGroupName, setOpenGroupName] = useState("Geral");
+  const { logout } = useAuth(); // 2. PEGAMOS A FUNÇÃO DE LOGOUT DO CONTEXTO
 
   const handleToggle = (groupName) => {
     setOpenGroupName(openGroupName === groupName ? null : groupName);
@@ -58,11 +59,11 @@ export default function Sidebar(props) {
         ))}
       </div>
 
-      {/* Componente das Ações */}
+      {/* 3. AQUI ESTÁ A MUDANÇA! */}
       <SidebarActions
         onClear={props.onClear}
         onRun={() => alert("Executar - Lógica a ser implementada!")}
-        onDashboard={() => alert("Voltar - Lógica a ser implementada!")}
+        onDashboard={logout} // Substituímos o alert pela função de logout!
       />
     </aside>
   );
