@@ -2,6 +2,7 @@ import React, { useState, useCallback, useRef } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import LoginPage from "./pages/LoginForm.jsx";
+import RegisterPage from "./pages/RegisterPage";
 
 import {
   ReactFlowProvider,
@@ -170,6 +171,10 @@ export default function App() {
       <Route
         path="/login"
         element={!token ? <LoginPage /> : <Navigate to="/" />}
+      />
+      <Route
+        path="/register"
+        element={!token ? <RegisterPage /> : <Navigate to="/" />}
       />
       <Route
         path="/*"

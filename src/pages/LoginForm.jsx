@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 import "./LoginPage.css";
 
 function LoginPage() {
@@ -59,6 +60,10 @@ function LoginPage() {
         <button type="submit" className="login-button">
           Entrar
         </button>
+
+        <div className="switch-auth-link">
+          Não tem uma conta? <Link to="/register">Registre-se</Link>
+        </div>
       </form>
     </div>
   );
