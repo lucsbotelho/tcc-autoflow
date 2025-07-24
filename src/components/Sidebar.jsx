@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
+import { useNavigate, Link } from "react-router-dom";
+
 import { nodeConfig, nodeGroups } from "../nodeConfig";
 import SidebarActions from "./SidebarActions";
-import { useAuth } from "../context/AuthContext"; // 1. IMPORTAMOS O HOOK DE AUTENTICAÇÃO
+import { useAuth } from "../context/AuthContext";
 
 // Componente NodeGroup continua o mesmo...
 function NodeGroup({ groupName, nodeTypes, addNode }) {
@@ -36,12 +38,17 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
   );
 }
 
+//edit sidebar para voltar para o dashboard
 export default function Sidebar(props) {
   const [openGroupName, setOpenGroupName] = useState("Geral");
-  const { logout } = useAuth(); // 2. PEGAMOS A FUNÇÃO DE LOGOUT DO CONTEXTO
+  const navigate = useNavigate();
 
   const handleToggle = (groupName) => {
     setOpenGroupName(openGroupName === groupName ? null : groupName);
+  };
+
+  const handleGoToDashboard = () => {
+    navigate("/");
   };
 
   return (
@@ -59,11 +66,10 @@ export default function Sidebar(props) {
         ))}
       </div>
 
-      {/* 3. AQUI ESTÁ A MUDANÇA! */}
       <SidebarActions
         onClear={props.onClear}
         onRun={() => alert("Executar - Lógica a ser implementada!")}
-        onDashboard={logout} // Substituímos o alert pela função de logout!
+        onDashboard={handleGoToDashboard}
       />
     </aside>
   );

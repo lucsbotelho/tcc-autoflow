@@ -1,0 +1,74 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { api } from "../api/api";
+import "./DashboardPage.css";
+import FlowchartCard from "../components/FlowchartCard"; // Importe o Card
+import EmptyState from "../components/EmptyState"; // Importe o EmptyState
+
+function DashboardPage() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const [flowcharts, setFlowcharts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchFlowcharts = async () => {
+      try {
+        const response = await api.getAllFlowcharts();
+        setFlowcharts(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar fluxogramas:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchFlowcharts();
+  }, []);
+
+  const handleNewFlowchart = () => navigate("/editor");
+  const handleEditFlowchart = (id) => navigate(`/editor/${id}`); // Prepara para o futuro
+  const handleDeleteFlowchart = (id) =>
+    alert(`Lógica para deletar o fluxograma ${id} virá aqui!`);
+
+  return (
+    <div className="dashboard-container">
+      <header className="dashboard-header">
+        <div className="header-title">
+          <i className="fas fa-sitemap"></i>
+          <h1>Meus Fluxogramas</h1>
+        </div>
+        <div className="header-actions">
+          <button onClick={handleNewFlowchart} className="btn btn-primary">
+            <i className="fas fa-plus"></i> Novo Fluxograma
+          </button>
+          <button onClick={logout} className="btn btn-secondary">
+            <i className="fas fa-sign-out-alt"></i> Sair
+          </button>
+        </div>
+      </header>
+
+      <main className="dashboard-content">
+        {isLoading ? (
+          <p className="loading-text">Carregando seus fluxogramas...</p>
+        ) : flowcharts.length > 0 ? (
+          <div className="grid-container">
+            {flowcharts.map((flow) => (
+              <FlowchartCard
+                key={flow.id}
+                flowchart={flow}
+                onEdit={() => handleEditFlowchart(flow.id)}
+                onDelete={() => handleDeleteFlowchart(flow.id)}
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState onCreateNew={handleNewFlowchart} />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default DashboardPage;

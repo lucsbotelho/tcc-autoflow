@@ -9,9 +9,6 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
-  height: 100vh;
-  display: flex;
-  overflow: hidden;
 }
 
 .container {
@@ -20,9 +17,8 @@ body {
   height: 100%;
 }
 
-/* Área principal do fluxograma */
 .flowchart-area {
-  flex: 1; /* Faz esta área ocupar todo o espaço restante */
+  flex: 1;
   position: relative;
   overflow: hidden;
   background-color: var(--background);
@@ -39,12 +35,11 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 10000px; /* Canvas "infinito" */
+  width: 10000px;
   height: 10000px;
   transform-origin: 0 0;
 }
 
-/* Animação genérica de entrada */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -56,23 +51,20 @@ body {
   }
 }
 
-/* Estilos para telas menores (Responsividade) */
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
   }
 
-  /* No modo mobile, a sidebar dinâmica não é ideal, então forçamos a largura total */
   .sidebar,
   .sidebar:hover {
-    width: 100% !important; /* Força a largura total e desativa a animação */
+    width: 100% !important;
     height: auto;
     max-height: 40vh;
     border-right: none;
     border-bottom: 1px solid var(--border-color);
   }
 
-  /* Escondemos o texto apenas se não for mobile */
   .sidebar:not(:hover) .sidebar-text {
     display: inline-block;
   }
