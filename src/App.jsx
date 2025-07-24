@@ -1,5 +1,11 @@
 import React, { useState, useCallback, useRef } from "react";
-import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import { api } from "./api/api";
 
@@ -59,13 +65,15 @@ const nodeTypes = {
 
 function EditorPage() {
   const navigate = useNavigate();
+  const { flowchartId } = useParams();
 
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
+
   const { screenToFlowPosition } = useReactFlow();
   const nodeIdCounter = useRef(0);
   const [selectedNode, setSelectedNode] = useState(null);
-  const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
   const [theme, setTheme] = useState("light");
 
   React.useEffect(() => {
@@ -139,16 +147,61 @@ function EditorPage() {
       edges: edges,
     };
     try {
-      await api.createFlowchart(flowchartData);
-
-      alert(`Fluxograma "${flowchartName}" salvo com sucesso!`);
-      navigate("/");
+      if (flowchartId) {
+        // Se TEMOS um ID, nós ATUALIZAMOS
+        await api.updateFlowchart(flowchartId, flowchartData);
+        alert(`Fluxograma "${flowchartName}" atualizado com sucesso!`);
+      } else {
+        // Se NÃO TEMOS um ID, nós CRIAMOS um novo
+        await api.createFlowchart(flowchartData);
+        alert(`Fluxograma "${flowchartName}" salvo com sucesso!`);
+      }
+      navigate("/"); // Redireciona para o dashboard após salvar/atualizar
     } catch (error) {
       console.error("Erro ao salvar:", error);
       alert("Houve um erro ao salvar o fluxograma. Tente novamente.");
     }
   };
 
+  React.useEffect(() => {
+    if (!flowchartId) {
+      return;
+    }
+
+    const loadFlowchart = async () => {
+      try {
+        const response = await api.getFlowchartById(flowchartId);
+        const flowchartData = response.data;
+
+        setFlowchartName(flowchartData.name);
+        setNodes(flowchartData.nodes || []);
+        setEdges(flowchartData.edges || []);
+
+        // --- AQUI ESTÁ A CORREÇÃO MÁGICA ---
+        // Depois de carregar os nós, vamos encontrar o maior ID numérico usado
+        if (flowchartData.nodes && flowchartData.nodes.length > 0) {
+          let maxId = 0;
+          flowchartData.nodes.forEach((node) => {
+            // Extrai o número do ID (ex: de "node-12" pega o 12)
+            const idNum = parseInt(node.id.split("-")[1], 10);
+            if (idNum > maxId) {
+              maxId = idNum;
+            }
+          });
+          // Ajustamos nosso contador para ser o próximo número da sequência
+          nodeIdCounter.current = maxId + 1;
+          console.log(`Contador de ID ajustado para: ${nodeIdCounter.current}`);
+        }
+        // --- FIM DA CORREÇÃO ---
+      } catch (error) {
+        console.error("Falha ao carregar o fluxograma:", error);
+        alert("Não foi possível carregar o fluxograma.");
+        navigate("/");
+      }
+    };
+
+    loadFlowchart();
+  }, [flowchartId, setNodes, setEdges]);
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
       <Sidebar addNode={addNode} onClear={handleClear} />
@@ -210,7 +263,14 @@ export default function App() {
               </ReactFlowProvider>
             }
           />
-          {/* Futuramente: <Route path="/editor/:id" element={<EditorPage />} /> */}
+          <Route
+            path="/editor/:flowchartId" // O :flowchartId é um parâmetro dinâmico
+            element={
+              <ReactFlowProvider>
+                <EditorPage />
+              </ReactFlowProvider>
+            }
+          />
         </>
       ) : (
         // Se não houver token, qualquer tentativa de acesso redireciona para o login
