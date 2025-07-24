@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+import { api } from "./api/api";
 
 import LoginPage from "./pages/LoginForm.jsx";
 import RegisterPage from "./pages/RegisterPage";
@@ -57,6 +58,8 @@ const nodeTypes = {
 };
 
 function EditorPage() {
+  const navigate = useNavigate();
+
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
@@ -69,7 +72,6 @@ function EditorPage() {
     document.body.className = "";
     document.body.classList.add(theme + "-mode");
   }, [theme]);
-
   const addNode = useCallback(
     (type) => {
       const id = `node-${nodeIdCounter.current++}`;
@@ -88,12 +90,10 @@ function EditorPage() {
     },
     [screenToFlowPosition, setNodes]
   );
-
   const onConnect = useCallback(
     (params) => setEdges((eds) => addEdge(params, eds)),
     [setEdges]
   );
-
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
@@ -107,7 +107,6 @@ function EditorPage() {
     },
     [setNodes, setEdges]
   );
-
   const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
   const handleSave = useCallback(
     (nodeId, data) => {
@@ -126,10 +125,28 @@ function EditorPage() {
       setEdges([]);
     }
   };
-  const handleSaveFlowchart = () => {
-    alert(
-      `Salvando "${flowchartName}"... (lógica de backend a ser implementada)`
-    );
+  const handleSaveFlowchart = async () => {
+    if (
+      flowchartName === "Fluxograma Sem Título" ||
+      flowchartName.trim() === ""
+    ) {
+      alert("Por favor, dê um nome ao seu fluxograma antes de salvar.");
+      return; // Para a execução se não tiver nome
+    }
+    const flowchartData = {
+      name: flowchartName,
+      nodes: nodes,
+      edges: edges,
+    };
+    try {
+      await api.createFlowchart(flowchartData);
+
+      alert(`Fluxograma "${flowchartName}" salvo com sucesso!`);
+      navigate("/");
+    } catch (error) {
+      console.error("Erro ao salvar:", error);
+      alert("Houve um erro ao salvar o fluxograma. Tente novamente.");
+    }
   };
 
   return (
