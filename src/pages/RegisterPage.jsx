@@ -1,9 +1,7 @@
-// src/pages/RegisterPage.jsx
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api } from "../api/api"; // Importamos nossa api
-import "./LoginPage.css"; // Vamos reutilizar o mesmo CSS!
+import { api } from "../api/api";
+import "./LoginPage.css";
 
 function RegisterPage() {
   const [name, setName] = useState("");
@@ -11,23 +9,21 @@ function RegisterPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState(null);
-
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
-
-    // Verificação simples de senha
     if (password !== confirmPassword) {
       setError("As senhas não coincidem.");
       return;
     }
-
     try {
       await api.register(name, email, password);
-      alert("Usuário registrado com sucesso! Agora você pode fazer o login.");
-      navigate("/login"); // Redireciona para o login após o sucesso
+      alert(
+        "Usuário registrado com sucesso! Você será redirecionado para a página de login."
+      );
+      navigate("/login");
     } catch (err) {
       const errorMessage =
         err.response?.data?.message || "Falha ao registrar. Tente novamente.";
@@ -36,68 +32,88 @@ function RegisterPage() {
   };
 
   return (
-    <div className="login-page-container">
-      <form className="login-form-card" onSubmit={handleSubmit}>
-        <h2>Criar Conta</h2>
-
-        <div className="form-group">
-          <label htmlFor="name">Nome</label>
-          <input
-            id="name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Seu nome completo"
-            required
-          />
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="icon">
+            <i className="fas fa-user-plus"></i>
+          </div>
+          <h2>Criar Conta</h2>
+          <p>Junte-se a nós e crie fluxogramas incríveis</p>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="seu@email.com"
-            required
-          />
-        </div>
+        <form onSubmit={handleSubmit}>
+          <div className="error-message">{error && <p>{error}</p>}</div>
 
-        <div className="form-group">
-          <label htmlFor="password">Senha</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Mínimo 6 caracteres"
-            required
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="name">Nome</label>
+            <div className="input-wrapper">
+              <input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Seu nome completo"
+                required
+              />
+              <i className="input-icon fas fa-user"></i>
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="confirmPassword">Confirmar Senha</label>
-          <input
-            id="confirmPassword"
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Repita a senha"
-            required
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="email">Email</label>
+            <div className="input-wrapper">
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="seu@email.com"
+                required
+              />
+              <i className="input-icon fas fa-envelope"></i>
+            </div>
+          </div>
 
-        <div className="error-message">{error && <p>{error}</p>}</div>
+          <div className="form-group">
+            <label htmlFor="password">Senha</label>
+            <div className="input-wrapper">
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Mínimo 6 caracteres"
+                required
+              />
+              <i className="input-icon fas fa-lock"></i>
+            </div>
+          </div>
 
-        <button type="submit" className="login-button">
-          Registrar
-        </button>
+          <div className="form-group">
+            <label htmlFor="confirmPassword">Confirmar Senha</label>
+            <div className="input-wrapper">
+              <input
+                id="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repita a senha"
+                required
+              />
+              <i className="input-icon fas fa-check-circle"></i>
+            </div>
+          </div>
+
+          <button type="submit" className="auth-button">
+            <i className="fas fa-check"></i> Registrar
+          </button>
+        </form>
 
         <div className="switch-auth-link">
-          Já tem uma conta? <Link to="/login">Faça o login</Link>
+          Já tem uma conta? <Link to="/login">Faça Login</Link>
         </div>
-      </form>
+      </div>
     </div>
   );
 }
