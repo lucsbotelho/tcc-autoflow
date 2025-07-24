@@ -1,4 +1,8 @@
 import React, { useState, useCallback, useRef } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import LoginPage from "./pages/LoginForm.jsx";
+
 import {
   ReactFlowProvider,
   useNodesState,
@@ -10,7 +14,6 @@ import {
 import Sidebar from "./components/Sidebar";
 import FlowCanvas from "./components/FlowCanvas";
 import EditPanel from "./components/EditPanel";
-
 import {
   StartNode,
   EndNode,
@@ -27,12 +30,11 @@ import {
   TreinamentoAgendaNode,
   AcompanhamentoExpNode,
 } from "./components/nodes/CustomNodes.jsx";
-
 import { nodeConfig } from "./nodeConfig";
 
 import "@xyflow/react/dist/style.css";
 import "./index.css";
-import "./theme.css"; // Garanta que o theme.css está sendo importado
+import "./theme.css";
 
 const nodeTypes = {
   start: StartNode,
@@ -51,7 +53,7 @@ const nodeTypes = {
   acompanhamentoExp: AcompanhamentoExpNode,
 };
 
-function AppWrapper() {
+function DashboardPage() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const { screenToFlowPosition } = useReactFlow();
@@ -64,6 +66,7 @@ function AppWrapper() {
     document.body.className = "";
     document.body.classList.add(theme + "-mode");
   }, [theme]);
+
   const addNode = useCallback(
     (type) => {
       const id = `node-${nodeIdCounter.current++}`;
@@ -88,16 +91,6 @@ function AppWrapper() {
     [setEdges]
   );
 
-  /* conexão com animação e tipo smoothstep
-  const onConnect = useCallback(
-    (params) =>
-      setEdges((eds) =>
-        addEdge({ ...params, type: "smoothstep", animated: true }, eds)
-      ),
-    [setEdges]
-  );
-*/
-
   const onElementsRemove = useCallback(
     (elementsToRemove) => {
       const nodeIdsToRemove = new Set(
@@ -111,6 +104,7 @@ function AppWrapper() {
     },
     [setNodes, setEdges]
   );
+
   const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
   const handleSave = useCallback(
     (nodeId, data) => {
@@ -130,7 +124,6 @@ function AppWrapper() {
     }
   };
   const handleSaveFlowchart = () => {
-    // Lógica para salvar viria aqui. Por enquanto, um alerta.
     alert(
       `Salvando "${flowchartName}"... (lógica de backend a ser implementada)`
     );
@@ -138,9 +131,7 @@ function AppWrapper() {
 
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
-      {/* ALTERAÇÃO 1: Renderiza a Sidebar e passa a função para adicionar nós */}
       <Sidebar addNode={addNode} onClear={handleClear} />
-
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas
           nodes={nodes}
@@ -160,8 +151,6 @@ function AppWrapper() {
           theme={theme}
         />
       </main>
-
-      {/* ALTERAÇÃO 2: Renderiza o painel de edição e passa TODAS as props necessárias */}
       {selectedNode && (
         <EditPanel
           node={selectedNode}
@@ -174,9 +163,26 @@ function AppWrapper() {
 }
 
 export default function App() {
+  const { token } = useAuth();
+
   return (
-    <ReactFlowProvider>
-      <AppWrapper />
-    </ReactFlowProvider>
+    <Routes>
+      <Route
+        path="/login"
+        element={!token ? <LoginPage /> : <Navigate to="/" />}
+      />
+      <Route
+        path="/*"
+        element={
+          token ? (
+            <ReactFlowProvider>
+              <DashboardPage />
+            </ReactFlowProvider>
+          ) : (
+            <Navigate to="/login" />
+          )
+        }
+      />
+    </Routes>
   );
 }
