@@ -38,6 +38,7 @@ function FlowCanvas({
   onEdgesChange,
   onNodeClick,
   nodeTypes,
+  edgeTypes,
   onConnect,
   onElementsRemove,
   flowchartName,
@@ -57,7 +58,8 @@ function FlowCanvas({
       onElementsRemove={onElementsRemove}
       deleteKeyCode="Delete"
       connectionLineType="smoothstep"
-      nodeTypes={nodeTypes} // 3. Usamos a prop aqui!
+      nodeTypes={nodeTypes}
+      edgeTypes={edgeTypes}
       defaultViewport={{ x: 100, y: 100, zoom: 1 }}
     >
       {/* 3. Renderize o novo cabeçalho flutuante como filho do ReactFlow */}
@@ -70,7 +72,7 @@ function FlowCanvas({
         nodeCount={nodes.length}
         edgeCount={edges.length}
       />
-          
+
       <Background variant="dots" gap={12} size={1} />
       <MiniMap nodeColor={nodeColor} nodeStrokeWidth={3} zoomable pannable />
       <Controls />

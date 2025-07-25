@@ -23,6 +23,7 @@ import {
 
 import Sidebar from "./components/Sidebar";
 import FlowCanvas from "./components/FlowCanvas";
+import { AnimatedCircleEdge } from "./components/AnimatedCircleEdge";
 import EditPanel from "./components/EditPanel";
 import {
   StartNode,
@@ -63,6 +64,10 @@ const nodeTypes = {
   acompanhamentoExp: AcompanhamentoExpNode,
 };
 
+const edgeTypes = {
+  animatedCircle: AnimatedCircleEdge,
+};
+
 function EditorPage() {
   const navigate = useNavigate();
   const { flowchartId } = useParams();
@@ -99,7 +104,13 @@ function EditorPage() {
     [screenToFlowPosition, setNodes]
   );
   const onConnect = useCallback(
-    (params) => setEdges((eds) => addEdge(params, eds)),
+    (params) => {
+      const newEdge = {
+        ...params,
+        type: "animatedCircle",
+      };
+      setEdges((eds) => addEdge(newEdge, eds));
+    },
     [setEdges]
   );
   const onElementsRemove = useCallback(
@@ -271,6 +282,7 @@ function EditorPage() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           onNodeClick={handleNodeClick}
           onConnect={onConnect}
           onElementsRemove={onElementsRemove}
