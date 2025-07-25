@@ -1,5 +1,3 @@
-// src/pages/EditorPage.jsx
-
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {

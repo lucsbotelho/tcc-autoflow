@@ -7,7 +7,7 @@ import { ReactFlowProvider } from "@xyflow/react";
 import LoginPage from "./pages/LoginForm.jsx";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage.jsx";
-import EditorPage from "./pages/EditorPage.jsx"; //
+import EditorPage from "./pages/EditorPage.jsx"; 
 
 // Importando os estilos globais
 import "@xyflow/react/dist/style.css";
