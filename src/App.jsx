@@ -1,5 +1,3 @@
-// src/App.jsx
-
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
@@ -9,7 +7,7 @@ import { ReactFlowProvider } from "@xyflow/react";
 import LoginPage from "./pages/LoginForm.jsx";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage.jsx";
-import EditorPage from "./pages/EditorPage.jsx"; // <- Importando a nova página
+import EditorPage from "./pages/EditorPage.jsx"; 
 
 // Importando os estilos globais
 import "@xyflow/react/dist/style.css";
