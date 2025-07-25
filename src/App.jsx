@@ -23,7 +23,6 @@ import {
 
 import Sidebar from "./components/Sidebar";
 import FlowCanvas from "./components/FlowCanvas";
-import { AnimatedCircleEdge } from "./components/AnimatedCircleEdge";
 import EditPanel from "./components/EditPanel";
 import {
   StartNode,
@@ -64,10 +63,6 @@ const nodeTypes = {
   acompanhamentoExp: AcompanhamentoExpNode,
 };
 
-const edgeTypes = {
-  animatedCircle: AnimatedCircleEdge,
-};
-
 function EditorPage() {
   const navigate = useNavigate();
   const { flowchartId } = useParams();
@@ -105,11 +100,8 @@ function EditorPage() {
   );
   const onConnect = useCallback(
     (params) => {
-      const newEdge = {
-        ...params,
-        type: "animatedCircle",
-      };
-      setEdges((eds) => addEdge(newEdge, eds));
+      // Voltamos ao padrão, sem adicionar tipo ou animação aqui
+      setEdges((eds) => addEdge(params, eds));
     },
     [setEdges]
   );
@@ -173,7 +165,6 @@ function EditorPage() {
       alert("Houve um erro ao salvar o fluxograma. Tente novamente.");
     }
   };
-
   const handleRunFlowchart = () => {
     const startNode = nodes.find((node) => node.type === "start");
     if (!startNode) {
@@ -183,52 +174,53 @@ function EditorPage() {
       return;
     }
 
-    //Array para gravar caminho
     const executionPath = [];
-    const executionErrors = [];
+    const pathEdges = [];
     let currentNode = startNode;
 
     for (let i = 0; i < 50; i++) {
       executionPath.push(currentNode);
-
-      if (currentNode.type === "end") {
-        break;
-      }
+      if (currentNode.type === "end") break;
       const outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
-
-      if (!outgoingEdge) {
-        // Se não houver saída e não for o nó final, é um beco sem saída
-        executionErrors.push(
-          `O nó "${currentNode.data.label}" (${currentNode.type}) não tem uma conexão de saída.`
-        );
-        break;
-      }
-
-      // Encontra o próximo nó com base no alvo (target) da aresta
+      if (!outgoingEdge) break;
+      pathEdges.push(outgoingEdge);
       const nextNode = nodes.find((node) => node.id === outgoingEdge.target);
-
-      if (!nextNode) {
-        executionErrors.push(
-          `A conexão saindo do nó "${currentNode.data.label}" leva a um alvo inválido.`
-        );
-        break;
-      }
-
-      // Atualiza o nó atual para o próximo, continuando o loop
+      if (!nextNode) break;
       currentNode = nextNode;
     }
 
-    if (executionErrors.length > 0) {
-      console.error("Erros encontrados durante a execução:", executionErrors);
-      alert(
-        `Execução finalizada com erros! Verifique o console do navegador (F12) para mais detalhes.`
+    setEdges((eds) => eds.map((e) => ({ ...e, animated: false })));
+
+    let step = 0;
+    const interval = setInterval(() => {
+      if (step >= pathEdges.length) {
+        clearInterval(interval);
+        setTimeout(() => {
+          setEdges((eds) => eds.map((e) => ({ ...e, animated: false })));
+        }, 2000);
+        return;
+      }
+
+      if (step > 0) {
+        const prevPathEdge = pathEdges[step - 1];
+        if (prevPathEdge) {
+          setEdges((eds) =>
+            eds.map((e) =>
+              e.id === prevPathEdge.id ? { ...e, animated: false } : e
+            )
+          );
+        }
+      }
+
+      const currentPathEdge = pathEdges[step];
+      setEdges((eds) =>
+        eds.map((e) =>
+          e.id === currentPathEdge.id ? { ...e, animated: true } : e
+        )
       );
-    } else {
-      console.log("--- EXECUÇÃO FINALIZADA COM SUCESSO ---");
-      alert(
-        "Fluxograma executado! Verifique o console do navegador (F12) para ver o caminho percorrido."
-      );
-    }
+
+      step++;
+    }, 1500);
   };
 
   React.useEffect(() => {
@@ -282,7 +274,6 @@ function EditorPage() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
-          edgeTypes={edgeTypes}
           onNodeClick={handleNodeClick}
           onConnect={onConnect}
           onElementsRemove={onElementsRemove}
