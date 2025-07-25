@@ -68,7 +68,7 @@ export default function Sidebar(props) {
 
       <SidebarActions
         onClear={props.onClear}
-        onRun={() => alert("Executar - Lógica a ser implementada!")}
+        onRun={props.onRun}
         onDashboard={handleGoToDashboard}
       />
     </aside>
