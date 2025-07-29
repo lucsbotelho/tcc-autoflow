@@ -32,4 +32,5 @@ export const api = {
   updateFlowchart: (id, flowchartData) =>
     apiClient.put(`/flowcharts/${id}`, flowchartData),
   deleteFlowchart: (id) => apiClient.delete(`/flowcharts/${id}`),
+  sendEmail: (emailData) => apiClient.post("/actions/send-email", emailData),
 };

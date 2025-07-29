@@ -88,3 +88,9 @@
   scrollbar-width: thin;
   scrollbar-color: #a19281 var(--secondary-btn-bg);
 }
+
+.node-active .node-body {
+  box-shadow: 0 0 15px rgba(255, 190, 50, 0.9), 0 0 7px rgb(255, 207, 50);
+  border-color: #fab15d;
+  transition: box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
