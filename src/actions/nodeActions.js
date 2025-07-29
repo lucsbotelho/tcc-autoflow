@@ -1,0 +1,29 @@
+import { api } from "../api/api";
+
+export const nodeActions = {
+  email: async (nodeData) => {
+    try {
+      console.log("Executando ação de E-mail:", nodeData);
+
+      // Chama a nossa API, que agora usa Ethereal
+      const response = await api.sendEmail(nodeData);
+
+      // Pega a URL de visualização da resposta da API
+      const previewUrl = response.data.previewUrl;
+
+      /*
+      alert(
+        `E-mail de teste enviado! A pré-visualização abrirá em uma nova aba.`
+      );
+*/
+
+      // Para testes, abrimos a URL do Ethereal em uma nova aba do navegador
+      if (previewUrl) {
+        window.open(previewUrl, "_blank");
+      }
+    } catch (error) {
+      console.error("Falha na ação de enviar e-mail:", error);
+      alert("Ocorreu um erro ao tentar enviar o e-mail.");
+    }
+  },
+};

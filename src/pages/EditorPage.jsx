@@ -11,6 +11,7 @@ import { api } from "../api/api";
 import Sidebar from "../components/Sidebar";
 import FlowCanvas from "../components/FlowCanvas";
 import EditPanel from "../components/EditPanel";
+import { nodeActions } from "../actions/nodeActions";
 
 // Importando os nós customizados e suas configurações
 import {
@@ -49,12 +50,15 @@ const nodeTypes = {
   acompanhamentoExp: AcompanhamentoExpNode,
 };
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export default function EditorPage() {
   const navigate = useNavigate();
   const { flowchartId } = useParams();
 
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [activeInstances, setActiveInstances] = useState([]);
   const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
 
   const { screenToFlowPosition } = useReactFlow();
@@ -154,60 +158,35 @@ export default function EditorPage() {
     }
   };
 
-  const handleRunFlowchart = () => {
+  const handleRun = async () => {
     const startNode = nodes.find((node) => node.type === "start");
-    if (!startNode) {
-      alert(
-        "Erro: Não foi possível encontrar um nó de 'Início' no fluxograma."
-      );
-      return;
-    }
+    if (!startNode)
+      return alert("Erro: Fluxograma precisa de um nó de 'Início'.");
 
-    const executionPath = [];
-    const pathEdges = [];
     let currentNode = startNode;
 
-    for (let i = 0; i < 50; i++) {
-      executionPath.push(currentNode);
-      if (currentNode.type === "end") break;
+    while (currentNode && currentNode.type !== "end") {
+      setActiveInstances([{ current_node_id: currentNode.id }]);
+
+      // 1. Procura uma ação correspondente ao tipo do nó atual no nosso dicionário
+      const action = nodeActions[currentNode.type];
+
+      // 2. Se uma ação for encontrada, executa-a!
+      if (action) {
+        // Usamos await para garantir que a ação termine antes de prosseguir
+        await action(currentNode.data);
+      }
+      // Se não houver ação, ele simplesmente continua.
+      await sleep(1500);
+
       const outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
       if (!outgoingEdge) break;
-      pathEdges.push(outgoingEdge);
-      const nextNode = nodes.find((node) => node.id === outgoingEdge.target);
-      if (!nextNode) break;
-      currentNode = nextNode;
+
+      currentNode = nodes.find((node) => node.id === outgoingEdge.target);
     }
-
-    setEdges((eds) => eds.map((e) => ({ ...e, animated: false })));
-
-    let step = 0;
-    const interval = setInterval(() => {
-      if (step >= pathEdges.length) {
-        clearInterval(interval);
-        setTimeout(
-          () => setEdges((eds) => eds.map((e) => ({ ...e, animated: false }))),
-          2000
-        );
-        return;
-      }
-      if (step > 0) {
-        const prevPathEdge = pathEdges[step - 1];
-        if (prevPathEdge) {
-          setEdges((eds) =>
-            eds.map((e) =>
-              e.id === prevPathEdge.id ? { ...e, animated: false } : e
-            )
-          );
-        }
-      }
-      const currentPathEdge = pathEdges[step];
-      setEdges((eds) =>
-        eds.map((e) =>
-          e.id === currentPathEdge.id ? { ...e, animated: true } : e
-        )
-      );
-      step++;
-    }, 1500);
+    await sleep(2000);
+    setActiveInstances([]);
+    console.log("Execução visual finalizada.");
   };
 
   useEffect(() => {
@@ -238,16 +217,31 @@ export default function EditorPage() {
     loadFlowchart();
   }, [flowchartId, setNodes, setEdges, navigate]);
 
+  const nodesWithStatus = nodes.map((node) => {
+    // Limpa qualquer 'node-active'
+    const originalClassName = (node.className || "")
+      .replace("node-active", "")
+      .trim();
+
+    // Verifica se o nó está ativo nesta renderização
+    const isActive = activeInstances.some(
+      (inst) => inst.current_node_id === node.id
+    );
+
+    return {
+      ...node,
+      className: isActive
+        ? `${originalClassName} node-active`.trim()
+        : originalClassName,
+    };
+  });
+
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
-      <Sidebar
-        addNode={addNode}
-        onClear={handleClear}
-        onRun={handleRunFlowchart}
-      />
+      <Sidebar addNode={addNode} onClear={handleClear} onRun={handleRun} />
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas
-          nodes={nodes}
+          nodes={nodesWithStatus}
           edges={edges}
           nodeCount={nodes.length}
           edgeCount={edges.length}
