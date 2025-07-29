@@ -39,6 +39,16 @@ function EspearForm({ data, onDataChange }) {
           onChange={(e) => onDataChange({ ...data, espera: e.target.value })}
         />
       </div>
+      <div className="edit-section">
+        <label>Tempo para espera (Em dias)</label>
+        <textarea
+          className="edit-input"
+          placeholder="Tempo maximo em Dias"
+          rows="4"
+          value={data.tempo || ""}
+          onChange={(e) => onDataChange({ ...data, tempo: e.target.value })}
+        />
+      </div>
     </>
   );
 }
