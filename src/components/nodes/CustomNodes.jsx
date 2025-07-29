@@ -32,6 +32,7 @@ export function EndNode({ data }) {
 
 export function EsperaNode({ data }) {
   const { espera = "" } = data;
+  const { tempo = "" } = data;
   return (
     <div className="node-body espera">
       <Handle type="target" position={Position.Top} />
@@ -42,6 +43,10 @@ export function EsperaNode({ data }) {
       <div className="prop-row">
         <span className="prop-label">Razão:</span>
         <span className="prop-value">{espera}</span>
+      </div>
+      <div className="prop-row">
+        <span className="prop-label">Tempo:</span>
+        <span className="prop-value">{tempo} Dias</span>
       </div>
       <Handle type="source" position={Position.Bottom} />
     </div>
