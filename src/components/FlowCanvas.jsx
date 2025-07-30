@@ -37,6 +37,7 @@ function FlowCanvas({
   onNodesChange,
   onEdgesChange,
   onNodeClick,
+  onEdgeClick,
   nodeTypes,
   onConnect,
   onElementsRemove,
@@ -53,6 +54,7 @@ function FlowCanvas({
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onNodeClick={onNodeClick} // Para reconhecer qual nó foi clicado
+      onEdgeClick={onEdgeClick}
       onConnect={onConnect}
       onElementsRemove={onElementsRemove}
       deleteKeyCode="Delete"

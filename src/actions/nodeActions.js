@@ -35,4 +35,13 @@ export const nodeActions = {
       };
     });
   },
+
+  decision: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      window.resumeWorkflow = (choiceData) => {
+        resolve(choiceData); // Ex: { choice: 'Aprovado' }
+      };
+    });
+  },
 };

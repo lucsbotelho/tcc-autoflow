@@ -92,7 +92,7 @@
 
 .node-body.treinamentoAgenda,
 .node-body.acompanhamentoExp {
-  border-color: #14b8a6; /* Um verde-azulado para diferenciar */
+  border-color: #14b8a6;
   text-align: left;
 }
 
@@ -104,18 +104,29 @@
 }
 
 .node-body.decision {
-  width: 150px;
-  height: 100px;
+  width: 100px;
+  height: 60px;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(-90deg);
 }
 
 .node-body.decision span {
   display: block;
-  transform: rotate(90deg);
+}
+
+.decision-node-labels {
+  position: absolute;
+  bottom: 2px; /* Posiciona na parte de baixo do nó */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 10px;
+  color: var(--text-color-light);
+  font-weight: bold;
 }
 
 /* CORES DAS BORDAS DOS NÓS*/
