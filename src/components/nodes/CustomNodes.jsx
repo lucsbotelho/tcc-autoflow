@@ -57,12 +57,24 @@ export function DecisionNode({ data }) {
   return (
     <div className="node-body decision">
       <Handle type="target" position={Position.Top} />
-      <Handle type="source" position={Position.Bottom} />
-      <Handle type="source" position={Position.Right} />
       <span>
         <i className="fas fa-diamond"></i>
         {data.label}
       </span>
+      <div className="decision-node-labels">
+        <span>Não</span>
+        <span>Sim</span>
+      </div>
+      <Handle
+        type="source"
+        position={Position.Left}
+        id="nao" // ID para identificar a alça
+      />
+      <Handle
+        type="source"
+        position={Position.Right}
+        id="sim" // ID para identificar a alça
+      />{" "}
     </div>
   );
 }

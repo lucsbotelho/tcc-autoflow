@@ -127,3 +127,10 @@
     box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
   }
 }
+
+.edit-action-btn.destructive {
+  background-color: #dc3545; /* Vermelho */
+}
+.edit-action-btn.destructive:hover {
+  background-color: #c82333;
+}

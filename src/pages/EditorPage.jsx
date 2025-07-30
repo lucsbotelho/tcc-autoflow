@@ -58,15 +58,27 @@ export default function EditorPage() {
 
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
-  const [activeInstances, setActiveInstances] = useState([]);
+
+  const [activeInstances, setActiveInstances] = useState([]); //MODIFICADO
+
   const [flowchartName, setFlowchartName] = useState("Fluxograma Sem Título");
 
   const { screenToFlowPosition } = useReactFlow();
   const nodeIdCounter = useRef(0);
-  const [selectedNode, setSelectedNode] = useState(null);
+  const [selectedElement, setSelectedElement] = useState(null);
   const [theme, setTheme] = useState("light");
-  const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
-  const handleClose = useCallback(() => setSelectedNode(null), []);
+
+  //DAQUI (L69) ATÉ (L79) TEMOS MODIFICAÇÃO
+  // Funções de clique agora usam o estado unificado
+  const handleNodeClick = useCallback(
+    (_, node) => setSelectedElement(node),
+    []
+  );
+  const handleEdgeClick = useCallback(
+    (_, edge) => setSelectedElement(edge),
+    []
+  );
+  const handleClose = useCallback(() => setSelectedElement(null), []);
 
   useEffect(() => {
     document.body.className = "";
@@ -113,12 +125,25 @@ export default function EditorPage() {
     [setNodes, setEdges]
   );
 
+  //MODIFICADO
   const handleSave = useCallback(
-    (nodeId, data) => {
-      setNodes((nds) => nds.map((n) => (n.id === nodeId ? { ...n, data } : n)));
-      setSelectedNode(null);
+    (elementId, data) => {
+      // Se 'data' tem a propriedade 'label', é uma conexão
+      if (typeof data.label === "string") {
+        setEdges((eds) =>
+          eds.map((edge) =>
+            edge.id === elementId ? { ...edge, label: data.label } : edge
+          )
+        );
+      } else {
+        // Senão, é um nó
+        setNodes((nds) =>
+          nds.map((n) => (n.id === elementId ? { ...n, data } : n))
+        );
+      }
+      setSelectedElement(null);
     },
-    [setNodes]
+    [setNodes, setEdges]
   );
 
   const handleThemeToggle = () => {
@@ -164,14 +189,25 @@ export default function EditorPage() {
     let currentNode = startNode;
 
     while (currentNode && currentNode.type !== "end") {
-      setActiveInstances([{ current_node_id: currentNode.id }]);
+      // Ativa o nó atual na interface
+      setActiveInstances([
+        { current_node_id: currentNode.id, isPaused: false },
+      ]);
 
       const action = nodeActions[currentNode.type];
+      let updatedData = null;
 
       if (action) {
-        const updatedData = await action(currentNode.data, () =>
+        // Marca como pausado enquanto aguarda interação
+        setActiveInstances([
+          { current_node_id: currentNode.id, isPaused: true },
+        ]);
+
+        updatedData = await action(currentNode.data, () =>
           handleNodeClick(null, currentNode)
         );
+
+        console.log("Retorno da ação:", updatedData);
 
         if (currentNode.type === "dateInterview") {
           setNodes((nds) =>
@@ -180,9 +216,6 @@ export default function EditorPage() {
             )
           );
 
-          {
-            /*Envio de email automatico pós agendamento*/
-          }
           try {
             const emailBody = `Sua entrevista foi agendada para: ${new Date(
               updatedData.date
@@ -194,33 +227,54 @@ export default function EditorPage() {
               body: emailBody,
             });
 
-            alert("Convite de entrevista enviado! A pré-visualização abrirá.");
+            alert("Convite de entrevista enviado!");
             if (response.data.previewUrl) {
               window.open(response.data.previewUrl, "_blank");
             }
           } catch (error) {
-            alert("Falha ao enviar convite.");
+            alert("Erro ao enviar e-mail.");
           }
         }
       } else {
         await sleep(1500);
       }
 
-      const outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
+      // Escolha de caminho: condicional ou padrão
+      let outgoingEdge;
+
+      if (currentNode.type === "decision" && updatedData?.choice) {
+        outgoingEdge = edges.find(
+          (edge) =>
+            edge.source === currentNode.id && edge.label === updatedData.choice
+        );
+
+        console.log(`Decisão: "${updatedData.choice}"`);
+      } else {
+        outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
+      }
+
       if (!outgoingEdge) {
+        console.error("Sem caminho de saída encontrado.", {
+          currentNode,
+          conexoes: edges.filter((e) => e.source === currentNode.id),
+          escolha: updatedData?.choice,
+        });
         break;
       }
 
       currentNode = nodes.find((node) => node.id === outgoingEdge.target);
     }
 
+    // Destaca o nó final
     if (currentNode && currentNode.type === "end") {
-      setActiveInstances([{ current_node_id: currentNode.id }]);
+      setActiveInstances([
+        { current_node_id: currentNode.id, isPaused: false },
+      ]);
       await sleep(2000);
     }
 
     setActiveInstances([]);
-    console.log("Execução visual finalizada.");
+    console.log("Execução encerrada.");
   };
 
   useEffect(() => {
@@ -252,22 +306,23 @@ export default function EditorPage() {
   }, [flowchartId, setNodes, setEdges, navigate]);
 
   const nodesWithStatus = nodes.map((node) => {
-    // Limpa qualquer 'node-active'
     const originalClassName = (node.className || "")
-      .replace("node-active", "")
+      .replace(/node-active|node-paused/g, "")
       .trim();
 
-    // Verifica se o nó está ativo nesta renderização
-    const isActive = activeInstances.some(
+    const activeInstance = activeInstances.find(
       (inst) => inst.current_node_id === node.id
     );
 
-    return {
-      ...node,
-      className: isActive
-        ? `${originalClassName} node-active`.trim()
-        : originalClassName,
-    };
+    let finalClassName = originalClassName;
+    if (activeInstance) {
+      // Se está pausado, usa a classe de piscar, senão, a classe de ativo normal
+      finalClassName = activeInstance.isPaused
+        ? `${originalClassName} node-paused`.trim()
+        : `${originalClassName} node-active`.trim();
+    }
+
+    return { ...node, className: finalClassName };
   });
 
   return (
@@ -283,6 +338,7 @@ export default function EditorPage() {
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
           onNodeClick={handleNodeClick}
+          onEdgeClick={handleEdgeClick}
           onConnect={onConnect}
           onElementsRemove={onElementsRemove}
           flowchartName={flowchartName}
@@ -292,9 +348,9 @@ export default function EditorPage() {
           theme={theme}
         />
       </main>
-      {selectedNode && (
+      {selectedElement && (
         <EditPanel
-          node={selectedNode}
+          element={selectedElement}
           onSave={handleSave}
           onClose={handleClose}
           onResume={(newData) =>

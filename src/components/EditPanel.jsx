@@ -2,6 +2,26 @@ import React, { useState, useEffect } from "react";
 import "./EditPanel.css";
 
 // --- INÍCIO DOS FORMULÁRIOS ESPECÍFICOS ---
+
+// FORMULARIO PAINEL INTELIGENTE - ADICIONADO
+function EdgeForm({ data, onDataChange }) {
+  return (
+    <div className="edit-section">
+      <label>Rótulo da Conexão:</label>
+      <select
+        className="edit-input"
+        value={data.label || ""}
+        onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+      >
+        {/* Opções pré-definidas */}
+        <option value="">-- Sem Rótulo --</option>
+        <option value="Sim">Sim</option>
+        <option value="Não">Não</option>
+      </select>
+    </div>
+  );
+}
+
 // NÓS PADRÃO
 function ProcessoForm({ data, onDataChange }) {
   return (
@@ -58,6 +78,27 @@ function StartEndForm({ data }) {
     <div className="edit-section">
       <label>Rótulo:</label>
       <input type="text" className="edit-input" value={data.label} disabled />
+    </div>
+  );
+}
+
+function DecisionForm({ onResume }) {
+  return (
+    <div className="edit-section decision-form">
+      <label>Qual caminho o fluxo deve seguir?</label>
+      {/* O valor passado em onResume será a nossa escolha */}
+      <button
+        className="edit-action-btn"
+        onClick={() => onResume({ choice: "Sim" })}
+      >
+        Aprovado
+      </button>
+      <button
+        className="edit-action-btn destructive"
+        onClick={() => onResume({ choice: "Não" })}
+      >
+        Reprovado
+      </button>
     </div>
   );
 }
@@ -434,23 +475,39 @@ function EmailForm({ data, onDataChange }) {
 }
 // --- FIM DOS FORMULÁRIOS ---
 
-export default function EditPanel({ node, onSave, onClose, onResume }) {
-  const [formData, setFormData] = useState(node.data);
+export default function EditPanel({ element, onSave, onClose, onResume }) {
+  const [formData, setFormData] = useState({}); // ALTERADO
+  const actionNodeTypes = ["decision", "dateInterview"]; // PARA TIRAR O SALVAR ALTERAÇÕES DE CERTOS NÓS
+
   useEffect(() => {
-    setFormData(node.data);
-  }, [node]);
+    if (!element) return;
+    // Verifica se o elemento é uma conexão (pela presença de 'source')
+    if (element.source) {
+      setFormData({ label: element.label || "" });
+    } else {
+      // Senão, é um nó
+      setFormData(element.data);
+    }
+  }, [element]);
+
   const handleSave = () => {
-    onSave(node.id, formData);
+    onSave(element.id, formData);
   };
 
   const renderForm = () => {
-    switch (node.type) {
+    if (!element) return null;
+
+    if (element.source && element.target) {
+      return <EdgeForm data={formData} onDataChange={setFormData} />;
+    }
+
+    switch (element.type) {
       case "process":
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "espera":
         return <EspearForm data={formData} onDataChange={setFormData} />;
       case "decision":
-        return <ProcessoForm data={formData} onDataChange={setFormData} />;
+        return <DecisionForm onResume={onResume} />;
       case "techinicalInterview":
         return (
           <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
@@ -492,18 +549,22 @@ export default function EditPanel({ node, onSave, onClose, onResume }) {
         );
     }
   };
+  if (!element) return null;
+
+  const isActionNode = element.type && actionNodeTypes.includes(element.type);
+  const isEdge = !!element.source;
 
   return (
-    <div className={`edit-panel ${node ? "show" : ""}`}>
+    <div className={`edit-panel ${element ? "show" : ""}`}>
       <div className="edit-header">
-        <h3>Editar Nó</h3>
+        <h3>{isEdge ? "Editar Conexão" : "Editar Nó"}</h3>
         <button className="close-btn" onClick={onClose}>
           &times;
         </button>
       </div>
       <div className="edit-content">
         {renderForm()}
-        {node.type !== "dateInterview" && (
+        {(isEdge || !isActionNode) && (
           <button className="edit-save-btn" onClick={handleSave}>
             Salvar Alterações
           </button>
