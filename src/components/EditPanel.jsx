@@ -140,30 +140,55 @@ function EntrevistaTecnicaForm({ data, onDataChange }) {
   );
 }
 
-function VerifyDocForm({ data, onDataChange }) {
+function VerifyDocForm({ data, onDataChange, onResume }) {
   const checklist = data.checklist || {};
   const handleCheckChange = (key, value) => {
     onDataChange({ ...data, checklist: { ...checklist, [key]: value } });
   };
+
+  const handleConcluir = () => {
+    // Podemos adicionar uma lógica para ver se tudo foi marcado, se quisermos
+    const total = Object.keys(checklist).length;
+    const concluidos = Object.values(checklist).filter(Boolean).length;
+    if (concluidos < total) {
+      if (
+        !window.confirm(
+          "Ainda há documentos pendentes. Deseja continuar mesmo assim?"
+        )
+      ) {
+        return;
+      }
+    }
+    // Continua o fluxo
+    onResume(data);
+  };
+
   return (
-    <div className="edit-section">
-      <label>Checklist de Documentos:</label>
-      <div className="checklist-container">
-        {Object.keys(checklist).map((key) => (
-          <div key={key} className="checklist-item">
-            <input
-              type="checkbox"
-              id={`check-${key}`}
-              checked={!!checklist[key]}
-              onChange={(e) => handleCheckChange(key, e.target.checked)}
-            />
-            <label htmlFor={`check-${key}`}>
-              {key.replace("_", " ").toUpperCase()}
-            </label>
-          </div>
-        ))}
+    <>
+      <div className="edit-section">
+        <label>Checklist de Documentos:</label>
+        <div className="checklist-container">
+          {Object.keys(checklist).map((key) => (
+            <div key={key} className="checklist-item">
+              <input
+                type="checkbox"
+                id={`check-${key}`}
+                checked={!!checklist[key]}
+                onChange={(e) => handleCheckChange(key, e.target.checked)}
+              />
+              <label htmlFor={`check-${key}`}>
+                {key
+                  .replace(/_/g, " ")
+                  .replace(/\b\w/g, (l) => l.toUpperCase())}
+              </label>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+      <button className="edit-action-btn" onClick={handleConcluir}>
+        Documentos Verificados
+      </button>
+    </>
   );
 }
 
@@ -477,7 +502,7 @@ function EmailForm({ data, onDataChange }) {
 
 export default function EditPanel({ element, onSave, onClose, onResume }) {
   const [formData, setFormData] = useState({}); // ALTERADO
-  const actionNodeTypes = ["decision", "dateInterview"]; // PARA TIRAR O SALVAR ALTERAÇÕES DE CERTOS NÓS
+  const actionNodeTypes = ["decision", "dateInterview", "verifyDoc"]; // PARA TIRAR O SALVAR ALTERAÇÕES DE CERTOS NÓS
 
   useEffect(() => {
     if (!element) return;
@@ -516,7 +541,13 @@ export default function EditPanel({ element, onSave, onClose, onResume }) {
       case "end":
         return <StartEndForm data={formData} onDataChange={setFormData} />;
       case "verifyDoc":
-        return <VerifyDocForm data={formData} onDataChange={setFormData} />;
+        return (
+          <VerifyDocForm
+            data={formData}
+            onDataChange={setFormData}
+            onResume={onResume}
+          />
+        );
       case "cartaOferta":
         return <CartaOfertaForm data={formData} onDataChange={setFormData} />;
       case "email":

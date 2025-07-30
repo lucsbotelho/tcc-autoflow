@@ -128,22 +128,25 @@ export default function EditorPage() {
   //MODIFICADO
   const handleSave = useCallback(
     (elementId, data) => {
-      // Se 'data' tem a propriedade 'label', é uma conexão
-      if (typeof data.label === "string") {
+      // A forma correta de saber se é uma conexão é olhando o elemento selecionado.
+      // Conexões (edges) sempre têm as propriedades 'source' e 'target'.
+      if (selectedElement && selectedElement.source) {
+        // Lógica para salvar a conexão (está correta)
         setEdges((eds) =>
           eds.map((edge) =>
             edge.id === elementId ? { ...edge, label: data.label } : edge
           )
         );
       } else {
-        // Senão, é um nó
+        // Se não for uma conexão, com certeza é um nó.
         setNodes((nds) =>
           nds.map((n) => (n.id === elementId ? { ...n, data } : n))
         );
       }
       setSelectedElement(null);
     },
-    [setNodes, setEdges]
+    // Adicionamos 'selectedElement' à lista de dependências
+    [selectedElement, setNodes, setEdges]
   );
 
   const handleThemeToggle = () => {
@@ -234,6 +237,14 @@ export default function EditorPage() {
           } catch (error) {
             alert("Erro ao enviar e-mail.");
           }
+        }
+        if (currentNode.type === "verifyDoc") {
+          // Atualiza o nó com os dados da checklist que o usuário marcou
+          setNodes((nds) =>
+            nds.map((n) =>
+              n.id === currentNode.id ? { ...n, data: updatedData } : n
+            )
+          );
         }
       } else {
         await sleep(1500);
