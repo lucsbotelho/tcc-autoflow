@@ -200,18 +200,16 @@ function CartaOfertaForm({ data, onDataChange }) {
   );
 }
 
-function DateInterviewForm({ data, onDataChange }) {
+function DateInterviewForm({ data, onDataChange, onResume }) {
+  const handleConcluirEEnviar = () => {
+    if (!data.date) {
+      alert("Por favor, preencha a data da entrevista antes de continuar.");
+      return;
+    }
+    onResume(data);
+  };
   return (
     <>
-      <div className="edit-section">
-        <label>Rótulo:</label>
-        <input
-          type="text"
-          className="edit-input"
-          value={data.label || ""}
-          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
-        />
-      </div>
       <div className="edit-section">
         <label>Data da Entrevista:</label>
         <input
@@ -221,6 +219,10 @@ function DateInterviewForm({ data, onDataChange }) {
           onChange={(e) => onDataChange({ ...data, date: e.target.value })}
         />
       </div>
+      {/* O novo e poderoso botão de ação! */}
+      <button className="edit-action-btn" onClick={handleConcluirEEnviar}>
+        <i className="fas fa-check-double"></i> Concluir e Enviar Convite
+      </button>
     </>
   );
 }
@@ -432,7 +434,7 @@ function EmailForm({ data, onDataChange }) {
 }
 // --- FIM DOS FORMULÁRIOS ---
 
-export default function EditPanel({ node, onSave, onClose }) {
+export default function EditPanel({ node, onSave, onClose, onResume }) {
   const [formData, setFormData] = useState(node.data);
   useEffect(() => {
     setFormData(node.data);
@@ -471,7 +473,13 @@ export default function EditPanel({ node, onSave, onClose }) {
           <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
         );
       case "dateInterview":
-        return <DateInterviewForm data={formData} onDataChange={setFormData} />;
+        return (
+          <DateInterviewForm
+            data={formData}
+            onDataChange={setFormData}
+            onResume={onResume}
+          />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "treinamentoAgenda":
@@ -495,9 +503,11 @@ export default function EditPanel({ node, onSave, onClose }) {
       </div>
       <div className="edit-content">
         {renderForm()}
-        <button className="edit-save-btn" onClick={handleSave}>
-          Salvar Alterações
-        </button>
+        {node.type !== "dateInterview" && (
+          <button className="edit-save-btn" onClick={handleSave}>
+            Salvar Alterações
+          </button>
+        )}
       </div>
     </div>
   );

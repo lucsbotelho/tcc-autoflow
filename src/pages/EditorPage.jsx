@@ -65,6 +65,8 @@ export default function EditorPage() {
   const nodeIdCounter = useRef(0);
   const [selectedNode, setSelectedNode] = useState(null);
   const [theme, setTheme] = useState("light");
+  const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
+  const handleClose = useCallback(() => setSelectedNode(null), []);
 
   useEffect(() => {
     document.body.className = "";
@@ -111,8 +113,6 @@ export default function EditorPage() {
     [setNodes, setEdges]
   );
 
-  const handleNodeClick = useCallback((_, node) => setSelectedNode(node), []);
-
   const handleSave = useCallback(
     (nodeId, data) => {
       setNodes((nds) => nds.map((n) => (n.id === nodeId ? { ...n, data } : n)));
@@ -120,8 +120,6 @@ export default function EditorPage() {
     },
     [setNodes]
   );
-
-  const handleClose = useCallback(() => setSelectedNode(null), []);
 
   const handleThemeToggle = () => {
     setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
@@ -168,23 +166,59 @@ export default function EditorPage() {
     while (currentNode && currentNode.type !== "end") {
       setActiveInstances([{ current_node_id: currentNode.id }]);
 
-      // 1. Procura uma ação correspondente ao tipo do nó atual no nosso dicionário
       const action = nodeActions[currentNode.type];
 
-      // 2. Se uma ação for encontrada, executa-a!
       if (action) {
-        // Usamos await para garantir que a ação termine antes de prosseguir
-        await action(currentNode.data);
+        const updatedData = await action(currentNode.data, () =>
+          handleNodeClick(null, currentNode)
+        );
+
+        if (currentNode.type === "dateInterview") {
+          setNodes((nds) =>
+            nds.map((n) =>
+              n.id === currentNode.id ? { ...n, data: updatedData } : n
+            )
+          );
+
+          {
+            /*Envio de email automatico pós agendamento*/
+          }
+          try {
+            const emailBody = `Sua entrevista foi agendada para: ${new Date(
+              updatedData.date
+            ).toLocaleString("pt-BR")}.`;
+
+            const response = await api.sendEmail({
+              to: "candidato@email.com",
+              subject: "Convite para Entrevista",
+              body: emailBody,
+            });
+
+            alert("Convite de entrevista enviado! A pré-visualização abrirá.");
+            if (response.data.previewUrl) {
+              window.open(response.data.previewUrl, "_blank");
+            }
+          } catch (error) {
+            alert("Falha ao enviar convite.");
+          }
+        }
+      } else {
+        await sleep(1500);
       }
-      // Se não houver ação, ele simplesmente continua.
-      await sleep(1500);
 
       const outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
-      if (!outgoingEdge) break;
+      if (!outgoingEdge) {
+        break;
+      }
 
       currentNode = nodes.find((node) => node.id === outgoingEdge.target);
     }
-    await sleep(2000);
+
+    if (currentNode && currentNode.type === "end") {
+      setActiveInstances([{ current_node_id: currentNode.id }]);
+      await sleep(2000);
+    }
+
     setActiveInstances([]);
     console.log("Execução visual finalizada.");
   };
@@ -263,6 +297,9 @@ export default function EditorPage() {
           node={selectedNode}
           onSave={handleSave}
           onClose={handleClose}
+          onResume={(newData) =>
+            window.resumeWorkflow && window.resumeWorkflow(newData)
+          }
         />
       )}
     </div>
