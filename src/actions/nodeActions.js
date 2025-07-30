@@ -26,4 +26,13 @@ export const nodeActions = {
       alert("Ocorreu um erro ao tentar enviar o e-mail.");
     }
   },
+
+  dateInterview: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      window.resumeWorkflow = (newData) => {
+        resolve(newData);
+      };
+    });
+  },
 };

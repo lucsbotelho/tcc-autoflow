@@ -94,3 +94,36 @@
   border-color: #fab15d;
   transition: box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
 }
+
+.edit-action-btn {
+  background-color: #28a745; /* Verde */
+  color: white;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.2s;
+}
+.edit-action-btn:hover {
+  background-color: #218838;
+}
+
+.node-paused .node-body {
+  border-color: #ffc107; /* Um amarelo/laranja para chamar atenção */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 10px 15px rgba(255, 193, 7, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
