@@ -31,22 +31,29 @@ export function EndNode({ data }) {
 }
 
 export function EsperaNode({ data }) {
-  const { espera = "" } = data;
+  const { motivo = "" } = data;
   const { tempo = "" } = data;
+
   return (
     <div className="node-body espera">
       <Handle type="target" position={Position.Top} />
       <div>
-        <i className="fas fa-solid fa-clock"></i>
+        <i className="fas fa-solid fa-clock" style={{ marginRight: "8px" }}></i>
         {data.label}
       </div>
-      <div className="prop-row">
-        <span className="prop-label">Razão:</span>
-        <span className="prop-value">{espera}</span>
-      </div>
-      <div className="prop-row">
-        <span className="prop-label">Tempo:</span>
-        <span className="prop-value">{tempo} Dias</span>
+      <div className="node-props">
+        {motivo && (
+          <div className="prop-row">
+            <span className="prop-label">Razão:</span>
+            <span className="prop-value">{motivo}</span>
+          </div>
+        )}
+        {tempo && (
+          <div className="prop-row">
+            <span className="prop-label">Tempo:</span>
+            <span className="prop-value">{tempo}</span>
+          </div>
+        )}
       </div>
       <Handle type="source" position={Position.Bottom} />
     </div>

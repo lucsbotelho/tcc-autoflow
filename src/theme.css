@@ -134,3 +134,8 @@
 .edit-action-btn.destructive:hover {
   background-color: #c82333;
 }
+
+.node-waiting .node-body {
+  border-color: #8a2be2; /* Roxo Azulado */
+  animation: pulse-wait 2s infinite;
+}
