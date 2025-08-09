@@ -53,4 +53,16 @@ export const nodeActions = {
       };
     });
   },
+
+  espera: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      console.log(
+        "Fluxo pausado no nó de Espera. Aguardando continuação manual."
+      );
+      window.resumeWorkflow = (newData) => {
+        resolve(newData);
+      };
+    });
+  },
 };

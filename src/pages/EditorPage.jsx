@@ -67,13 +67,13 @@ export default function EditorPage() {
   const nodeIdCounter = useRef(0);
   const [selectedElement, setSelectedElement] = useState(null);
   const [theme, setTheme] = useState("light");
+  const [isRunning, setIsRunning] = useState(false);
 
   //DAQUI (L69) ATÉ (L79) TEMOS MODIFICAÇÃO
   // Funções de clique agora usam o estado unificado
-  const handleNodeClick = useCallback(
-    (_, node) => setSelectedElement(node),
-    []
-  );
+  const handleNodeClick = useCallback((_, node) => {
+    setSelectedElement(node === false ? null : node);
+  }, []);
   const handleEdgeClick = useCallback(
     (_, edge) => setSelectedElement(edge),
     []
@@ -172,120 +172,136 @@ export default function EditorPage() {
     try {
       if (flowchartId) {
         await api.updateFlowchart(flowchartId, flowchartData);
-        alert(`Fluxograma "${flowchartName}" atualizado com sucesso!`);
+        alert(`Fluxograma "${flowchartName}" atualizado!`);
       } else {
-        await api.createFlowchart(flowchartData);
+        // Se é um novo fluxograma, após salvar, queremos ir para a página de edição dele
+        const response = await api.createFlowchart(flowchartData);
         alert(`Fluxograma "${flowchartName}" salvo com sucesso!`);
+        navigate(`/editor/${response.data.id}`); // Redireciona para a URL correta
       }
-      navigate("/");
     } catch (error) {
       console.error("Erro ao salvar:", error);
-      alert("Houve um erro ao salvar o fluxograma. Tente novamente.");
+      alert("Houve um erro ao salvar o fluxograma.");
     }
   };
 
   const handleRun = async () => {
+    if (isRunning) return;
+
+    setIsRunning(true);
+    setSelectedElement(null);
+
     const startNode = nodes.find((node) => node.type === "start");
-    if (!startNode)
-      return alert("Erro: Fluxograma precisa de um nó de 'Início'.");
+    if (!startNode) {
+      alert("Erro: Fluxograma precisa de um nó de 'Início'.");
+      setIsRunning(false); // <-- CORREÇÃO: Reseta o estado apenas se houver erro.
+      return;
+    }
 
-    let currentNode = startNode;
+    // Envolvemos a lógica principal em um bloco try...finally
+    try {
+      let currentNode = startNode;
 
-    while (currentNode && currentNode.type !== "end") {
-      // Ativa o nó atual na interface
-      setActiveInstances([
-        { current_node_id: currentNode.id, isPaused: false },
-      ]);
-
-      const action = nodeActions[currentNode.type];
-      let updatedData = null;
-
-      if (action) {
-        // Marca como pausado enquanto aguarda interação
+      while (currentNode && currentNode.type !== "end") {
+        // Ativa o nó atual na interface
         setActiveInstances([
-          { current_node_id: currentNode.id, isPaused: true },
+          { current_node_id: currentNode.id, isPaused: false },
         ]);
 
-        updatedData = await action(currentNode.data, () =>
-          handleNodeClick(null, currentNode)
-        );
+        const action = nodeActions[currentNode.type];
+        let updatedData = null;
 
-        console.log("Retorno da ação:", updatedData);
+        if (action) {
+          // Marca como pausado enquanto aguarda interação
+          setActiveInstances([
+            { current_node_id: currentNode.id, isPaused: true },
+          ]);
 
-        if (currentNode.type === "dateInterview") {
-          setNodes((nds) =>
-            nds.map((n) =>
-              n.id === currentNode.id ? { ...n, data: updatedData } : n
-            )
+          updatedData = await action(currentNode.data, () =>
+            handleNodeClick(null, currentNode)
           );
 
-          try {
-            const emailBody = `Sua entrevista foi agendada para: ${new Date(
-              updatedData.date
-            ).toLocaleString("pt-BR")}.`;
+          console.log("Retorno da ação:", updatedData);
 
-            const response = await api.sendEmail({
-              to: "candidato@email.com",
-              subject: "Convite para Entrevista",
-              body: emailBody,
-            });
+          if (currentNode.type === "dateInterview") {
+            setNodes((nds) =>
+              nds.map((n) =>
+                n.id === currentNode.id ? { ...n, data: updatedData } : n
+              )
+            );
 
-            alert("Convite de entrevista enviado!");
-            if (response.data.previewUrl) {
-              window.open(response.data.previewUrl, "_blank");
+            try {
+              const emailBody = `Sua entrevista foi agendada para: ${new Date(
+                updatedData.date
+              ).toLocaleString("pt-BR")}.`;
+
+              const response = await api.sendEmail({
+                to: "candidato@email.com",
+                subject: "Convite para Entrevista",
+                body: emailBody,
+              });
+
+              alert("Convite de entrevista enviado!");
+              if (response.data.previewUrl) {
+                window.open(response.data.previewUrl, "_blank");
+              }
+            } catch (error) {
+              alert("Erro ao enviar e-mail.");
             }
-          } catch (error) {
-            alert("Erro ao enviar e-mail.");
           }
+          if (currentNode.type === "verifyDoc") {
+            setNodes((nds) =>
+              nds.map((n) =>
+                n.id === currentNode.id ? { ...n, data: updatedData } : n
+              )
+            );
+          }
+        } else {
+          await sleep(1500);
         }
-        if (currentNode.type === "verifyDoc") {
-          // Atualiza o nó com os dados da checklist que o usuário marcou
-          setNodes((nds) =>
-            nds.map((n) =>
-              n.id === currentNode.id ? { ...n, data: updatedData } : n
-            )
+
+        // Escolha de caminho: condicional ou padrão
+        let outgoingEdge;
+
+        if (currentNode.type === "decision" && updatedData?.choice) {
+          outgoingEdge = edges.find(
+            (edge) =>
+              edge.source === currentNode.id &&
+              edge.label === updatedData.choice
           );
+          console.log(`Decisão: "${updatedData.choice}"`);
+        } else {
+          outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
         }
-      } else {
-        await sleep(1500);
+
+        if (!outgoingEdge) {
+          console.error("Sem caminho de saída encontrado.", {
+            currentNode,
+            conexoes: edges.filter((e) => e.source === currentNode.id),
+            escolha: updatedData?.choice,
+          });
+          break;
+        }
+
+        currentNode = nodes.find((node) => node.id === outgoingEdge.target);
       }
 
-      // Escolha de caminho: condicional ou padrão
-      let outgoingEdge;
-
-      if (currentNode.type === "decision" && updatedData?.choice) {
-        outgoingEdge = edges.find(
-          (edge) =>
-            edge.source === currentNode.id && edge.label === updatedData.choice
-        );
-
-        console.log(`Decisão: "${updatedData.choice}"`);
-      } else {
-        outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
+      // Destaca o nó final
+      if (currentNode && currentNode.type === "end") {
+        setActiveInstances([
+          { current_node_id: currentNode.id, isPaused: false },
+        ]);
       }
-
-      if (!outgoingEdge) {
-        console.error("Sem caminho de saída encontrado.", {
-          currentNode,
-          conexoes: edges.filter((e) => e.source === currentNode.id),
-          escolha: updatedData?.choice,
-        });
-        break;
-      }
-
-      currentNode = nodes.find((node) => node.id === outgoingEdge.target);
+    } catch (error) {
+      console.error("Erro durante a execução:", error);
+      alert("A execução encontrou um erro. Verifique o console.");
+    } finally {
+      // Este bloco é executado SEMPRE, garantindo que a UI seja liberada
+      await sleep(2000); // Um tempo para o usuário ver o nó final destacado
+      setActiveInstances([]);
+      setIsRunning(false); // <-- CORREÇÃO: Libera a UI para edição no final.
+      console.log("Execução encerrada.");
     }
-
-    // Destaca o nó final
-    if (currentNode && currentNode.type === "end") {
-      setActiveInstances([
-        { current_node_id: currentNode.id, isPaused: false },
-      ]);
-      await sleep(2000);
-    }
-
-    setActiveInstances([]);
-    console.log("Execução encerrada.");
   };
 
   useEffect(() => {
@@ -320,25 +336,28 @@ export default function EditorPage() {
     const originalClassName = (node.className || "")
       .replace(/node-active|node-paused/g, "")
       .trim();
-
     const activeInstance = activeInstances.find(
       (inst) => inst.current_node_id === node.id
     );
-
     let finalClassName = originalClassName;
     if (activeInstance) {
-      // Se está pausado, usa a classe de piscar, senão, a classe de ativo normal
-      finalClassName = activeInstance.isPaused
-        ? `${originalClassName} node-paused`.trim()
-        : `${originalClassName} node-active`.trim();
+      if (activeInstance.isPaused) {
+        finalClassName = `${originalClassName} node-paused`.trim();
+      } else {
+        finalClassName = `${originalClassName} node-active`.trim();
+      }
     }
-
     return { ...node, className: finalClassName };
   });
 
   return (
     <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
-      <Sidebar addNode={addNode} onClear={handleClear} onRun={handleRun} />
+      <Sidebar
+        addNode={addNode}
+        onClear={handleClear}
+        onRun={handleRun}
+        isRunning={isRunning}
+      />
       <main style={{ flexGrow: 1, height: "100%" }}>
         <FlowCanvas
           nodes={nodesWithStatus}
@@ -348,8 +367,8 @@ export default function EditorPage() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
-          onNodeClick={handleNodeClick}
-          onEdgeClick={handleEdgeClick}
+          onNodeClick={isRunning ? null : handleNodeClick}
+          onEdgeClick={isRunning ? null : handleEdgeClick}
           onConnect={onConnect}
           onElementsRemove={onElementsRemove}
           flowchartName={flowchartName}
@@ -367,6 +386,8 @@ export default function EditorPage() {
           onResume={(newData) =>
             window.resumeWorkflow && window.resumeWorkflow(newData)
           }
+          isRunning={isRunning}
+          activeNodeId={activeInstances[0]?.current_node_id}
         />
       )}
     </div>

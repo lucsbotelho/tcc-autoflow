@@ -60,3 +60,8 @@
   color: var(--foreground);
   border: 1px solid var(--border-color);
 }
+
+.sidebar.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}

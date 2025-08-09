@@ -37,7 +37,7 @@ function ProcessoForm({ data, onDataChange }) {
   );
 }
 
-function EspearForm({ data, onDataChange }) {
+function EsperaForm({ data, onDataChange }) {
   return (
     <>
       <div className="edit-section">
@@ -45,26 +45,26 @@ function EspearForm({ data, onDataChange }) {
         <input
           type="text"
           className="edit-input"
-          value={data.label || ""}
+          value={data.label || "Esperar"}
           onChange={(e) => onDataChange({ ...data, label: e.target.value })}
         />
       </div>
       <div className="edit-section">
-        <label>Motivo da espera</label>
-        <textarea
+        <label>Motivo da Espera (documentação):</label>
+        <input
+          type="text"
           className="edit-input"
-          placeholder="Descreva o motivo da espera..."
-          rows="4"
-          value={data.espera || ""}
-          onChange={(e) => onDataChange({ ...data, espera: e.target.value })}
+          placeholder="Ex: Aprovação do gestor"
+          value={data.motivo || ""}
+          onChange={(e) => onDataChange({ ...data, motivo: e.target.value })}
         />
       </div>
       <div className="edit-section">
-        <label>Tempo para espera (Em dias)</label>
-        <textarea
+        <label>Tempo Estimado (documentação):</label>
+        <input
+          type="text"
           className="edit-input"
-          placeholder="Tempo maximo em Dias"
-          rows="4"
+          placeholder="Ex: 3 dias"
           value={data.tempo || ""}
           onChange={(e) => onDataChange({ ...data, tempo: e.target.value })}
         />
@@ -500,102 +500,88 @@ function EmailForm({ data, onDataChange }) {
 }
 // --- FIM DOS FORMULÁRIOS ---
 
-export default function EditPanel({ element, onSave, onClose, onResume }) {
-  const [formData, setFormData] = useState({}); // ALTERADO
-  const actionNodeTypes = ["decision", "dateInterview", "verifyDoc"]; // PARA TIRAR O SALVAR ALTERAÇÕES DE CERTOS NÓS
+export default function EditPanel({
+  element,
+  onSave,
+  onClose,
+  onResume,
+  isRunning,
+  activeNodeId,
+}) {
+  const [formData, setFormData] = useState({});
 
   useEffect(() => {
     if (!element) return;
-    // Verifica se o elemento é uma conexão (pela presença de 'source')
-    if (element.source) {
-      setFormData({ label: element.label || "" });
-    } else {
-      // Senão, é um nó
-      setFormData(element.data);
-    }
+    setFormData(element.source ? { label: element.label || "" } : element.data);
   }, [element]);
 
   const handleSave = () => {
     onSave(element.id, formData);
   };
 
+  const isRunMode = isRunning && element?.id === activeNodeId;
+
   const renderForm = () => {
     if (!element) return null;
-
-    if (element.source && element.target) {
+    if (element.source) {
       return <EdgeForm data={formData} onDataChange={setFormData} />;
     }
-
     switch (element.type) {
-      case "process":
-        return <ProcessoForm data={formData} onDataChange={setFormData} />;
       case "espera":
-        return <EspearForm data={formData} onDataChange={setFormData} />;
+        return <EsperaForm data={formData} onDataChange={setFormData} />;
       case "decision":
-        return <DecisionForm onResume={onResume} />;
-      case "techinicalInterview":
-        return (
-          <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
-        );
-      case "start":
-      case "end":
-        return <StartEndForm data={formData} onDataChange={setFormData} />;
-      case "verifyDoc":
-        return (
-          <VerifyDocForm
-            data={formData}
-            onDataChange={setFormData}
-            onResume={onResume}
-          />
-        );
-      case "cartaOferta":
-        return <CartaOfertaForm data={formData} onDataChange={setFormData} />;
-      case "email":
-        return <EmailForm data={formData} onDataChange={setFormData} />;
-      case "exameAdmissional":
-        return (
-          <ExameAdmissionalForm data={formData} onDataChange={setFormData} />
-        );
-      case "assinaturaContrato":
-        return (
-          <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
-        );
-      case "dateInterview":
-        return (
-          <DateInterviewForm
-            data={formData}
-            onDataChange={setFormData}
-            onResume={onResume}
-          />
-        );
+        return <DecisionForm data={formData} onDataChange={setFormData} />;
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
-      case "treinamentoAgenda":
-        return (
-          <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
-        );
-      case "acompanhamentoExp":
-        return (
-          <AcompanhamentoExpForm data={formData} onDataChange={setFormData} />
-        );
     }
   };
-  if (!element) return null;
-
-  const isActionNode = element.type && actionNodeTypes.includes(element.type);
-  const isEdge = !!element.source;
 
   return (
     <div className={`edit-panel ${element ? "show" : ""}`}>
       <div className="edit-header">
-        <h3>{isEdge ? "Editar Conexão" : "Editar Nó"}</h3>
+        <h3>{element?.source ? "Editar Conexão" : "Editar Nó"}</h3>
         <button className="close-btn" onClick={onClose}>
           &times;
         </button>
       </div>
-      <div className="edit-content">
-        {renderForm()}
-        {(isEdge || !isActionNode) && (
+
+      <div className="edit-content">{renderForm()}</div>
+
+      <div className="edit-footer">
+        {isRunMode ? (
+          // Se estiver no modo de execução, mostra os botões de AÇÃO
+          <div className="action-buttons-container">
+            {element.type === "espera" && (
+              <button
+                className="edit-action-btn"
+                onClick={() => onResume(formData)}
+              >
+                Forçar Continuação
+              </button>
+            )}
+            {element.type === "decision" && (
+              <>
+                <p className="edit-panel-info">
+                  Qual caminho o fluxo deve seguir?
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() => onResume({ ...formData, choice: "Sim" })}
+                >
+                  Aprovado
+                </button>
+                <button
+                  className="edit-action-btn destructive"
+                  onClick={() => onResume({ ...formData, choice: "Não" })}
+                >
+                  Reprovado
+                </button>
+              </>
+            )}
+            {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}
+          </div>
+        ) : (
+          // Se NÃO estiver no modo de execução, mostra o botão de SALVAR
           <button className="edit-save-btn" onClick={handleSave}>
             Salvar Alterações
           </button>

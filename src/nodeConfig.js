@@ -35,7 +35,7 @@ export const nodeConfig = {
   espera: {
     label: "Esperar",
     icon: "fa-solid fa-clock",
-    data: () => ({ label: "Esperar", espera: "", tempo: "" }),
+    data: () => ({ label: "Esperar", motivo: "", tempo: "" }),
   },
   decision: {
     label: "Decisão",

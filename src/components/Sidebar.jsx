@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { nodeConfig, nodeGroups } from "../nodeConfig";
 import SidebarActions from "./SidebarActions";
-import { useAuth } from "../context/AuthContext";
 
-// Componente NodeGroup continua o mesmo...
 function NodeGroup({ groupName, nodeTypes, addNode }) {
   const [isOpen, setIsOpen] = useState(true);
 
@@ -38,8 +36,7 @@ function NodeGroup({ groupName, nodeTypes, addNode }) {
   );
 }
 
-//edit sidebar para voltar para o dashboard
-export default function Sidebar(props) {
+export default function Sidebar({ addNode, onClear, onRun, isRunning }) {
   const [openGroupName, setOpenGroupName] = useState("Geral");
   const navigate = useNavigate();
 
@@ -48,18 +45,19 @@ export default function Sidebar(props) {
   };
 
   const handleGoToDashboard = () => {
+    if (isRunning) return;
     navigate("/");
   };
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isRunning ? "disabled" : ""}`}>
       <div className="node-groups-container">
         {Object.entries(nodeGroups).map(([groupName, nodeTypes]) => (
           <NodeGroup
             key={groupName}
             groupName={groupName}
             nodeTypes={nodeTypes}
-            addNode={props.addNode}
+            addNode={addNode}
             isOpen={openGroupName === groupName}
             onToggle={() => handleToggle(groupName)}
           />
@@ -67,9 +65,10 @@ export default function Sidebar(props) {
       </div>
 
       <SidebarActions
-        onClear={props.onClear}
-        onRun={props.onRun}
+        onClear={onClear}
+        onRun={onRun}
         onDashboard={handleGoToDashboard}
+        isRunning={isRunning}
       />
     </aside>
   );
