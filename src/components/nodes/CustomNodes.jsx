@@ -141,13 +141,11 @@ export function EntrevistaTecnicaNode({ data }) {
     comments = "",
     status = "Pendente",
   } = data;
-
-  const stacks = comments
+  const stacks = (comments || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 
-  // Lógica para definir cor e ícone com base no status
   const statusConfig = {
     Aprovado: { icon: "fa-check-circle", color: "var(--node-start-border)" },
     Reprovado: { icon: "fa-times-circle", color: "var(--node-end-border)" },
@@ -171,7 +169,6 @@ export function EntrevistaTecnicaNode({ data }) {
         {label}
       </div>
       <div className="node-props">
-        {/* Status agora é o campo principal */}
         <div className="prop-row">
           <span className="prop-label">Status:</span>
           <span
@@ -181,7 +178,6 @@ export function EntrevistaTecnicaNode({ data }) {
             {status}
           </span>
         </div>
-        {/* Sua lógica de data e stacks continua aqui */}
         {date && (
           <div className="prop-row">
             <span className="prop-label">Data:</span>
@@ -208,7 +204,22 @@ export function EntrevistaTecnicaNode({ data }) {
           </div>
         )}
       </div>
-      <Handle type="source" position={Position.Bottom} />
+      <div className="decision-node-labels">
+        <span>Reprovado</span>
+        <span>Aprovado</span>
+      </div>
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="reprovado"
+        style={{ left: "25%" }}
+      />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="aprovado"
+        style={{ left: "75%" }}
+      />
     </div>
   );
 }

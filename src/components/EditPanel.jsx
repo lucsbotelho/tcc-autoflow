@@ -82,23 +82,16 @@ function StartEndForm({ data }) {
   );
 }
 
-function DecisionForm({ onResume }) {
+function DecisionForm({ data, onDataChange }) {
   return (
-    <div className="edit-section decision-form">
-      <label>Qual caminho o fluxo deve seguir?</label>
-      {/* O valor passado em onResume será a nossa escolha */}
-      <button
-        className="edit-action-btn"
-        onClick={() => onResume({ choice: "Sim" })}
-      >
-        Aprovado
-      </button>
-      <button
-        className="edit-action-btn destructive"
-        onClick={() => onResume({ choice: "Não" })}
-      >
-        Reprovado
-      </button>
+    <div className="edit-section">
+      <label>Rótulo da Decisão:</label>
+      <input
+        type="text"
+        className="edit-input"
+        value={data.label || "Decisão?"}
+        onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+      />
     </div>
   );
 }
@@ -113,7 +106,7 @@ function EntrevistaTecnicaForm({ data, onDataChange }) {
         <input
           type="text"
           className="edit-input"
-          value={data.label || ""}
+          value={data.label || "Entrevista Técnica"}
           onChange={(e) => onDataChange({ ...data, label: e.target.value })}
         />
       </div>
@@ -531,6 +524,14 @@ export default function EditPanel({
         return <EsperaForm data={formData} onDataChange={setFormData} />;
       case "decision":
         return <DecisionForm data={formData} onDataChange={setFormData} />;
+      case "dateInterview":
+        return (
+          <DateInterviewForm
+            data={formData}
+            onDataChange={setFormData}
+            onResume={onResume}
+          />
+        );
       case "techinicalInterview":
         return (
           <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
@@ -585,18 +586,29 @@ export default function EditPanel({
             {element.type === "techinicalInterview" && (
               <>
                 <p className="edit-panel-info">
-                  Preencha o formulário e defina o resultado da entrevista para
-                  continuar.
+                  Preencha o formulário e defina o resultado para continuar.
                 </p>
                 <button
                   className="edit-action-btn"
-                  onClick={() => onResume({ ...formData, status: "Aprovado" })}
+                  onClick={() =>
+                    onResume({
+                      ...formData,
+                      status: "Aprovado",
+                      choice: "Aprovado",
+                    })
+                  }
                 >
                   <i className="fas fa-check"></i> Aprovar e Continuar
                 </button>
                 <button
                   className="edit-action-btn destructive"
-                  onClick={() => onResume({ ...formData, status: "Reprovado" })}
+                  onClick={() =>
+                    onResume({
+                      ...formData,
+                      status: "Reprovado",
+                      choice: "Reprovado",
+                    })
+                  }
                 >
                   <i className="fas fa-times"></i> Reprovar e Continuar
                 </button>

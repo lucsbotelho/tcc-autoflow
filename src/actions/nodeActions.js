@@ -69,7 +69,6 @@ export const nodeActions = {
   techinicalInterview: (nodeData, openEditPanel) => {
     openEditPanel();
     return new Promise((resolve) => {
-      // A promessa será resolvida quando o usuário clicar em Aprovar/Reprovar no painel
       window.resumeWorkflow = (newData) => {
         resolve(newData);
       };
