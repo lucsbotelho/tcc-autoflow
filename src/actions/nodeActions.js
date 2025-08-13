@@ -74,4 +74,13 @@ export const nodeActions = {
       };
     });
   },
+
+  exameAdmissional: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      window.resumeWorkflow = (newData) => {
+        resolve(newData);
+      };
+    });
+  },
 };

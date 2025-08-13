@@ -290,11 +290,11 @@ function ExameAdmissionalForm({ data, onDataChange }) {
   return (
     <>
       <div className="edit-section">
-        <label>Clínica:</label>
+        <label>Clínica / Laboratório:</label>
         <input
           type="text"
           className="edit-input"
-          placeholder="Ex: Clínica XYZ"
+          placeholder="Ex: Clínica Saúde & Cia"
           value={data.clinica || ""}
           onChange={(e) => onDataChange({ ...data, clinica: e.target.value })}
         />
@@ -304,7 +304,7 @@ function ExameAdmissionalForm({ data, onDataChange }) {
         <input
           type="text"
           className="edit-input"
-          placeholder="Ex: Rua das FLores, 123"
+          placeholder="Ex: Rua das Flores, 123"
           value={data.endereco || ""}
           onChange={(e) => onDataChange({ ...data, endereco: e.target.value })}
         />
@@ -317,18 +317,6 @@ function ExameAdmissionalForm({ data, onDataChange }) {
           value={data.dataExame || ""}
           onChange={(e) => onDataChange({ ...data, dataExame: e.target.value })}
         />
-      </div>
-      <div className="edit-section">
-        <label>Status:</label>
-        <select
-          className="edit-input"
-          value={data.status || "Agendado"}
-          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
-        >
-          <option value="Agendado">Agendado</option>
-          <option value="Realizado">Realizado</option>
-          <option value="Aprovado">Aprovado</option>
-        </select>
       </div>
     </>
   );
@@ -536,6 +524,10 @@ export default function EditPanel({
         return (
           <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
         );
+      case "exameAdmissional":
+        return (
+          <ExameAdmissionalForm data={formData} onDataChange={setFormData} />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -611,6 +603,21 @@ export default function EditPanel({
                   }
                 >
                   <i className="fas fa-times"></i> Reprovar e Continuar
+                </button>
+              </>
+            )}
+            {element.type === "exameAdmissional" && (
+              <>
+                <p className="edit-panel-info">
+                  Preencha os dados do exame para enviar o comunicado ao
+                  candidato e continuar.
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() => onResume({ ...formData, status: "Agendado" })}
+                >
+                  <i className="fas fa-paper-plane"></i> Agendar e Enviar
+                  Comunicado
                 </button>
               </>
             )}
