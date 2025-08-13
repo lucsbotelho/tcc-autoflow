@@ -189,20 +189,11 @@ function CartaOfertaForm({ data, onDataChange }) {
   return (
     <>
       <div className="edit-section">
-        <label>Rótulo:</label>
-        <input
-          type="text"
-          className="edit-input"
-          value={data.label || ""}
-          onChange={(e) => onDataChange({ ...data, label: e.target.value })}
-        />
-      </div>
-      <div className="edit-section">
         <label>Cargo:</label>
         <input
           type="text"
           className="edit-input"
-          placeholder="Ex: Desenvolvedor"
+          placeholder="Ex: Desenvolvedor Frontend"
           value={data.cargo || ""}
           onChange={(e) => onDataChange({ ...data, cargo: e.target.value })}
         />
@@ -222,7 +213,7 @@ function CartaOfertaForm({ data, onDataChange }) {
       <div className="edit-section">
         <label>Data de Início:</label>
         <input
-          type="datetime-local"
+          type="date"
           className="edit-input"
           value={data.dataInicio || ""}
           onChange={(e) =>
@@ -241,19 +232,6 @@ function CartaOfertaForm({ data, onDataChange }) {
             onDataChange({ ...data, beneficios: e.target.value })
           }
         />
-      </div>
-      <div className="edit-section">
-        <label>Status:</label>
-        <select
-          className="edit-input"
-          value={data.status || "Aguardando"}
-          onChange={(e) => onDataChange({ ...data, status: e.target.value })}
-        >
-          <option value="Aguardando Envio">Aguardando Envio</option>
-          <option value="Enviada">Enviada</option>
-          <option value="Aceita">Aceita</option>
-          <option value="Recusada">Recusada</option>
-        </select>
       </div>
     </>
   );
@@ -528,6 +506,8 @@ export default function EditPanel({
         return (
           <ExameAdmissionalForm data={formData} onDataChange={setFormData} />
         );
+      case "cartaOferta":
+        return <CartaOfertaForm data={formData} onDataChange={setFormData} />;
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -619,6 +599,60 @@ export default function EditPanel({
                   <i className="fas fa-paper-plane"></i> Agendar e Enviar
                   Comunicado
                 </button>
+              </>
+            )}
+            {element.type === "cartaOferta" && (
+              <>
+                {/* ESTÁGIO 1: Mostra o botão de Enviar se o status for 'Pendente' */}
+                {element.data.status === "Pendente" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Preencha os dados da proposta para enviar ao candidato.
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({ ...formData, status: "Enviada" })
+                      }
+                    >
+                      <i className="fas fa-paper-plane"></i> Enviar Proposta e
+                      Aguardar
+                    </button>
+                  </>
+                )}
+
+                {/* ESTÁGIO 2: Mostra os botões de Resposta se o status for 'Enviada' */}
+                {element.data.status === "Enviada" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Aguardando resposta do candidato. Qual foi o resultado?
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({
+                          ...formData,
+                          status: "Aceita",
+                          choice: "Aceita",
+                        })
+                      }
+                    >
+                      <i className="fas fa-check"></i> Proposta Aceita
+                    </button>
+                    <button
+                      className="edit-action-btn destructive"
+                      onClick={() =>
+                        onResume({
+                          ...formData,
+                          status: "Recusada",
+                          choice: "Recusada",
+                        })
+                      }
+                    >
+                      <i className="fas fa-times"></i> Proposta Recusada
+                    </button>
+                  </>
+                )}
               </>
             )}
             {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}

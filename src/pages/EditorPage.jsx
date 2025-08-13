@@ -126,6 +126,14 @@ export default function EditorPage() {
         }
         newEdge.animated = true;
       }
+      if (sourceNode && sourceNode.type === "cartaOferta") {
+        if (params.sourceHandle === "Aceita") {
+          newEdge.label = "Aceita";
+        } else if (params.sourceHandle === "Recusada") {
+          newEdge.label = "Recusada";
+        }
+        newEdge.animated = true;
+      }
 
       setEdges((eds) => addEdge(newEdge, eds));
     },
@@ -241,6 +249,11 @@ export default function EditorPage() {
                 n.id === currentNode.id ? { ...n, data: updatedData } : n
               )
             );
+            setSelectedElement((prev) =>
+              prev && prev.id === currentNode.id
+                ? { ...prev, data: updatedData }
+                : prev
+            );
           }
           if (currentNode.type === "dateInterview" && updatedData?.date) {
             try {
@@ -292,6 +305,62 @@ export default function EditorPage() {
             } catch (error) {
               console.error("Erro ao enviar e-mail do exame:", error);
               alert("Erro ao enviar o comunicado do exame.");
+            }
+          }
+          if (
+            currentNode.type === "cartaOferta" &&
+            updatedData.status === "Enviada"
+          ) {
+            try {
+              // Dispara o e-mail apenas na primeira ação (quando o status muda para 'Enviada')
+              alert("Enviando e-mail com a proposta..."); // Feedback imediato para o usuário
+
+              const emailBody = `Olá! Temos o prazer de apresentar a sua carta oferta para a vaga de <strong>${
+                updatedData.cargo
+              }</strong>.
+      <br><br>
+      <strong>Salário:</strong> R$ ${Number(updatedData.salario).toFixed(2)}
+      <br>
+      <strong>Benefícios:</strong> ${updatedData.beneficios}
+      <br>
+      <strong>Data de Início Proposta:</strong> ${new Date(
+        updatedData.dataInicio
+      ).toLocaleDateString("pt-BR")}
+      <br><br>
+      Aguardamos seu retorno.`;
+
+              const response = await api.sendEmail({
+                to: "candidato@email.com",
+                subject: `Proposta de Emprego: ${updatedData.cargo}`,
+                body: emailBody,
+              });
+
+              alert("Carta oferta enviada com sucesso!");
+              if (response.data.previewUrl) {
+                window.open(response.data.previewUrl, "_blank");
+              }
+
+              // "Congelamos" o fluxo criando uma nova promessa que só será resolvida
+              // quando o usuário clicar em "Proposta Aceita" ou "Proposta Recusada".
+              const finalData = await new Promise((resolve) => {
+                window.resumeWorkflow = (newData) => resolve(newData);
+              });
+
+              // Atualiza o 'updatedData' com a resposta final para a lógica de decisão saber qual caminho seguir
+              updatedData = finalData;
+
+              // Atualiza o nó com os dados finais (status Aceita/Recusada) para garantir a visualização
+              setNodes((nds) =>
+                nds.map((n) =>
+                  n.id === currentNode.id ? { ...n, data: finalData } : n
+                )
+              );
+            } catch (error) {
+              console.error("Erro na ação da carta oferta:", error);
+              alert("Erro ao processar a carta oferta.");
+              // Se der erro, precisamos quebrar o fluxo para não ficar em loop infinito
+              // setando isRunning para false no finally.
+              throw new Error("Falha no envio da carta oferta");
             }
           }
         } else {
