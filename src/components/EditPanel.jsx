@@ -82,23 +82,16 @@ function StartEndForm({ data }) {
   );
 }
 
-function DecisionForm({ onResume }) {
+function DecisionForm({ data, onDataChange }) {
   return (
-    <div className="edit-section decision-form">
-      <label>Qual caminho o fluxo deve seguir?</label>
-      {/* O valor passado em onResume será a nossa escolha */}
-      <button
-        className="edit-action-btn"
-        onClick={() => onResume({ choice: "Sim" })}
-      >
-        Aprovado
-      </button>
-      <button
-        className="edit-action-btn destructive"
-        onClick={() => onResume({ choice: "Não" })}
-      >
-        Reprovado
-      </button>
+    <div className="edit-section">
+      <label>Rótulo da Decisão:</label>
+      <input
+        type="text"
+        className="edit-input"
+        value={data.label || "Decisão?"}
+        onChange={(e) => onDataChange({ ...data, label: e.target.value })}
+      />
     </div>
   );
 }
