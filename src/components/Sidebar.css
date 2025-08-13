@@ -1,7 +1,6 @@
 .sidebar {
-  width: 80px;
+  width: 80px; /* Largura inicial fechada */
   height: 100vh;
-  /* Usa a cor de fundo principal do tema */
   background-color: var(--background);
   border-right: 1px solid var(--border-color);
   padding: 10px;
@@ -14,8 +13,9 @@
   transition: width 0.3s ease-in-out;
 }
 
+/* A MÁGICA ACONTECE AQUI */
 .sidebar:hover {
-  width: 280px;
+  width: 280px; /* Largura expandida ao passar o mouse */
 }
 
 .sidebar-text {
@@ -28,31 +28,36 @@
 .sidebar:hover .sidebar-text {
   opacity: 1;
   visibility: visible;
-  transition-delay: 0.1s;
+  transition-delay: 0.1s; /* Pequeno delay para o texto aparecer */
+}
+
+.sidebar.disabled {
+  pointer-events: none;
+  opacity: 0.6;
 }
 
 .node-group {
-  display: flex;
-  flex-direction: column;
+  margin-bottom: 16px;
 }
 
 .node-group-title {
-  font-size: 0.8em; /* Fonte um pouco menor para o título do grupo */
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--secondary-btn-text); /* Cor de texto mais suave */
+  color: var(--secondary-btn-text);
   text-transform: uppercase;
-  padding: 8px;
-  border-radius: 6px;
+  padding: 8px 4px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: background-color 0.2s;
 }
 
-.node-group-title:hover {
-  background-color: var(--secondary-btn-bg);
-  color: var(--foreground);
+.node-group-title .fa-chevron-down {
+  transition: transform 0.3s ease-in-out;
+}
+
+.node-group.open .node-group-title .fa-chevron-down {
+  transform: rotate(180deg);
 }
 
 .node-group-content {
@@ -67,19 +72,18 @@
 
 .node-buttons-wrapper {
   overflow: hidden;
-  padding-top: 5px;
+  padding-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .node-btn {
-  /* Usando as variáveis do tema para cor de fundo e texto */
-  background-color: var(--secondary-btn-bg);
+  background-color: transparent;
   color: var(--secondary-btn-text);
-  border: 1px solid var(--border-color); /* Borda sutil */
-  border-radius: 12px; /* Bordas mais arredondadas como no original */
-  padding: 12px; /* Um pouco mais de padding */
+  border: none; /* Removemos a borda para um visual mais limpo */
+  border-radius: 8px;
+  padding: 12px;
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 500;
@@ -88,64 +92,17 @@
   gap: 12px;
   width: 100%;
   transition: all 0.2s ease;
-}
-
-.sidebar:not(:hover) .node-btn {
-  justify-content: center;
+  text-align: left;
 }
 
 .node-btn:hover {
   background-color: var(--secondary-btn-bg);
-  filter: brightness(0.95);
   color: var(--foreground);
-  border-color: var(--border-color);
-  border-radius: 12px;
-}
-
-.sidebar:not(:hover) .sidebar-text {
-  opacity: 0;
-  width: 0;
-  padding: 0;
-  margin: 0;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: all 0.2s ease;
-}
-
-.sidebar:not(:hover) .flowchart-name-input {
-  opacity: 0;
-  width: 0;
-  padding: 0;
-  pointer-events: none;
-}
-
-.sidebar:not(:hover) .node-btn {
-  justify-content: center;
-}
-
-.sidebar:not(:hover) .action-buttons button,
-.sidebar:not(:hover) .run-btn {
-  justify-content: center;
-}
-
-.sidebar:not(:hover) .header-actions {
-  flex-grow: 1;
-  justify-content: center;
-}
-
-.node-group-title .fa-chevron-down {
-  transition: transform 0.3s ease-in-out;
-  font-size: 0.8em;
-}
-
-.node-group.open .node-group-title .fa-chevron-down {
-  transform: rotate(180deg);
+  transform: translateX(5px); /* Efeito sutil de deslocamento */
 }
 
 .node-btn i {
-  transition: transform 0.2s ease-in-out;
-}
-
-.node-btn:hover i {
-  transform: scale(1.1);
+  font-size: 1.1em;
+  width: 24px; /* Garante alinhamento dos textos */
+  text-align: center;
 }
