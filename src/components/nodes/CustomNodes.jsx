@@ -135,20 +135,53 @@ export function DateInterviewNode({ data }) {
 }
 
 export function EntrevistaTecnicaNode({ data }) {
-  const { label = "Entrevista Técnica", date = "", comments = "" } = data;
+  const {
+    label = "Entrevista Técnica",
+    date = "",
+    comments = "",
+    status = "Pendente",
+  } = data;
+
   const stacks = comments
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+
+  // Lógica para definir cor e ícone com base no status
+  const statusConfig = {
+    Aprovado: { icon: "fa-check-circle", color: "var(--node-start-border)" },
+    Reprovado: { icon: "fa-times-circle", color: "var(--node-end-border)" },
+    Pendente: {
+      icon: "fa-user-tie",
+      color: "var(--node-techInterview-border)",
+    },
+  };
+  const currentStatus = statusConfig[status] || statusConfig.Pendente;
+
   return (
-    <div className="node-body techinicalInterview">
+    <div
+      className={`node-body techinicalInterview status-${status.toLowerCase()}`}
+    >
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        {" "}
-        <i className="fas fa-user-tie"></i>
+        <i
+          className={`fas ${currentStatus.icon}`}
+          style={{ color: currentStatus.color, marginRight: "8px" }}
+        ></i>
         {label}
       </div>
       <div className="node-props">
+        {/* Status agora é o campo principal */}
+        <div className="prop-row">
+          <span className="prop-label">Status:</span>
+          <span
+            className="prop-value"
+            style={{ color: currentStatus.color, fontWeight: "bold" }}
+          >
+            {status}
+          </span>
+        </div>
+        {/* Sua lógica de data e stacks continua aqui */}
         {date && (
           <div className="prop-row">
             <span className="prop-label">Data:</span>

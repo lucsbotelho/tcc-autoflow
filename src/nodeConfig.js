@@ -67,7 +67,12 @@ export const nodeConfig = {
   techinicalInterview: {
     label: "Entrevista Técnica",
     icon: "fas fa-user-tie",
-    data: () => ({ label: "Entrevista Técnica", date: "", comments: "" }),
+    data: () => ({
+      label: "Entrevista Técnica",
+      date: "",
+      comments: "",
+      status: "Pendente",
+    }),
   },
   exameAdmissional: {
     label: "Exame Admissional",
