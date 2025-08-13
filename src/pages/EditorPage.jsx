@@ -235,7 +235,6 @@ export default function EditorPage() {
             handleNodeClick(null, currentNode)
           );
           console.log("Retorno da ação:", updatedData);
-
           if (updatedData) {
             setNodes((nds) =>
               nds.map((n) =>
@@ -243,7 +242,6 @@ export default function EditorPage() {
               )
             );
           }
-
           if (currentNode.type === "dateInterview" && updatedData?.date) {
             try {
               // A lógica de enviar e-mail fica isolada aqui
@@ -262,6 +260,38 @@ export default function EditorPage() {
             } catch (error) {
               console.error("Erro ao enviar e-mail:", error);
               alert("Erro ao enviar e-mail.");
+            }
+          }
+          if (
+            currentNode.type === "exameAdmissional" &&
+            updatedData?.dataExame
+          ) {
+            try {
+              const emailBody = `Olá! Seu exame admissional foi agendado. Por favor, compareça aos seguintes locais e horários:
+      <br><br>
+      <strong>Clínica:</strong> ${updatedData.clinica}
+      <br>
+      <strong>Endereço:</strong> ${updatedData.endereco}
+      <br>
+      <strong>Data e Hora:</strong> ${new Date(
+        updatedData.dataExame
+      ).toLocaleString("pt-BR")}
+      <br><br>
+      Qualquer dúvida, entre em contato conosco.`;
+
+              const response = await api.sendEmail({
+                to: "candidato@email.com",
+                subject: "Agendamento de Exame Admissional",
+                body: emailBody,
+              });
+
+              alert("Comunicado de exame admissional enviado!");
+              if (response.data.previewUrl) {
+                window.open(response.data.previewUrl, "_blank");
+              }
+            } catch (error) {
+              console.error("Erro ao enviar e-mail do exame:", error);
+              alert("Erro ao enviar o comunicado do exame.");
             }
           }
         } else {

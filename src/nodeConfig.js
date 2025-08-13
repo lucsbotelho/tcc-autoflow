@@ -82,7 +82,7 @@ export const nodeConfig = {
       dataExame: "",
       endereco: "",
       clinica: "",
-      status: "Agendado",
+      status: "Pendente",
     }),
   },
   cartaOferta: {
