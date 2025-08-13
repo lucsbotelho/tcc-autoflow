@@ -1,17 +1,15 @@
 .actions-card {
-  padding-top: 16px;
+  background-color: transparent; /* O card já vem do estilo do Sidebar.css */
+  padding: 10px;
   border-top: 1px solid var(--border-color);
   margin-top: auto; /* Empurra para o final */
 }
 
 .actions-card h3 {
-  padding: 0 4px;
   margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--secondary-btn-text);
-  text-transform: uppercase;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--card-foreground);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -20,62 +18,39 @@
 .action-buttons {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
-.action-buttons button,
-.run-btn {
-  background-color: transparent;
+.action-buttons button {
+  background-color: var(--secondary-btn-bg);
   color: var(--secondary-btn-text);
-  border: none;
-  border-radius: 8px;
-  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 16px;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
+  gap: 10px;
   transition: all 0.2s ease;
-  text-align: left;
+  justify-content: center;
 }
 
-.action-buttons button:hover,
-.run-btn:hover {
-  background-color: var(--secondary-btn-bg);
-  color: var(--foreground);
-  transform: translateX(5px);
-}
-
-.run-btn {
+.action-buttons button.run-btn {
   background-color: var(--primary-btn-bg);
   color: var(--primary-btn-text);
-  font-weight: 600;
+  border-color: var(--primary-btn-bg);
 }
 
-.run-btn:hover {
-  background-color: var(--primary-btn-bg);
-  filter: brightness(1.1);
-  transform: scale(1.02);
-}
-
-.run-btn:disabled {
-  background-color: var(--secondary-btn-bg);
-  color: var(--secondary-btn-text);
-  cursor: not-allowed;
-  opacity: 0.7;
-  transform: none;
-  filter: none;
-}
-
-.action-buttons button.destructive:hover {
+.action-buttons button.destructive {
   background-color: #fee2e2;
   color: #b91c1c;
-  transform: translateX(5px);
+  border-color: #fecaca;
 }
 
-.dark-mode .action-buttons button.destructive:hover {
+.dark-mode .action-buttons button.destructive {
   background-color: #450a0a;
   color: #fecaca;
+  border-color: #7f1d1d;
 }

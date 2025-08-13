@@ -2,15 +2,13 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 16px;
+  padding: 10px;
 }
 
 .flowchart-name-input {
   flex-grow: 1;
   min-width: 0;
-  font-size: 1.1rem; /* Um pouco menor para equilibrar */
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--foreground);
   background-color: transparent;
@@ -22,7 +20,7 @@
 
 .flowchart-name-input:focus {
   outline: none;
-  background-color: var(--secondary-btn-bg); /* Foco mais sutil */
+  box-shadow: 0 0 0 2px var(--primary-btn-bg);
 }
 
 .header-actions {
@@ -32,22 +30,21 @@
 }
 
 .header-actions button {
-  width: 36px;
-  height: 36px;
-  font-size: 0.9rem;
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
   border-radius: 8px;
   border: none;
-  background-color: transparent; /* Botões transparentes por padrão */
+  background-color: var(--secondary-btn-bg);
   color: var(--secondary-btn-text);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s;
 }
 
 .header-actions button:hover {
-  background-color: var(--secondary-btn-bg);
-  color: var(--foreground);
-  transform: scale(1.1);
+  background-color: var(--primary-btn-bg);
+  color: var(--primary-btn-text);
 }
