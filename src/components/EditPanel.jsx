@@ -531,6 +531,10 @@ export default function EditPanel({
         return <EsperaForm data={formData} onDataChange={setFormData} />;
       case "decision":
         return <DecisionForm data={formData} onDataChange={setFormData} />;
+      case "techinicalInterview":
+        return (
+          <EntrevistaTecnicaForm data={formData} onDataChange={setFormData} />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -575,6 +579,26 @@ export default function EditPanel({
                   onClick={() => onResume({ ...formData, choice: "Não" })}
                 >
                   Reprovado
+                </button>
+              </>
+            )}
+            {element.type === "techinicalInterview" && (
+              <>
+                <p className="edit-panel-info">
+                  Preencha o formulário e defina o resultado da entrevista para
+                  continuar.
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() => onResume({ ...formData, status: "Aprovado" })}
+                >
+                  <i className="fas fa-check"></i> Aprovar e Continuar
+                </button>
+                <button
+                  className="edit-action-btn destructive"
+                  onClick={() => onResume({ ...formData, status: "Reprovado" })}
+                >
+                  <i className="fas fa-times"></i> Reprovar e Continuar
                 </button>
               </>
             )}
