@@ -106,9 +106,30 @@ export default function EditorPage() {
 
   const onConnect = useCallback(
     (params) => {
-      setEdges((eds) => addEdge(params, eds));
+      const newEdge = { ...params };
+      const sourceNode = nodes.find((node) => node.id === params.source);
+
+      if (sourceNode && sourceNode.type === "techinicalInterview") {
+        if (params.sourceHandle === "aprovado") {
+          newEdge.label = "Aprovado";
+        } else if (params.sourceHandle === "reprovado") {
+          newEdge.label = "Reprovado";
+        }
+        newEdge.animated = true;
+      }
+
+      if (sourceNode && sourceNode.type === "decision") {
+        if (params.sourceHandle === "sim") {
+          newEdge.label = "Sim";
+        } else if (params.sourceHandle === "nao") {
+          newEdge.label = "Não";
+        }
+        newEdge.animated = true;
+      }
+
+      setEdges((eds) => addEdge(newEdge, eds));
     },
-    [setEdges]
+    [setEdges, nodes]
   );
 
   const onElementsRemove = useCallback(
@@ -187,119 +208,99 @@ export default function EditorPage() {
 
   const handleRun = async () => {
     if (isRunning) return;
-
     setIsRunning(true);
     setSelectedElement(null);
 
     const startNode = nodes.find((node) => node.type === "start");
     if (!startNode) {
       alert("Erro: Fluxograma precisa de um nó de 'Início'.");
-      setIsRunning(false); // <-- CORREÇÃO: Reseta o estado apenas se houver erro.
+      setIsRunning(false);
       return;
     }
 
-    // Envolvemos a lógica principal em um bloco try...finally
     try {
       let currentNode = startNode;
-
       while (currentNode && currentNode.type !== "end") {
-        // Ativa o nó atual na interface
         setActiveInstances([
           { current_node_id: currentNode.id, isPaused: false },
         ]);
-
         const action = nodeActions[currentNode.type];
         let updatedData = null;
 
         if (action) {
-          // Marca como pausado enquanto aguarda interação
           setActiveInstances([
             { current_node_id: currentNode.id, isPaused: true },
           ]);
-
           updatedData = await action(currentNode.data, () =>
             handleNodeClick(null, currentNode)
           );
-
           console.log("Retorno da ação:", updatedData);
 
-          if (currentNode.type === "dateInterview") {
+          if (updatedData) {
             setNodes((nds) =>
               nds.map((n) =>
                 n.id === currentNode.id ? { ...n, data: updatedData } : n
               )
             );
+          }
 
+          if (currentNode.type === "dateInterview" && updatedData?.date) {
             try {
+              // A lógica de enviar e-mail fica isolada aqui
               const emailBody = `Sua entrevista foi agendada para: ${new Date(
                 updatedData.date
               ).toLocaleString("pt-BR")}.`;
-
               const response = await api.sendEmail({
                 to: "candidato@email.com",
                 subject: "Convite para Entrevista",
                 body: emailBody,
               });
-
               alert("Convite de entrevista enviado!");
               if (response.data.previewUrl) {
                 window.open(response.data.previewUrl, "_blank");
               }
             } catch (error) {
+              console.error("Erro ao enviar e-mail:", error);
               alert("Erro ao enviar e-mail.");
             }
-          }
-          if (currentNode.type === "verifyDoc") {
-            setNodes((nds) =>
-              nds.map((n) =>
-                n.id === currentNode.id ? { ...n, data: updatedData } : n
-              )
-            );
           }
         } else {
           await sleep(1500);
         }
 
-        // Escolha de caminho: condicional ou padrão
         let outgoingEdge;
-
-        if (currentNode.type === "decision" && updatedData?.choice) {
+        if (updatedData?.choice) {
           outgoingEdge = edges.find(
             (edge) =>
               edge.source === currentNode.id &&
               edge.label === updatedData.choice
           );
-          console.log(`Decisão: "${updatedData.choice}"`);
         } else {
           outgoingEdge = edges.find((edge) => edge.source === currentNode.id);
         }
 
         if (!outgoingEdge) {
-          console.error("Sem caminho de saída encontrado.", {
-            currentNode,
-            conexoes: edges.filter((e) => e.source === currentNode.id),
-            escolha: updatedData?.choice,
-          });
+          console.error(
+            "Sem caminho de saída encontrado para o nó:",
+            currentNode.id
+          );
           break;
         }
-
         currentNode = nodes.find((node) => node.id === outgoingEdge.target);
       }
 
-      // Destaca o nó final
-      if (currentNode && currentNode.type === "end") {
+      if (currentNode?.type === "end") {
         setActiveInstances([
           { current_node_id: currentNode.id, isPaused: false },
         ]);
       }
     } catch (error) {
       console.error("Erro durante a execução:", error);
-      alert("A execução encontrou um erro. Verifique o console.");
+      alert("A execução encontrou um erro.");
     } finally {
-      // Este bloco é executado SEMPRE, garantindo que a UI seja liberada
-      await sleep(2000); // Um tempo para o usuário ver o nó final destacado
+      await sleep(2000);
       setActiveInstances([]);
-      setIsRunning(false); // <-- CORREÇÃO: Libera a UI para edição no final.
+      setIsRunning(false);
       console.log("Execução encerrada.");
     }
   };
