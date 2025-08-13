@@ -272,26 +272,40 @@ export function CartaOfertaNode({ data }) {
   const {
     label = "Carta Oferta",
     cargo = "",
-    status = "Aguardando",
+    status = "Pendente",
     salario = 0,
-    beneficios = "",
   } = data;
-  const beneficiosList = beneficios
-    .split(",")
-    .map((b) => b.trim())
-    .filter(Boolean);
+
+  const statusConfig = {
+    Aceita: { icon: "fa-check-circle", color: "var(--node-start-border)" },
+    Recusada: { icon: "fa-times-circle", color: "var(--node-end-border)" },
+    Enviada: { icon: "fa-paper-plane", color: "var(--node-email-border)" },
+    Pendente: {
+      icon: "fa-file-signature",
+      color: "var(--node-techInterview-border)",
+    },
+  };
+  const currentStatus = statusConfig[status] || statusConfig.Pendente;
 
   return (
-    <div className="node-body cartaOferta">
+    <div className={`node-body cartaOferta status-${status.toLowerCase()}`}>
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        <i className="fas fa-file-signature"></i>
+        <i
+          className={`fas ${currentStatus.icon}`}
+          style={{ color: currentStatus.color, marginRight: "8px" }}
+        ></i>
         {label}
       </div>
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Status:</span>
-          <span className="prop-value">{status}</span>
+          <span
+            className="prop-value"
+            style={{ color: currentStatus.color, fontWeight: "bold" }}
+          >
+            {status}
+          </span>
         </div>
         {cargo && (
           <div className="prop-row">
@@ -305,27 +319,23 @@ export function CartaOfertaNode({ data }) {
             <span className="prop-value">R$ {salario.toFixed(2)}</span>
           </div>
         )}
-        {beneficiosList.length > 0 && (
-          <div className="prop-row">
-            <span className="prop-label">Benefícios:</span>
-            <div className="prop-value stacks-container">
-              {beneficiosList.map((beneficio, index) => {
-                const colors = getColorForString(beneficio);
-                return (
-                  <span
-                    key={index}
-                    className="stack-tag"
-                    style={{ backgroundColor: colors.bg, color: colors.text }}
-                  >
-                    {beneficio}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
-      <Handle type="source" position={Position.Bottom} />
+      <div className="decision-node-labels">
+        <span>Recusada</span>
+        <span>Aceita</span>
+      </div>
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="Recusada"
+        style={{ left: "25%" }}
+      />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="Aceita"
+        style={{ left: "75%" }}
+      />
     </div>
   );
 }

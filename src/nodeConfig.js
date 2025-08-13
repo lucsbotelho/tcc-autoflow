@@ -94,7 +94,7 @@ export const nodeConfig = {
       salario: 0,
       dataInicio: "",
       beneficios: "",
-      status: "Aguardando Envio",
+      status: "Pendente",
     }),
   },
 
