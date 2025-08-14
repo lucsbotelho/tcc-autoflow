@@ -526,6 +526,10 @@ export default function EditPanel({
         return (
           <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
         );
+      case "treinamentoAgenda":
+        return (
+          <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -687,7 +691,44 @@ export default function EditPanel({
                 </button>
               </>
             )}
-            {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}
+            {element.type === "treinamentoAgenda" && (
+              <>
+                {element.data.status === "Pendente" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Preencha os dados e agende o treinamento.
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({ ...formData, status: "Agendado" })
+                      }
+                    >
+                      <i className="fas fa-calendar-check"></i> Agendar
+                      Treinamento
+                    </button>
+                  </>
+                )}
+
+                {element.data.status === "Agendado" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Aguardando a realização do treinamento. O treinamento já
+                      foi concluído?
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({ ...formData, status: "Concluído" })
+                      }
+                    >
+                      <i className="fas fa-check-double"></i> Marcar como
+                      Concluído
+                    </button>
+                  </>
+                )}
+              </>
+            )}
           </div>
         ) : (
           // Se NÃO estiver no modo de execução, mostra o botão de SALVAR

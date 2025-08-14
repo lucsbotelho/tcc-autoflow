@@ -379,18 +379,40 @@ export function TreinamentoAgendaNode({ data }) {
     nome = "",
     instrutor = "",
     dataTreinamento = "",
-    status = "Agendado",
+    status = "Pendente",
   } = data;
+
+  const statusConfig = {
+    Concluído: { icon: "fa-check-circle", color: "var(--node-start-border)" },
+    Agendado: { icon: "fa-calendar-check", color: "var(--node-email-border)" },
+    Pendente: {
+      icon: "fa-chalkboard-teacher",
+      color: "var(--node-techInterview-border)",
+    },
+  };
+  const currentStatus = statusConfig[status] || statusConfig.Pendente;
+
   return (
-    <div className="node-body treinamentoAgenda">
+    <div
+      className={`node-body treinamentoAgenda status-${status.toLowerCase()}`}
+    >
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        <i className="fas fa-chalkboard-teacher"></i> {label}
+        <i
+          className={`fas ${currentStatus.icon}`}
+          style={{ color: currentStatus.color, marginRight: "8px" }}
+        ></i>
+        {label}
       </div>
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Status:</span>
-          <span className="prop-value">{status}</span>
+          <span
+            className="prop-value"
+            style={{ color: currentStatus.color, fontWeight: "bold" }}
+          >
+            {status}
+          </span>
         </div>
         {nome && (
           <div className="prop-row">
