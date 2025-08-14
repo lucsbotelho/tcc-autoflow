@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../api/api";
 import "./DashboardPage.css";
@@ -7,7 +7,7 @@ import FlowchartCard from "../components/FlowchartCard"; // Importe o Card
 import EmptyState from "../components/EmptyState"; // Importe o EmptyState
 
 function DashboardPage() {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const navigate = useNavigate();
 
   const [flowcharts, setFlowcharts] = useState([]);
@@ -54,6 +54,11 @@ function DashboardPage() {
           <h1>Meus Fluxogramas</h1>
         </div>
         <div className="header-actions">
+          {user?.position === "admin" && (
+            <Link to="/admin/users" className="btn btn-secondary">
+              <i className="fas fa-users-cog"></i> Gerenciar Usuários
+            </Link>
+          )}
           <button onClick={handleNewFlowchart} className="btn btn-primary">
             <i className="fas fa-plus"></i> Novo Fluxograma
           </button>
