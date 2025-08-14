@@ -92,4 +92,13 @@ export const nodeActions = {
       };
     });
   },
+
+  assinaturaContrato: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      window.resumeWorkflow = (newData) => {
+        resolve(newData);
+      };
+    });
+  },
 };

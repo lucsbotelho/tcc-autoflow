@@ -102,7 +102,11 @@ export const nodeConfig = {
   assinaturaContrato: {
     label: "Assinatura Contrato",
     icon: "fas fa-file-contract",
-    data: () => ({ label: "Assinatura Contrato", tipo: "CLT" }),
+    data: () => ({
+      label: "Assinatura Contrato",
+      tipo: "CLT",
+      dataAssinatura: "",
+    }),
   },
   treinamentoAgenda: {
     label: "Agendar Treinamento",
