@@ -441,20 +441,88 @@ export function TreinamentoAgendaNode({ data }) {
 }
 
 export function AcompanhamentoExpNode({ data }) {
-  const { label = "Acompanhamento", resultado = "Em Andamento" } = data;
+  const {
+    label = "Acompanhamento de Experiência",
+    resultado = "Em Andamento",
+    check30 = false,
+    check60 = false,
+    checkFinal = false,
+  } = data;
+
+  // Calcula o progresso
+  const checks = [check30, check60, checkFinal];
+  const concluidos = checks.filter(Boolean).length;
+  const total = checks.length;
+
+  const statusConfig = {
+    Aprovado: { icon: "fa-check-circle", color: "var(--node-start-border)" },
+    "Não Aprovado": {
+      icon: "fa-times-circle",
+      color: "var(--node-end-border)",
+    },
+    "Em Andamento": {
+      icon: "fa-user-check",
+      color: "var(--node-techInterview-border)",
+    },
+  };
+  const currentStatus = statusConfig[resultado] || statusConfig["Em Andamento"];
+
   return (
-    <div className="node-body acompanhamentoExp">
+    <div
+      className={`node-body acompanhamentoExp status-${resultado
+        .toLowerCase()
+        .replace(" ", "-")}`}
+    >
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        <i className="fas fa-user-check"></i> {label}
+        <i
+          className={`fas ${currentStatus.icon}`}
+          style={{ color: currentStatus.color, marginRight: "8px" }}
+        ></i>
+        {label}
       </div>
+
+      <div className="prop-row">
+        <span className="prop-label">Data da Experiência:</span>
+        <span className="prop-value">
+          {data.dataInicio ? formatDateTime(data.dataInicio) : "Não definido"}
+        </span>
+      </div>
+
       <div className="node-props">
         <div className="prop-row">
           <span className="prop-label">Resultado:</span>
-          <span className="prop-value">{resultado}</span>
+          <span
+            className="prop-value"
+            style={{ color: currentStatus.color, fontWeight: "bold" }}
+          >
+            {resultado}
+          </span>
+        </div>
+        <div className="prop-row">
+          <span className="prop-label">Progresso:</span>
+          <span className="prop-value">
+            {concluidos} de {total} feedbacks
+          </span>
         </div>
       </div>
-      <Handle type="source" position={Position.Bottom} />
+      {/* Adicionamos saídas de decisão */}
+      <div className="decision-node-labels">
+        <span>Não Aprovado</span>
+        <span>Aprovado</span>
+      </div>
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="Não Aprovado"
+        style={{ left: "25%" }}
+      />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        id="Aprovado"
+        style={{ left: "75%" }}
+      />
     </div>
   );
 }
