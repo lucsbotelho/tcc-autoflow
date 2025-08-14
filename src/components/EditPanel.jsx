@@ -693,20 +693,6 @@ export default function EditPanel({
             )}
             {element.type === "treinamentoAgenda" && (
               <>
-                <p className="edit-panel-info">
-                  Preencha os dados do treinamento para continuar o onboarding.
-                </p>
-                <button
-                  className="edit-action-btn"
-                  onClick={() => onResume({ ...formData, status: "Agendado" })}
-                >
-                  <i className="fas fa-check"></i> Treinamento Agendado
-                </button>
-              </>
-            )}
-            {element.type === "treinamentoAgenda" && (
-              <>
-                {/* ESTÁGIO 1: Botão para agendar o treinamento */}
                 {element.data.status === "Pendente" && (
                   <>
                     <p className="edit-panel-info">
@@ -724,7 +710,6 @@ export default function EditPanel({
                   </>
                 )}
 
-                {/* ESTÁGIO 2: Botão para concluir */}
                 {element.data.status === "Agendado" && (
                   <>
                     <p className="edit-panel-info">
@@ -744,7 +729,6 @@ export default function EditPanel({
                 )}
               </>
             )}
-            {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}
           </div>
         ) : (
           // Se NÃO estiver no modo de execução, mostra o botão de SALVAR
