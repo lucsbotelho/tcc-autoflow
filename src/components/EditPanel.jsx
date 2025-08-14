@@ -417,18 +417,6 @@ function AcompanhamentoExpForm({ data, onDataChange }) {
           ))}
         </div>
       </div>
-      <div className="edit-section">
-        <label>Resultado Final:</label>
-        <select
-          className="edit-input"
-          value={data.resultado || "Em Andamento"}
-          onChange={(e) => onDataChange({ ...data, resultado: e.target.value })}
-        >
-          <option value="Em Andamento">Em Andamento</option>
-          <option value="Aprovado">Aprovado</option>
-          <option value="Não Aprovado">Não Aprovado</option>
-        </select>
-      </div>
     </>
   );
 }
@@ -529,6 +517,10 @@ export default function EditPanel({
       case "treinamentoAgenda":
         return (
           <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
+        );
+      case "acompanhamentoExp":
+        return (
+          <AcompanhamentoExpForm data={formData} onDataChange={setFormData} />
         );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
@@ -727,6 +719,39 @@ export default function EditPanel({
                     </button>
                   </>
                 )}
+              </>
+            )}
+            {element.type === "acompanhamentoExp" && (
+              <>
+                <p className="edit-panel-info">
+                  Marque os feedbacks concluídos e salve o progresso. Use os
+                  botões abaixo apenas para a decisão final.
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() =>
+                    onResume({
+                      ...formData,
+                      resultado: "Aprovado",
+                      choice: "Aprovado",
+                    })
+                  }
+                >
+                  <i className="fas fa-check"></i> Finalizar Período (Aprovado)
+                </button>
+                <button
+                  className="edit-action-btn destructive"
+                  onClick={() =>
+                    onResume({
+                      ...formData,
+                      resultado: "Não Aprovado",
+                      choice: "Não Aprovado",
+                    })
+                  }
+                >
+                  <i className="fas fa-times"></i> Finalizar Período (Não
+                  Aprovado)
+                </button>
               </>
             )}
           </div>

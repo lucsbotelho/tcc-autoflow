@@ -127,7 +127,7 @@ export const nodeConfig = {
       dataInicio: "",
       check30: false,
       check60: false,
-      checkFinal: false,
+      check90: false,
       resultado: "Em Andamento",
     }),
   },

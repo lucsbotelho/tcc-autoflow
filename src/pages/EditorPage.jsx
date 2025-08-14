@@ -134,6 +134,14 @@ export default function EditorPage() {
         }
         newEdge.animated = true;
       }
+      if (sourceNode && sourceNode.type === "acompanhamentoExp") {
+        if (params.sourceHandle === "Aprovado") {
+          newEdge.label = "Aprovado";
+        } else if (params.sourceHandle === "Não Aprovado") {
+          newEdge.label = "Não Aprovado";
+        }
+        newEdge.animated = true;
+      }
 
       setEdges((eds) => addEdge(newEdge, eds));
     },

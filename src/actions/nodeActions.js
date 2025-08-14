@@ -110,4 +110,13 @@ export const nodeActions = {
       };
     });
   },
+
+  acompanhamentoExp: (nodeData, openEditPanel) => {
+    openEditPanel();
+    return new Promise((resolve) => {
+      window.resumeWorkflow = (newData) => {
+        resolve(newData);
+      };
+    });
+  },
 };
