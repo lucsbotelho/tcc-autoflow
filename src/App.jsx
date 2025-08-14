@@ -7,7 +7,8 @@ import { ReactFlowProvider } from "@xyflow/react";
 import LoginPage from "./pages/LoginForm.jsx";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage.jsx";
-import EditorPage from "./pages/EditorPage.jsx"; 
+import EditorPage from "./pages/EditorPage.jsx";
+import UserManagementPage from "./pages/UserManagementPage";
 
 // Importando os estilos globais
 import "@xyflow/react/dist/style.css";
@@ -15,7 +16,7 @@ import "./index.css";
 import "./theme.css";
 
 export default function App() {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
 
   return (
     <Routes>
@@ -49,6 +50,9 @@ export default function App() {
               </ReactFlowProvider>
             }
           />
+          {user?.position === "admin" && (
+            <Route path="/admin/users" element={<UserManagementPage />} />
+          )}
         </>
       ) : (
         // Redireciona para o login se não houver token

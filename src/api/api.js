@@ -33,4 +33,8 @@ export const api = {
     apiClient.put(`/flowcharts/${id}`, flowchartData),
   deleteFlowchart: (id) => apiClient.delete(`/flowcharts/${id}`),
   sendEmail: (emailData) => apiClient.post("/actions/send-email", emailData),
+  getMe: () => apiClient.get("/users/me"), // Busca o usuário logado
+  getAllUsers: () => apiClient.get("/users"), // Busca todos os usuários (admin)
+  updateUser: (id, userData) => apiClient.put(`/users/${id}`, userData), // Atualiza um usuário (admin/próprio)
+  deleteUser: (id) => apiClient.delete(`/users/${id}`), // Deleta um usuário (admin)
 };
