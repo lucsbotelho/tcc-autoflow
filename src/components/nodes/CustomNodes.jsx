@@ -342,12 +342,16 @@ export function CartaOfertaNode({ data }) {
 
 // --- NÓS DE ONBOARDING E PÓS-ADMISSÃO ---
 export function AssinaturaContratoNode({ data }) {
-  const { label = "Assinatura Contrato", tipo = "CLT" } = data;
+  const {
+    label = "Assinatura Contrato",
+    tipo = "CLT",
+    dataAssinatura = "",
+  } = data;
+
   return (
     <div className="node-body assinaturaContrato">
       <Handle type="target" position={Position.Top} />
       <div className="node-title">
-        {" "}
         <i className="fas fa-file-contract"></i>
         {label}
       </div>
@@ -356,6 +360,13 @@ export function AssinaturaContratoNode({ data }) {
           <span className="prop-label">Tipo:</span>
           <span className="prop-value">{tipo}</span>
         </div>
+        {/* Adicionamos a exibição da data, se ela existir */}
+        {dataAssinatura && (
+          <div className="prop-row">
+            <span className="prop-label">Assinado em:</span>
+            <span className="prop-value">{formatDateTime(dataAssinatura)}</span>
+          </div>
+        )}
       </div>
       <Handle type="source" position={Position.Bottom} />
     </div>

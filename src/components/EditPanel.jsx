@@ -303,18 +303,31 @@ function ExameAdmissionalForm({ data, onDataChange }) {
 // NÓS DE ONBOARDING E PÓS-ADMISSÃO
 function AssinaturaContratoForm({ data, onDataChange }) {
   return (
-    <div className="edit-section">
-      <label>Tipo de Contrato:</label>
-      <select
-        className="edit-input"
-        value={data.tipo || "CLT"}
-        onChange={(e) => onDataChange({ ...data, tipo: e.target.value })}
-      >
-        <option value="CLT">CLT</option>
-        <option value="Estágio">Estágio</option>
-        <option value="PJ">PJ</option>
-      </select>
-    </div>
+    <>
+      <div className="edit-section">
+        <label>Tipo de Contrato:</label>
+        <select
+          className="edit-input"
+          value={data.tipo || "CLT"}
+          onChange={(e) => onDataChange({ ...data, tipo: e.target.value })}
+        >
+          <option value="CLT">CLT</option>
+          <option value="Estágio">Estágio</option>
+          <option value="PJ">PJ</option>
+        </select>
+      </div>
+      <div className="edit-section">
+        <label>Data da Assinatura:</label>
+        <input
+          type="datetime-local"
+          className="edit-input"
+          value={data.dataAssinatura || ""}
+          onChange={(e) =>
+            onDataChange({ ...data, dataAssinatura: e.target.value })
+          }
+        />
+      </div>
+    </>
   );
 }
 
@@ -508,6 +521,11 @@ export default function EditPanel({
         );
       case "cartaOferta":
         return <CartaOfertaForm data={formData} onDataChange={setFormData} />;
+
+      case "assinaturaContrato":
+        return (
+          <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -653,6 +671,20 @@ export default function EditPanel({
                     </button>
                   </>
                 )}
+              </>
+            )}
+            {element.type === "assinaturaContrato" && (
+              <>
+                <p className="edit-panel-info">
+                  Registre a data da assinatura para continuar o processo de
+                  onboarding.
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() => onResume(formData)}
+                >
+                  <i className="fas fa-check"></i> Contrato Assinado
+                </button>
               </>
             )}
             {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}
