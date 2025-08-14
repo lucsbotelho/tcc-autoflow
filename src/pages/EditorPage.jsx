@@ -363,6 +363,53 @@ export default function EditorPage() {
               throw new Error("Falha no envio da carta oferta");
             }
           }
+          if (
+            currentNode.type === "treinamentoAgenda" &&
+            updatedData.status === "Agendado"
+          ) {
+            try {
+              alert("Enviando comunicado de treinamento...");
+
+              const emailBody = `Olá! Um treinamento importante foi agendado para você.
+      <br><br>
+      <strong>Treinamento:</strong> ${updatedData.nome}
+      <br>
+      <strong>Instrutor/Departamento:</strong> ${updatedData.instrutor}
+      <br>
+      <strong>Data e Hora:</strong> ${new Date(updatedData.data).toLocaleString(
+        "pt-BR"
+      )}
+      <br><br>
+      Por favor, confirme sua disponibilidade.`;
+
+              const response = await api.sendEmail({
+                to: "novocolaborador@email.com",
+                subject: `Agendamento de Treinamento: ${updatedData.nome}`,
+                body: emailBody,
+              });
+
+              alert("Comunicado de treinamento enviado com sucesso!");
+              if (response.data.previewUrl) {
+                window.open(response.data.previewUrl, "_blank");
+              }
+
+              const finalData = await new Promise((resolve) => {
+                window.resumeWorkflow = (newData) => resolve(newData);
+              });
+
+              updatedData = finalData;
+
+              setNodes((nds) =>
+                nds.map((n) =>
+                  n.id === currentNode.id ? { ...n, data: finalData } : n
+                )
+              );
+            } catch (error) {
+              console.error("Erro na ação de agendar treinamento:", error);
+              alert("Erro ao processar o agendamento de treinamento.");
+              throw new Error("Falha no agendamento de treinamento");
+            }
+          }
         } else {
           await sleep(1500);
         }

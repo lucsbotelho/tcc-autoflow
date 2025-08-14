@@ -526,6 +526,10 @@ export default function EditPanel({
         return (
           <AssinaturaContratoForm data={formData} onDataChange={setFormData} />
         );
+      case "treinamentoAgenda":
+        return (
+          <TreinamentoAgendaForm data={formData} onDataChange={setFormData} />
+        );
       default:
         return <ProcessoForm data={formData} onDataChange={setFormData} />;
     }
@@ -685,6 +689,59 @@ export default function EditPanel({
                 >
                   <i className="fas fa-check"></i> Contrato Assinado
                 </button>
+              </>
+            )}
+            {element.type === "treinamentoAgenda" && (
+              <>
+                <p className="edit-panel-info">
+                  Preencha os dados do treinamento para continuar o onboarding.
+                </p>
+                <button
+                  className="edit-action-btn"
+                  onClick={() => onResume({ ...formData, status: "Agendado" })}
+                >
+                  <i className="fas fa-check"></i> Treinamento Agendado
+                </button>
+              </>
+            )}
+            {element.type === "treinamentoAgenda" && (
+              <>
+                {/* ESTÁGIO 1: Botão para agendar o treinamento */}
+                {element.data.status === "Pendente" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Preencha os dados e agende o treinamento.
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({ ...formData, status: "Agendado" })
+                      }
+                    >
+                      <i className="fas fa-calendar-check"></i> Agendar
+                      Treinamento
+                    </button>
+                  </>
+                )}
+
+                {/* ESTÁGIO 2: Botão para concluir */}
+                {element.data.status === "Agendado" && (
+                  <>
+                    <p className="edit-panel-info">
+                      Aguardando a realização do treinamento. O treinamento já
+                      foi concluído?
+                    </p>
+                    <button
+                      className="edit-action-btn"
+                      onClick={() =>
+                        onResume({ ...formData, status: "Concluído" })
+                      }
+                    >
+                      <i className="fas fa-check-double"></i> Marcar como
+                      Concluído
+                    </button>
+                  </>
+                )}
               </>
             )}
             {/* Adicione aqui outros botões de ação para outros tipos de nós, se necessário */}

@@ -116,7 +116,7 @@ export const nodeConfig = {
       nome: "",
       instrutor: "",
       data: "",
-      status: "Agendado",
+      status: "Pendente",
     }),
   },
   acompanhamentoExp: {
