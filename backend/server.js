@@ -32,7 +32,7 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log("Conexão com o PostgreSQL estabelecida com sucesso.");
 
-    await sequelize.sync({ force: false }); // Sincroniza os modelos com o banco de dados
+    await sequelize.sync({ force: true }); // Sincroniza os modelos com o banco de dados
     console.log("Modelos sincronizados com o banco de dados.");
 
     app.listen(PORT, () => {
