@@ -55,8 +55,12 @@ function DashboardPage() {
         </div>
         <div className="header-actions">
           {user?.position === "admin" && (
-            <Link to="/admin/users" className="btn btn-secondary">
-              <i className="fas fa-users-cog"></i> Gerenciar Usuários
+            <Link
+              to="/admin/users"
+              className="btn btn-icon-only"
+              title="Gerenciar Usuários"
+            >
+              <i class="fa-solid fa-gear"></i>{" "}
             </Link>
           )}
           <button onClick={handleNewFlowchart} className="btn btn-primary">

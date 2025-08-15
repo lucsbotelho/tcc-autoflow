@@ -32,9 +32,18 @@
   color: var(--foreground);
 }
 
-.header-actions {
-  display: flex;
-  gap: 16px;
+.header-actions .btn-icon-only {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--secondary-btn-text);
+  text-decoration: none;
+}
+
+.header-actions a.btn:hover {
+  color: var(--foreground);
 }
 
 .btn {

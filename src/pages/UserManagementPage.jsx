@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api/api";
 import Modal from "../components/Modal"; // Importa o Modal
 import EditUserForm from "../components/EditUserForm"; // Importa o Formulário de Edição
@@ -75,7 +76,15 @@ export default function UserManagementPage() {
 
   return (
     <div className="user-management-container">
-      <h1>Gerenciamento de Usuários</h1>
+      <div className="page-header">
+        {" "}
+        <h1>Gerenciamento de Usuários</h1>
+        <Link to="/" className="btn btn-secondary">
+          {" "}
+          <i className="fas fa-arrow-left"></i> Voltar ao Dashboard
+        </Link>
+      </div>
+
       <table className="users-table">
         <thead>
           <tr>
