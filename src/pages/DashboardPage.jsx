@@ -78,7 +78,6 @@ function DashboardPage() {
         ) : flowcharts.length > 0 ? (
           <div className="flowchart-grid">
             {" "}
-            {/* <-- ADICIONE ESTA DIV */}
             {flowcharts.map((flow) => (
               <FlowchartCard
                 key={flow.id}

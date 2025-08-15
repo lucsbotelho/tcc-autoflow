@@ -31,6 +31,7 @@ import {
   AcompanhamentoExpNode,
 } from "../components/nodes/CustomNodes.jsx";
 import { nodeConfig } from "../nodeConfig";
+import { toPng } from "html-to-image";
 
 // Tipos de nós para o React Flow
 const nodeTypes = {
@@ -205,7 +206,24 @@ export default function EditorPage() {
       alert("Por favor, dê um nome ao seu fluxograma antes de salvar.");
       return;
     }
-    const flowchartData = { name: flowchartName, nodes, edges };
+    let thumbnailDataUrl = null;
+    try {
+      const flowPane = document.querySelector(".react-flow__viewport");
+      if (flowPane) {
+        thumbnailDataUrl = await toPng(flowPane, {
+          cacheBust: true,
+          pixelRatio: 1,
+        });
+      }
+    } catch (error) {
+      console.error("Erro ao gerar a miniatura do fluxograma:", error);
+    }
+    const flowchartData = {
+      name: flowchartName,
+      nodes,
+      edges,
+      thumbnail: thumbnailDataUrl,
+    };
     try {
       if (flowchartId) {
         await api.updateFlowchart(flowchartId, flowchartData);

@@ -1,6 +1,5 @@
 import React from "react";
-import "./FlowchartCard.css"; // Vamos criar este CSS a seguir
-
+import "./FlowchartCard.css";
 function FlowchartCard({ flowchart, onDelete, onEdit }) {
   // Formata a data para um formato mais legível
   const formattedDate = new Date(flowchart.updatedAt).toLocaleDateString(
@@ -15,8 +14,17 @@ function FlowchartCard({ flowchart, onDelete, onEdit }) {
   return (
     <div className="flowchart-card" onClick={onEdit}>
       <div className="card-thumbnail">
-        {/* feature: gerar uma imagem do fluxograma aqui */}
-        <i className="fas fa-sitemap"></i>
+        {/* Aqui está a lógica que verifica se a miniatura existe */}
+        {flowchart.thumbnail ? (
+          <img
+            src={flowchart.thumbnail}
+            alt={`Miniatura do fluxograma ${flowchart.name}`}
+            className="thumbnail-image"
+          />
+        ) : (
+          // Se não existir, mostra o ícone antigo como fallback
+          <i className="fas fa-sitemap"></i>
+        )}
       </div>
       <div className="card-content">
         <h3 className="card-title">{flowchart.name}</h3>
