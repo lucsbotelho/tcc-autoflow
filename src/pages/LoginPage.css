@@ -41,6 +41,8 @@
   color: #6c757d;
 }
 
+/* --- ESTILOS REFINADOS PARA OS FORMULÁRIOS --- */
+
 .form-group {
   margin-bottom: 20px;
 }
@@ -57,31 +59,67 @@
   position: relative;
 }
 
-.input-wrapper .input-icon {
-  position: absolute;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  color: #adb5bd;
-}
-
-.form-group input {
+/* Aplica o mesmo visual para todos os campos de formulário */
+.form-group input,
+.form-group select {
   width: 100%;
   padding: 12px 15px;
+  /* Espaço à esquerda para o ícone e à direita para a seta */
+  padding-left: 45px;
   padding-right: 40px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  background-color: #f8f9fa;
+  background-color: var(--secondary-btn-bg, #f8f9fa);
   color: var(--foreground);
   font-size: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
+
+  /* Remove a aparência padrão do sistema (importante para a seta customizada) */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
-.form-group input:focus {
+/* Adiciona o efeito de foco também para o select */
+.form-group input:focus,
+.form-group select:focus {
   outline: none;
   border-color: var(--primary-btn-bg);
-  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.25);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--primary-btn-bg) 25%, transparent);
 }
+
+/* Move os ícones que você já tem para a esquerda */
+.input-wrapper .input-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px; /* Posição à esquerda */
+  transform: translateY(-50%);
+  color: #adb5bd;
+  pointer-events: none; /* Garante que o ícone não bloqueie o clique */
+}
+
+/* Adiciona uma seta customizada à direita apenas nos wrappers que contêm um <select> */
+.input-wrapper:has(select)::after {
+  content: "\f078"; /* Código do ícone de seta para baixo do Font Awesome */
+  font-family: "Font Awesome 6 Free"; /* Garante que a fonte do ícone seja usada */
+  font-weight: 900; /* Necessário para ícones sólidos do Font Awesome */
+  position: absolute;
+  top: 50%;
+  right: 15px; /* Posição à direita */
+  transform: translateY(-50%);
+  color: #adb5bd;
+  pointer-events: none; /* Impede que a seta bloqueie cliques no select */
+}
+
+.form-group select:required:invalid {
+  color: #6c757d;
+}
+.form-group option {
+  color: var(--foreground);
+}
+
+/* --- BOTÕES E LINKS --- */
 
 .auth-button {
   width: 100%;
@@ -98,10 +136,13 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
+  transition: all 0.2s ease;
 }
 
 .auth-button:hover {
-  opacity: 0.9;
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .switch-auth-link {

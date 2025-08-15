@@ -8,6 +8,7 @@ function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [position, setPosition] = useState("");
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
@@ -19,7 +20,7 @@ function RegisterPage() {
       return;
     }
     try {
-      await api.register(name, email, password);
+      await api.register(name, email, password, position);
       alert(
         "Usuário registrado com sucesso! Você será redirecionado para a página de login."
       );
@@ -89,7 +90,28 @@ function RegisterPage() {
               <i className="input-icon fas fa-lock"></i>
             </div>
           </div>
+          <div class="form-group">
+            <label htmlFor="position">Permissões</label>
 
+            <div className="input-wrapper">
+              <select
+                id="position"
+                value={position}
+                onChange={(e) => setPosition(e.target.value)}
+                required
+              >
+                <option value="" disabled>
+                  Selecione uma opção
+                </option>
+
+                <option value="admin">Administrador</option>
+
+                <option value="user">Usuário</option>
+              </select>
+
+              <i className="input-icon fas fa-user-tag"></i>
+            </div>
+          </div>
           <div className="form-group">
             <label htmlFor="confirmPassword">Confirmar Senha</label>
             <div className="input-wrapper">
