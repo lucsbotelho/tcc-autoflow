@@ -63,7 +63,7 @@ function DashboardPage() {
               <i class="fa-solid fa-gear"></i>{" "}
             </Link>
           )}
-          <button onClick={handleNewFlowchart} className="btn btn-primary">
+          <button onClick={handleNewFlowchart} className="btn btn-secondary">
             <i className="fas fa-plus"></i> Novo Fluxograma
           </button>
           <button onClick={logout} className="btn btn-secondary">
@@ -76,7 +76,8 @@ function DashboardPage() {
         {isLoading ? (
           <p className="loading-text">Carregando seus fluxogramas...</p>
         ) : flowcharts.length > 0 ? (
-          <div className="grid-container">
+          <div className="flowchart-grid">
+            {" "}
             {flowcharts.map((flow) => (
               <FlowchartCard
                 key={flow.id}
