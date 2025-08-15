@@ -15,6 +15,10 @@ const Flowchart = sequelize.define("Flowchart", {
     allowNull: false,
     defaultValue: [],
   },
+  thumbnail: {
+    type: DataTypes.TEXT, // TEXT para acomodar a string longa da imagem
+    allowNull: true,
+  },
   userId: {
     type: DataTypes.INTEGER,
     allowNull: false,

@@ -9,7 +9,7 @@ const router = express.Router();
 router.post("/", auth, async (req, res) => {
   try {
     // 1. Pega os dados enviados pelo frontend
-    const { name, nodes, edges } = req.body;
+    const { name, nodes, edges, thumbnail } = req.body;
 
     // 2. Cria uma nova instância do fluxograma no banco de dados
     // O 'userId' vem do nosso middleware 'auth', que decodifica o token
@@ -17,6 +17,7 @@ router.post("/", auth, async (req, res) => {
       name,
       nodes,
       edges,
+      thumbnail,
       userId: req.user.id,
     });
 
@@ -74,7 +75,7 @@ router.get("/:id", auth, async (req, res) => {
 // @access  Privado
 router.put("/:id", auth, async (req, res) => {
   try {
-    const { name, nodes, edges } = req.body;
+    const { name, nodes, edges, thumbnail } = req.body;
 
     // Primeiro, busca o fluxograma para garantir que ele existe e pertence ao usuário
     let flowchart = await Flowchart.findOne({
@@ -92,6 +93,7 @@ router.put("/:id", auth, async (req, res) => {
     flowchart.name = name;
     flowchart.nodes = nodes;
     flowchart.edges = edges;
+    flowchart.thumbnail = thumbnail;
 
     // Salva as alterações no banco de dados
     await flowchart.save();
