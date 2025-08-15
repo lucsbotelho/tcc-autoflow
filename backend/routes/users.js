@@ -7,33 +7,37 @@ import auth from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-//POST /api/users/register
-// DESC: Registra um novo usuário
+// ROTA: POST /api/users/register
+// DESC: Registra um novo usuário (público)
 // ACESSO: Público
 router.post("/register", async (req, res) => {
   try {
-    // Pega os dados enviados no corpo da requisição
-    const { email, password, position, name } = req.body;
+    const { email, password, name } = req.body; // <-- Removemos 'position' de propósito
 
-    // Verifica se o usuário já existe
+    if (!email || !password || !name) {
+      return res
+        .status(400)
+        .json({ message: "Por favor, preencha todos os campos." });
+    }
+
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
       return res.status(400).json({ message: "Este email já está em uso." });
     }
 
-    // Criptografa a senha
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Cria o novo usuário no banco de dados
+    // --- A LÓGICA DE SEGURANÇA ---
+    // Ignoramos qualquer 'position' que venha do formulário público
+    // e definimos o cargo como 'user' (ou deixamos nulo se preferir).
     const newUser = await User.create({
+      name,
       email,
       password: hashedPassword,
-      position,
-      name,
+      position: "user", // <-- Força o novo usuário a ser um 'user'
     });
 
-    // Envia uma resposta de sucesso
     res
       .status(201)
       .json({ message: "Usuário registrado com sucesso!", userId: newUser.id });

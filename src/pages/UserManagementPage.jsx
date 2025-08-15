@@ -1,10 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { api } from "../api/api";
-import "./UserManagementPage.css"; // Vamos criar este CSS
+import Modal from "../components/Modal"; // Importa o Modal
+import EditUserForm from "../components/EditUserForm"; // Importa o Formulário de Edição
+import "./UserManagementPage.css";
 
+// --- Componente Principal da Página ---
 export default function UserManagementPage() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Estados para controlar o modal
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -23,9 +30,28 @@ export default function UserManagementPage() {
     fetchUsers();
   }, []);
 
-  const handleEdit = (userId) => {
-    // Lógica para abrir um modal de edição (futuro)
-    alert(`Editar usuário com ID: ${userId}`);
+  // --- Funções para o CRUD ---
+
+  const handleEdit = (user) => {
+    setEditingUser(user);
+    setIsModalOpen(true);
+  };
+
+  // Função para salvar as alterações
+  const handleSaveUser = async (userId, updatedData) => {
+    try {
+      const response = await api.updateUser(userId, updatedData);
+      // Atualiza a lista de usuários na tela com os novos dados
+      setUsers(
+        users.map((user) => (user.id === userId ? response.data : user))
+      );
+      alert("Usuário atualizado com sucesso!");
+      setIsModalOpen(false); // Fecha o modal
+      setEditingUser(null);
+    } catch (error) {
+      console.error("Erro ao atualizar usuário:", error);
+      alert(error.response?.data?.message || "Falha ao atualizar usuário.");
+    }
   };
 
   const handleDelete = async (userId, userName) => {
@@ -38,7 +64,7 @@ export default function UserManagementPage() {
         alert("Usuário deletado com sucesso!");
       } catch (error) {
         console.error("Erro ao deletar usuário:", error);
-        alert("Falha ao deletar usuário.");
+        alert(error.response?.data?.message || "Falha ao deletar usuário.");
       }
     }
   };
@@ -67,10 +93,10 @@ export default function UserManagementPage() {
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.position || "Padrão"}</td>
-              <td>
+              <td className="actions-cell">
                 <button
                   className="btn-edit"
-                  onClick={() => handleEdit(user.id)}
+                  onClick={() => handleEdit(user)} // Passa o objeto 'user' inteiro
                 >
                   Editar
                 </button>
@@ -85,6 +111,21 @@ export default function UserManagementPage() {
           ))}
         </tbody>
       </table>
+
+      {/* Renderiza o Modal de Edição */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title={`Editando Usuário: ${editingUser?.name}`}
+      >
+        {editingUser && (
+          <EditUserForm
+            user={editingUser}
+            onSave={handleSaveUser}
+            onCancel={() => setIsModalOpen(false)}
+          />
+        )}
+      </Modal>
     </div>
   );
 }
