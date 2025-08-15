@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px;
+  padding: 2rem 3rem;
   animation: fadeIn 0.5s ease-out;
 }
 
@@ -10,8 +10,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px;
-  padding-bottom: 24px;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -22,14 +22,67 @@
 }
 
 .header-title i {
-  font-size: 28px;
+  font-size: 1.8rem;
   color: var(--primary-btn-bg);
 }
 
 .header-title h1 {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 600;
   color: var(--foreground);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flowchart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.flowchart-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease-in-out;
+  aspect-ratio: 1 / 1; /* Força o card a ser um quadrado perfeito */
+}
+
+.header-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 90px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.header-actions .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.header-actions .btn-primary {
+  background-color: var(--primary-btn-bg);
+  color: var(--primary-btn-text);
+}
+.header-actions .btn-secondary {
+  background-color: var(--secondary-btn-bg);
+  color: var(--secondary-btn-text);
+  border: 1px solid var(--border-color);
 }
 
 .header-actions .btn-icon-only {
@@ -37,40 +90,16 @@
   width: 42px;
   height: 42px;
   justify-content: center;
-  flex-shrink: 0;
-  color: var(--secondary-btn-text);
-  text-decoration: none;
+}
+.header-actions .btn-icon-only i {
+  margin: 0;
+  font-size: 1.1rem;
 }
 
+.header-actions a.btn,
+.header-actions a.btn:visited {
+  color: var(--secondary-btn-text);
+}
 .header-actions a.btn:hover {
   color: var(--foreground);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 90px;
-  border-radius: 8px;
-  border: none;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background-color: var(--primary-btn-bg);
-  color: var(--primary-btn-text);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: var(--foreground);
-  border: 1px solid var(--border-color);
-}
-
-.sidebar.disabled {
-  pointer-events: none;
-  opacity: 0.6;
 }
