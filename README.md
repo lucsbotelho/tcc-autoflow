@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  Uma aplicação full-stack para criar, visualizar e executar fluxogramas de processos de negócio de forma visual e interativa.
+  Trabalho de Conclusão de Curso (Sistemas de Informação) — aplicação full-stack para criar, visualizar e executar fluxogramas de processos de negócio e de Recursos Humanos (RH) de forma visual e interativa.
 </p>
 
 <p align="center">
@@ -82,7 +82,7 @@ Siga os passos abaixo para configurar e rodar a aplicação no seu ambiente de d
 
 1.  **Navegue até a pasta do frontend (em outro terminal):**
     ```bash
-    cd ../frontend
+    cd ..
     ```
 
 2.  **Instale as dependências:**
