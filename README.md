@@ -23,6 +23,22 @@
 -   🧩 **Nós Customizados:** Biblioteca de nós para tarefas de RH, comunicação e processos gerais.
 -   🌗 **Tema Claro e Escuro:** Interface adaptável para a preferência do usuário.
 
+## 📸 Screenshots
+
+> Telas capturadas com dados fictícios de demonstração.
+
+### Editor de fluxogramas
+![Editor de fluxogramas](docs/screenshots/editor.png)
+
+### Dashboard
+![Dashboard com miniaturas](docs/screenshots/dashboard.png)
+
+### Gerenciamento de usuários
+![Gerenciamento de usuários](docs/screenshots/usuarios.png)
+
+### Login
+![Tela de login](docs/screenshots/login.png)
+
 ## 🛠️ Tech Stack
 
 | Categoria      | Tecnologia                                                                    |
