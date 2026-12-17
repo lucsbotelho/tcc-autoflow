@@ -45,8 +45,8 @@ Siga os passos abaixo para configurar e rodar a aplicação no seu ambiente de d
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-    cd seu-repositorio/backend
+    git clone https://github.com/lucsbotelho/tcc-autoflow.git
+    cd tcc-autoflow/backend
     ```
 
 2.  **Instale as dependências:**
@@ -58,10 +58,10 @@ Siga os passos abaixo para configurar e rodar a aplicação no seu ambiente de d
     Crie um arquivo `.env` na pasta `backend` e preencha com suas credenciais:
     ```env
     # String de conexão do seu banco de dados PostgreSQL
-    DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/NOME_DO_BANCO"
+    DATABASE_URL="postgresql://<usuario>:<senha>@localhost:5432/<nome_do_banco>"
 
     # Chave secreta para gerar os tokens JWT
-    JWT_SECRET="seu-segredo-super-secreto-para-jwt"
+    JWT_SECRET="<troque-por-uma-chave-secreta-longa-e-aleatoria>"
 
     # Porta do servidor
     PORT=5000
@@ -80,7 +80,7 @@ Siga os passos abaixo para configurar e rodar a aplicação no seu ambiente de d
 
 ### 2. Frontend
 
-1.  **Navegue até a pasta do frontend (em outro terminal):**
+1.  **Volte para a raiz do repositório, onde fica o frontend (em outro terminal):**
     ```bash
     cd ..
     ```
